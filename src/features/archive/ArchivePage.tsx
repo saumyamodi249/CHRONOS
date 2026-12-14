@@ -1,7 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { LuSearch } from "react-icons/lu";
 import { PageHeader, Chip, CardSkeletons, EmptyState, ErrorState, Pager } from "../../components/common/ui";
-import YearRangePicker from "../../components/common/YearRangePicker";
 import { ItemGrid } from "../../components/cards/ItemCard";
 import { useLocSearch, useMetSearch, useEuropeanaSearch, useCommonsSearch } from "../../services/queries";
 import { EUROPEANA_KEY } from "../../services/api/europeana";
@@ -54,13 +52,11 @@ export default function ArchivePage() {
         <div className="flex flex-wrap gap-2">
           {SOURCES.map((s) => <Chip key={s.id} active={source === s.id} onClick={() => pick(s.id)}>{s.label}</Chip>)}
         </div>
-        <form onSubmit={submit} className="mt-5 flex max-w-4xl flex-col gap-2 rounded-[10px] border border-white/15 bg-white/[0.03] p-2 transition focus-within:border-gold/50 md:flex-row md:items-center">
-          <div className="flex flex-1 items-center gap-3 border-b border-white/10 px-3 py-2 md:border-b-0 md:border-r md:py-0">
-            <LuSearch size={16} className="shrink-0 text-gold" />
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-10 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none" />
-          </div>
-          <YearRangePicker from={fromIn} to={toIn} onChange={(f, t) => { setFromIn(f); setToIn(t); }} />
-          <button className="h-10 rounded-[10px] bg-gold px-7 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft">Search</button>
+        <form onSubmit={submit} className="mt-5 grid gap-3 md:grid-cols-[2fr_1fr_1fr_auto]">
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+          <input value={fromIn} onChange={(e) => setFromIn(e.target.value)} inputMode="numeric" placeholder="From year, e.g. 1850" aria-label="From year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+          <input value={toIn} onChange={(e) => setToIn(e.target.value)} inputMode="numeric" placeholder="To year, e.g. 1950" aria-label="To year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Search</button>
         </form>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-faint">
           Try:
