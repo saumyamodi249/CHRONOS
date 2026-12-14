@@ -99,18 +99,20 @@ export async function geoSearchWikipedia(lat: number, lon: number, radius = 1000
   return pagesOf<WikiPage>(data);
 }
 
-export async function searchCommons(q: string, limit = 24): Promise<CommonsFile[]> {
+export async function searchCommons(q: string, limit = 24, offset = 0): Promise<{ files: CommonsFile[]; hasMore: boolean }> {
   const { data } = await http.get(COMMONS, {
     params: {
       action: "query", format: "json", origin: "*",
-      generator: "search", gsrsearch: q, gsrnamespace: 6, gsrlimit: limit,
+      generator: "search", gsrsearch: q, gsrnamespace: 6, gsrlimit: limit, gsroffset: offset,
       prop: "imageinfo", iiprop: "url|mime|extmetadata", iiurlwidth: 900,
     },
   });
-  return pagesOf<CommonsFile>(data).filter((p) => {
+  const raw = pagesOf<CommonsFile>(data);
+  const files = raw.filter((p) => {
     const mime = p.imageinfo?.[0]?.mime ?? "";
     return mime === "image/jpeg" || mime === "image/png";
   });
+  return { files, hasMore: data?.continue?.gsroffset !== undefined || raw.length >= limit };
 }
 
 export async function getCommonsFile(title: string): Promise<CommonsFile | undefined> {

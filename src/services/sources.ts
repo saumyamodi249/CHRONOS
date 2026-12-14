@@ -18,6 +18,11 @@ export async function fetchWikipedia(q: string, limit = 12): Promise<SourceResul
   return { items, total: items.length };
 }
 
+function filterByYear(items: HistoricalItem[], from?: number, to?: number): HistoricalItem[] {
+  if (from === undefined && to === undefined) return items;
+  return items.filter((i) => i.year !== undefined && (from === undefined || i.year >= from) && (to === undefined || i.year <= to));
+}
+
 export async function fetchLoc(o: { q: string; format?: LocFormat; page?: number; from?: number; to?: number; perPage?: number }): Promise<SourceResult> {
   try {
     const data = await searchLoc(o);
@@ -26,9 +31,12 @@ export async function fetchLoc(o: { q: string; format?: LocFormat; page?: number
   } catch {
     // loc.gov blocks direct browser requests (403/CORS); fall back to Wikimedia Commons.
     const suffix = o.format === "maps" ? " map" : o.format === "manuscripts" ? " manuscript" : "";
-    const files = await searchCommons(`${o.q}${suffix}`.trim(), o.perPage ?? 24);
-    const items = cacheItems(files.map(commonsToItem).filter(nonNull));
-    return { items, total: items.length };
+    const hasRange = o.from !== undefined || o.to !== undefined;
+    const limit = hasRange ? 50 : (o.perPage ?? 24);
+    const offset = ((o.page ?? 1) - 1) * limit;
+    const { files, hasMore } = await searchCommons(`${o.q}${suffix}`.trim(), limit, offset);
+    const items = filterByYear(cacheItems(files.map(commonsToItem).filter(nonNull)), o.from, o.to);
+    return { items, total: items.length, hasMore };
   }
 }
 
@@ -52,8 +60,11 @@ export async function fetchEuropeana(o: { q: string; page?: number; from?: numbe
   return { items, total: data.totalResults, hasMore: page * (o.perPage ?? 24) < data.totalResults };
 }
 
-export async function fetchCommons(q: string, limit = 24): Promise<SourceResult> {
-  const files = await searchCommons(q, limit);
-  const items = cacheItems(files.map(commonsToItem).filter(nonNull));
-  return { items, total: items.length };
+export async function fetchCommons(q: string, limit = 24, from?: number, to?: number, page = 1): Promise<SourceResult> {
+  const hasRange = from !== undefined || to !== undefined;
+  const pageSize = hasRange ? 50 : limit;
+  const offset = (page - 1) * pageSize;
+  const { files, hasMore } = await searchCommons(q, pageSize, offset);
+  const items = filterByYear(cacheItems(files.map(commonsToItem).filter(nonNull)), from, to);
+  return { items, total: items.length, hasMore };
 }

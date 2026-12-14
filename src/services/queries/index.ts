@@ -57,10 +57,10 @@ export const useEuropeanaSearch = (o: { q: string; page?: number; from?: number;
     retry: 0,
   });
 
-export const useCommonsSearch = (q: string, enabled = true, limit = 24) =>
+export const useCommonsSearch = (q: string, enabled = true, limit = 24, from?: number, to?: number, page = 1) =>
   useQuery({
-    queryKey: ["commons", q, limit],
-    queryFn: () => fetchCommons(q, limit),
+    queryKey: ["commons", q, limit, from, to, page],
+    queryFn: () => fetchCommons(q, limit, from, to, page),
     enabled: enabled && q.length > 1,
     placeholderData: keepPreviousData,
   });
