@@ -1,0 +1,199 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
+import * as maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { LuSearch, LuLocateFixed } from "react-icons/lu";
+import { PageHeader, Spinner, ErrorState, EmptyState, SafeImage } from "../../components/common/ui";
+import SaveButton from "../../components/common/SaveButton";
+import { linkFor } from "../../components/cards/ItemCard";
+import { useGeoArticles } from "../../services/queries";
+import { geocode, type GeoPlace } from "../../services/api/nominatim";
+import { truncate } from "../../utils/text";
+
+const HISTORIC = /(temple|fort|palace|mosque|church|cathedral|museum|ruins|tomb|monument|castle|heritage|historic|archaeolog|mausoleum|gate|stepwell|memorial|shrine|synagogue|abbey|monastery|walls|ancient|century|battle|ashram)/i;
+
+type MapMode = "satellite" | "map";
+
+function makeStyle(mode: MapMode): maplibregl.StyleSpecification {
+  if (mode === "satellite") {
+    return {
+      version: 8,
+      sources: {
+        esri: {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics",
+        },
+        labels: {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+        },
+      },
+      layers: [
+        { id: "esri", type: "raster", source: "esri" },
+        { id: "labels", type: "raster", source: "labels" },
+      ],
+    };
+  }
+  return {
+    version: 8,
+    sources: {
+      osm: {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "© OpenStreetMap contributors",
+      },
+    },
+    layers: [{ id: "osm", type: "raster", source: "osm" }],
+  };
+}
+
+export default function WorldPage() {
+  const mapEl = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const markers = useRef<maplibregl.Marker[]>([]);
+
+  const [query, setQuery] = useState("");
+  const [choices, setChoices] = useState<GeoPlace[]>([]);
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [geoError, setGeoError] = useState<string>();
+  const [center, setCenter] = useState({ lat: 23.0225, lon: 72.5714, name: "Ahmedabad" });
+  const [historicOnly, setHistoricOnly] = useState(true);
+  const [activeId, setActiveId] = useState<string>();
+  const [mapMode, setMapMode] = useState<MapMode>("satellite");
+
+  const geo = useGeoArticles({ lat: center.lat, lon: center.lon }, 10000);
+  const items = useMemo(
+    () => (geo.data ?? []).filter((i) => i.coords && (!historicOnly || HISTORIC.test(`${i.title} ${i.description ?? ""}`))),
+    [geo.data, historicOnly]
+  );
+
+  useEffect(() => {
+    if (!mapEl.current || mapRef.current) return;
+    const map = new maplibregl.Map({ container: mapEl.current, style: makeStyle(mapMode), center: [center.lon, center.lat], zoom: 11, attributionControl: { compact: true } });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    mapRef.current = map;
+    return () => { map.remove(); mapRef.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    mapRef.current?.setStyle(makeStyle(mapMode));
+  }, [mapMode]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    markers.current.forEach((m) => m.remove());
+    markers.current = items.map((item) => {
+      const el = document.createElement("button");
+      el.setAttribute("aria-label", item.title);
+      el.style.cssText = "width:14px;height:14px;border-radius:50%;background:#b99a65;border:2px solid #08090b;box-shadow:0 0 0 3px rgba(185,154,101,.35);cursor:pointer;padding:0";
+      const popup = new maplibregl.Popup({ offset: 14, closeButton: false }).setText(item.title);
+      el.addEventListener("click", () => {
+        setActiveId(item.id);
+        document.getElementById(`place-${item.id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      return new maplibregl.Marker({ element: el }).setLngLat([item.coords!.lon, item.coords!.lat]).setPopup(popup).addTo(map);
+    });
+  }, [items]);
+
+  const fly = (lat: number, lon: number, zoom = 14) => mapRef.current?.flyTo({ center: [lon, lat], zoom, duration: 1400 });
+
+  const choose = (p: GeoPlace) => {
+    const lat = Number(p.lat), lon = Number(p.lon);
+    setCenter({ lat, lon, name: p.name || p.display_name.split(",")[0] });
+    const [s, n, w, e] = p.boundingbox.map(Number);
+    if (Math.max(n - s, e - w) > 1) mapRef.current?.fitBounds([[w, s], [e, n]], { padding: 40, duration: 1400 });
+    else fly(lat, lon, 12);
+  };
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    setGeoLoading(true); setGeoError(undefined);
+    try {
+      const r = await geocode(query.trim());
+      setChoices(r);
+      if (r[0]) choose(r[0]); else setGeoError("No matching place found. Try a city or country name.");
+    } catch (err) {
+      setGeoError(err instanceof Error ? err.message : "Place search failed");
+    } finally { setGeoLoading(false); }
+  };
+
+  const searchHere = () => {
+    const c = mapRef.current?.getCenter();
+    if (c) setCenter({ lat: c.lat, lon: c.lng, name: "this area" });
+  };
+
+  return (
+    <>
+      <PageHeader eyebrow="World Through Time" title="Places, and what happened there." description="Search a city or country, then explore Wikipedia articles about landmarks and sites within 10 km of the map centre.">
+        <form onSubmit={submit} className="flex max-w-2xl gap-3">
+          <div className="relative flex-1">
+            <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
+          </div>
+          <button className="h-12 bg-gold px-7 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Go</button>
+        </form>
+        {geoLoading && <Spinner label="Finding place" />}
+        {geoError && <p className="mt-3 text-sm text-red-300/80">{geoError}</p>}
+        {choices.length > 1 && (
+          <div className="mt-4 flex flex-wrap gap-2 text-xs">
+            {choices.map((c) => (
+              <button key={c.place_id} onClick={() => choose(c)} className="rounded-full border border-white/10 px-3 py-1.5 text-muted hover:border-gold hover:text-ink">{truncate(c.display_name, 52)}</button>
+            ))}
+          </div>
+        )}
+      </PageHeader>
+
+      <div className="mx-auto grid max-w-[1400px] gap-6 px-5 pt-8 md:px-9 lg:grid-cols-[1.5fr_1fr]">
+        <div className="relative">
+          <div ref={mapEl} className="h-[420px] overflow-hidden rounded-xl border border-white/[0.08] lg:h-[640px]" />
+          <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-gold/40 bg-bg/90 px-4 py-2 text-xs text-gold-soft backdrop-blur hover:bg-gold hover:text-bg">
+            <LuLocateFixed size={14} /> Search this area
+          </button>
+          <div className="absolute bottom-4 left-4 flex overflow-hidden rounded-full border border-white/15 bg-bg/90 text-xs backdrop-blur">
+            <button onClick={() => setMapMode("satellite")} className={`px-3.5 py-1.5 transition ${mapMode === "satellite" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
+              Satellite
+            </button>
+            <button onClick={() => setMapMode("map")} className={`px-3.5 py-1.5 transition ${mapMode === "map" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
+              Map
+            </button>
+          </div>
+        </div>
+
+        <div className="flex max-h-[640px] flex-col">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="font-serif text-2xl text-ink">Near {center.name}</p>
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
+              <input type="checkbox" checked={historicOnly} onChange={(e) => setHistoricOnly(e.target.checked)} className="accent-[#b99a65]" /> Historic sites only
+            </label>
+          </div>
+          <div className="flex-1 space-y-3 overflow-y-auto pr-1">
+            {geo.isLoading ? <Spinner label="Loading nearby articles" /> : geo.error ? (
+              <ErrorState error={geo.error} onRetry={() => geo.refetch()} />
+            ) : items.length === 0 ? (
+              <EmptyState title="No sites found here" hint="Turn off “Historic sites only”, pan the map, and press “Search this area”." />
+            ) : items.map((item) => (
+              <div id={`place-${item.id}`} key={item.id} className={`relative flex gap-4 rounded-lg border p-3 transition ${activeId === item.id ? "border-gold/60 bg-gold/[0.05]" : "border-white/[0.07] bg-card"}`}>
+                <button onClick={() => { setActiveId(item.id); fly(item.coords!.lat, item.coords!.lon); }} className="shrink-0">
+                  <SafeImage src={item.imageUrl} alt={item.title} className="h-20 w-24 rounded object-cover" />
+                </button>
+                <div className="min-w-0 flex-1 pr-8">
+                  <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-ink hover:text-gold-soft">{item.title}</Link>
+                  <p className="mt-1 text-xs leading-5 text-muted">{truncate(item.description, 90)}</p>
+                </div>
+                <div className="absolute right-2 top-2"><SaveButton item={item} /></div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-[11px] leading-5 text-faint">Articles by Wikipedia (CC BY-SA 4.0), places by OpenStreetMap Nominatim, satellite imagery © Esri, street map © OpenStreetMap contributors. Historical map overlays are not included yet.</p>
+        </div>
+      </div>
+    </>
+  );
+}

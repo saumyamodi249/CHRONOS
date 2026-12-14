@@ -1,0 +1,193 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import * as d3 from "d3";
+import { LuChevronLeft, LuChevronRight, LuZoomIn, LuZoomOut, LuExternalLink } from "react-icons/lu";
+import { PageHeader, Chip, SafeImage, Spinner } from "../../components/common/ui";
+import { EVENTS, REGIONS, SUBJECTS, type Region, type Subject, type TimelineEvent } from "../../data/events";
+import { ERA_PERIODS } from "../../data/periods";
+import { useWikiSummary } from "../../services/queries";
+import { formatYear } from "../../utils/year";
+import { truncate } from "../../utils/text";
+
+const MIN = -3300;
+const MAX = 2030;
+const HEIGHT = 380;
+const AXIS_Y = HEIGHT - 46;
+
+interface Placed { ev: TimelineEvent; x: number; lane: number | null }
+
+function Detail({ ev }: { ev: TimelineEvent }) {
+  const { data, isLoading, error } = useWikiSummary(ev.wiki);
+  return (
+    <div className="grid gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:grid-cols-[240px_1fr] md:p-7">
+      <SafeImage src={data?.thumbnail?.source} alt={ev.title} className="h-48 w-full rounded-md object-cover md:h-full md:min-h-[200px]" />
+      <div>
+        <p className="label text-gold">{ev.subject} · {ev.region}</p>
+        <h3 className="mt-2 font-serif text-3xl text-ink md:text-4xl">{ev.title}</h3>
+        <p className="mt-1 text-sm text-gold-soft">
+          {ev.approx ? "c. " : ""}{formatYear(ev.year)}
+          {ev.approx && <span className="ml-2 text-xs text-faint">traditional or estimated date</span>}
+        </p>
+        {isLoading ? <Spinner /> : error ? (
+          <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
+        ) : (
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#b4aea3]">{truncate(data?.extract, 520)}</p>
+        )}
+        <div className="mt-5 flex flex-wrap gap-4 text-xs">
+          <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
+          <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
+          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft">Source: Wikipedia <LuExternalLink size={12} /></a>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function TimelinePage() {
+  const [params] = useSearchParams();
+  const svgRef = useRef<SVGSVGElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
+  const [width, setWidth] = useState(960);
+  const [t, setT] = useState<d3.ZoomTransform>(d3.zoomIdentity);
+  const [region, setRegion] = useState<Region | "">("");
+  const [subject, setSubject] = useState<Subject | "">("");
+  const [selected, setSelected] = useState<TimelineEvent | null>(EVENTS.find((e) => e.id === "jama") ?? null);
+
+  const base = useMemo(() => d3.scaleLinear().domain([MIN, MAX]).range([30, width - 30]), [width]);
+  const x = useMemo(() => t.rescaleX(base), [t, base]);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setWidth(Math.max(320, el.clientWidth)));
+    ro.observe(el);
+    setWidth(Math.max(320, el.clientWidth));
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!svgRef.current) return;
+    const zoom = d3.zoom<SVGSVGElement, unknown>()
+      .scaleExtent([1, 600])
+      .translateExtent([[0, 0], [width, HEIGHT]])
+      .extent([[0, 0], [width, HEIGHT]])
+      .filter((e: Event) => (e.type === "wheel" ? (e as WheelEvent).ctrlKey || (e as WheelEvent).metaKey : !(e as MouseEvent).button))
+      .on("zoom", (e) => setT(e.transform));
+    zoomRef.current = zoom;
+    d3.select(svgRef.current).call(zoom);
+  }, [width]);
+
+  const viewTo = (from: number, to: number) => {
+    if (!svgRef.current || !zoomRef.current) return;
+    const k = (base(MAX) - base(MIN)) / (base(to) - base(from));
+    const tx = base.range()[0] - k * base(from);
+    d3.select(svgRef.current).transition().duration(700).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, 0).scale(k));
+  };
+  const zoomBy = (f: number) => svgRef.current && zoomRef.current && d3.select(svgRef.current).transition().duration(350).call(zoomRef.current.scaleBy, f);
+  const [d0, d1] = x.domain();
+  const shift = (dir: number) => {
+    const span = d1 - d0;
+    const step = span > 600 ? 100 : span > 150 ? 50 : 10; // century / half-century / decade steps
+    viewTo(d0 + dir * step, d1 + dir * step);
+  };
+
+  useEffect(() => {
+    const f = Number(params.get("from")), to = Number(params.get("to"));
+    if (params.get("from") && params.get("to") && width > 0) setTimeout(() => viewTo(f, to), 80);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params, width]);
+
+  const filtered = useMemo(
+    () => EVENTS.filter((e) => (!region || e.region === region) && (!subject || e.subject === subject)),
+    [region, subject]
+  );
+
+  const placed: Placed[] = useMemo(() => {
+    const lanes: number[] = [];
+    return [...filtered].sort((a, b) => a.year - b.year).map((ev) => {
+      const px = x(ev.year);
+      let lane: number | null = null;
+      if (px > -40 && px < width + 40) {
+        for (let i = 0; i < 5; i++) {
+          if (lanes[i] === undefined || px > lanes[i] + 10) { lanes[i] = px + 175; lane = i; break; }
+        }
+      }
+      return { ev, x: px, lane };
+    });
+  }, [filtered, x, width]);
+
+  const ticks = x.ticks(Math.max(4, Math.floor(width / 110)));
+  const spanLabel = `${formatYear(Math.round(Math.max(MIN, d0)))} to ${formatYear(Math.round(Math.min(MAX, d1)))}`;
+
+  return (
+    <>
+      <PageHeader eyebrow="Timeline Explorer" title="Five thousand years, one line." description="Drag to pan. Use the buttons, or Ctrl/⌘ + scroll, to zoom between millennia, centuries and decades. Select an event to read its sourced summary.">
+        <div className="flex flex-wrap gap-2">
+          {ERA_PERIODS.map((p) => <Chip key={p.id} onClick={() => viewTo(p.from, p.to)}>{p.label}</Chip>)}
+          <Chip onClick={() => viewTo(MIN, MAX)}>Whole timeline</Chip>
+        </div>
+      </PageHeader>
+
+      <div className="mx-auto max-w-[1400px] px-5 pt-8 md:px-9">
+        <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="label mr-1 text-faint">Region</span>
+            <Chip active={!region} onClick={() => setRegion("")}>All</Chip>
+            {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => setRegion(region === r ? "" : r)}>{r}</Chip>)}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="label mr-1 text-faint">Subject</span>
+            <Chip active={!subject} onClick={() => setSubject("")}>All</Chip>
+            {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => setSubject(subject === s ? "" : s)}>{s}</Chip>)}
+          </div>
+        </div>
+
+        <div ref={wrapRef} className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0f13]">
+          <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 text-xs text-muted">
+            <span>{spanLabel} · {placed.filter((p) => p.lane !== null).length} of {filtered.length} events labelled</span>
+            <div className="flex items-center gap-1">
+              <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuChevronLeft size={16} /></button>
+              <button aria-label="Later" onClick={() => shift(1)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuChevronRight size={16} /></button>
+              <button aria-label="Zoom out" onClick={() => zoomBy(0.5)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuZoomOut size={16} /></button>
+              <button aria-label="Zoom in" onClick={() => zoomBy(2)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuZoomIn size={16} /></button>
+            </div>
+          </div>
+
+          <svg ref={svgRef} width={width} height={HEIGHT} className="block cursor-grab touch-pan-y select-none active:cursor-grabbing" role="group" aria-label="Interactive timeline of historical events">
+            <line x1={0} x2={width} y1={AXIS_Y} y2={AXIS_Y} stroke="rgba(185,154,101,.45)" />
+            {ticks.map((tk) => (
+              <g key={tk} transform={`translate(${x(tk)},${AXIS_Y})`}>
+                <line y2={8} stroke="rgba(255,255,255,.25)" />
+                <text y={26} textAnchor="middle" fontSize={11} fill="#8f8a80">{formatYear(tk)}</text>
+              </g>
+            ))}
+            {placed.map(({ ev, x: px, lane }) => {
+              if (px < -10 || px > width + 10) return null;
+              const active = selected?.id === ev.id;
+              if (lane === null) return <circle key={ev.id} cx={px} cy={AXIS_Y} r={3} fill="#6f6247" />;
+              const y = AXIS_Y - 40 - lane * 56;
+              return (
+                <g key={ev.id} role="button" tabIndex={0} aria-label={`${ev.title}, ${formatYear(ev.year)}`} className="cursor-pointer outline-none"
+                  onClick={() => setSelected(ev)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelected(ev)}>
+                  <line x1={px} x2={px} y1={y} y2={AXIS_Y} stroke={active ? "#b99a65" : "rgba(185,154,101,.3)"} />
+                  <circle cx={px} cy={y} r={active ? 7 : 5} fill={active ? "#b99a65" : "#0e0f13"} stroke="#b99a65" strokeWidth={2} />
+                  <text x={px + 11} y={y - 4} fontSize={13} fontFamily="Cormorant Garamond, serif" fontWeight={600} fill={active ? "#e9e2d5" : "#c9c2b4"}>
+                    {truncate(ev.title, 26)}
+                  </text>
+                  <text x={px + 11} y={y + 11} fontSize={10} fill="#8f8a80">{ev.approx ? "c. " : ""}{formatYear(ev.year)}</text>
+                  <rect x={px - 6} y={y - 18} width={190} height={40} fill="transparent" />
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+        <p className="mt-3 text-xs text-faint">
+          This is a small curated set of well-known events, not a complete record. Dates marked “c.” are traditional or estimated. Open an event to see its Wikipedia source.
+        </p>
+
+        <div className="mt-8">{selected ? <Detail ev={selected} /> : <p className="text-sm text-muted">Select an event on the timeline.</p>}</div>
+      </div>
+    </>
+  );
+}
