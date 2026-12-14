@@ -9,6 +9,7 @@ export interface WikiPage {
   title: string;
   index?: number;
   extract?: string;
+  description?: string;
   fullurl?: string;
   thumbnail?: { source: string; width: number; height: number };
   coordinates?: { lat: number; lon: number }[];
@@ -90,7 +91,7 @@ export async function geoSearchWikipedia(lat: number, lon: number, radius = 1000
     params: {
       action: "query", format: "json", origin: "*",
       generator: "geosearch", ggscoord: `${lat}|${lon}`, ggsradius: Math.min(radius, 10000), ggslimit: 20,
-      prop: "coordinates|pageimages|extracts|info", colimit: "max",
+      prop: "coordinates|pageimages|extracts|description|info", colimit: "max",
       piprop: "thumbnail", pithumbsize: 500, pilicense: "any", exintro: 1, explaintext: 1, exsentences: 2, exlimit: "max",
       inprop: "url",
     },

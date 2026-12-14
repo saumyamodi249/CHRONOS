@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { LuTriangleAlert, LuImageOff, LuLoader, LuSearchX, LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { LuTriangleAlert, LuLandmark, LuLoader, LuSearchX, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 const fallbackCache = new Map<string, string | null>();
 
@@ -50,8 +50,8 @@ export function SafeImage({ src, alt, className = "" }: { src?: string; alt: str
   const activeSrc = !src || failed ? fallback : src;
   if (!activeSrc) {
     return (
-      <div className={`flex items-center justify-center bg-[#14151a] text-faint ${className}`} role="img" aria-label={alt}>
-        <LuImageOff size={22} strokeWidth={1.4} />
+      <div className={`flex items-center justify-center border border-white/[0.06] bg-[#14151a] text-gold/35 ${className}`} role="img" aria-label={alt}>
+        <LuLandmark size={20} strokeWidth={1.4} />
       </div>
     );
   }
