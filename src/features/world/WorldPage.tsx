@@ -68,12 +68,13 @@ export default function WorldPage() {
   const [mapMode, setMapMode] = useState<MapMode>("satellite");
 
   const geo = useGeoArticles({ lat: center.lat, lon: center.lon }, 10000);
-  const items = useMemo(
-    () => (geo.data ?? [])
-      .filter((i) => i.coords && (!historicOnly || HISTORIC.test(`${i.title} ${i.description ?? ""}`)))
-      .sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl))),
-    [geo.data, historicOnly]
-  );
+  const items = useMemo(() => {
+    const matched = (geo.data ?? []).filter(
+      (i) => i.coords && (!historicOnly || HISTORIC.test(`${i.title} ${i.description ?? ""}`))
+    );
+    const withImages = matched.filter((i) => Boolean(i.imageUrl));
+    return withImages.length > 0 ? withImages : matched;
+  }, [geo.data, historicOnly]);
 
   useEffect(() => {
     if (!mapEl.current || mapRef.current) return;
@@ -150,8 +151,25 @@ export default function WorldPage() {
         // If Nominatim only returned small POIs (e.g. airport/bus port), try Wikipedia's coordinates for the city itself.
         const wiki = await getWikiSummary(term).catch(() => undefined);
         if (wiki?.coordinates) {
-          setCenter({ lat: wiki.coordinates.lat, lon: wiki.coordinates.lon, name: wiki.title });
-          fly(wiki.coordinates.lat, wiki.coordinates.lon, 11);
+          const a = unique[0]?.address;
+          const label = [wiki.title, a?.state, a?.country].filter(Boolean).join(", ");
+          const synthetic: GeoPlace = {
+            place_id: -Date.now(),
+            name: wiki.title,
+            display_name: label,
+            lat: String(wiki.coordinates.lat),
+            lon: String(wiki.coordinates.lon),
+            type: "city",
+            boundingbox: [
+              String(wiki.coordinates.lat - 0.08),
+              String(wiki.coordinates.lat + 0.08),
+              String(wiki.coordinates.lon - 0.08),
+              String(wiki.coordinates.lon + 0.08),
+            ],
+            address: { city: wiki.title, state: a?.state, country: a?.country },
+          };
+          setChoices([synthetic]);
+          choose(synthetic);
         } else if (unique[0]) {
           setChoices(unique);
           choose(unique[0]);
