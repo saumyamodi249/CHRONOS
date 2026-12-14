@@ -1,0 +1,58 @@
+import type { HistoricalItem } from "../../types";
+import type { OnThisDayEvent, WikiPage, WikiSummary } from "../api/wikipedia";
+
+const WIKI_LICENSE = "Text: CC BY-SA 4.0 (Wikipedia). Images: see the file page on Wikimedia Commons.";
+export const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
+
+export function wikiPageToItem(p: WikiPage): HistoricalItem {
+  return {
+    id: `wiki:${p.title}`,
+    title: p.title,
+    description: p.extract,
+    type: "article",
+    imageUrl: p.thumbnail?.source,
+    source: "Wikipedia",
+    sourceId: "wikipedia",
+    sourceUrl: p.fullurl ?? wikiUrl(p.title),
+    dateKind: "topic",
+    license: WIKI_LICENSE,
+    coords: p.coordinates?.[0] ? { lat: p.coordinates[0].lat, lon: p.coordinates[0].lon } : undefined,
+  };
+}
+
+export function wikiSummaryToItem(s: WikiSummary): HistoricalItem {
+  return {
+    id: `wiki:${s.title}`,
+    title: s.title,
+    description: s.extract,
+    type: "article",
+    imageUrl: s.thumbnail?.source,
+    fullImageUrl: s.originalimage?.source,
+    source: "Wikipedia",
+    sourceId: "wikipedia",
+    sourceUrl: s.content_urls.desktop.page,
+    dateKind: "topic",
+    license: WIKI_LICENSE,
+    coords: s.coordinates ? { lat: s.coordinates.lat, lon: s.coordinates.lon } : undefined,
+  };
+}
+
+/** Wikipedia "On this day" entries are real dated events, so they get dateKind "event". */
+export function onThisDayToItem(e: OnThisDayEvent): HistoricalItem {
+  const page = e.pages?.[0];
+  const title = page?.normalizedtitle ?? page?.title ?? e.text;
+  return {
+    id: `wiki:${page?.title ?? e.text}`,
+    title: e.text,
+    description: page?.extract,
+    type: "article",
+    imageUrl: page?.thumbnail?.source,
+    source: "Wikipedia · On this day",
+    sourceId: "wikipedia",
+    sourceUrl: page?.content_urls?.desktop.page ?? wikiUrl(title),
+    date: e.year < 0 ? `${-e.year} BCE` : String(e.year),
+    year: e.year,
+    dateKind: "event",
+    license: WIKI_LICENSE,
+  };
+}
