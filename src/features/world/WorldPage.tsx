@@ -9,6 +9,7 @@ import { linkFor } from "../../components/cards/ItemCard";
 import { useGeoArticles } from "../../services/queries";
 import { geocode, formatPlaceLabel, type GeoPlace } from "../../services/api/nominatim";
 import { getWikiSummary } from "../../services/api/wikipedia";
+import { useExplorerStore, type WorldCenter } from "../../store/useExplorerStore";
 import { truncate } from "../../utils/text";
 
 const HISTORIC = /(temple|fort|palace|mosque|church|cathedral|museum|ruins|tomb|monument|castle|heritage|historic|archaeolog|mausoleum|gate|stepwell|memorial|shrine|synagogue|abbey|monastery|walls|ancient|century|battle|ashram)/i;
@@ -63,20 +64,46 @@ export default function WorldPage() {
   const paramName = searchParams.get("name");
   const hasParamCoords = searchParams.has("lat") && searchParams.has("lon") && !Number.isNaN(paramLat) && !Number.isNaN(paramLon);
 
-  const [query, setQuery] = useState("");
-  const [choices, setChoices] = useState<GeoPlace[]>([]);
-  const [selectedPlaceId, setSelectedPlaceId] = useState<number>();
+  const {
+    worldQuery,
+    worldChoices,
+    worldSelectedPlaceId,
+    worldCenter,
+    worldMapMode,
+    set: setStore,
+  } = useExplorerStore();
+
+  const [query, setQuery] = useState(worldQuery);
+  const [choices, setChoicesState] = useState<GeoPlace[]>(worldChoices);
+  const [selectedPlaceId, setSelectedPlaceIdState] = useState<number | undefined>(worldSelectedPlaceId);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string>();
-  const [center, setCenter] = useState(() =>
+  const [center, setCenterState] = useState<WorldCenter>(() =>
     hasParamCoords
       ? { lat: paramLat, lon: paramLon, name: paramName || "Selected location" }
-      : { lat: 23.0225, lon: 72.5714, name: "Ahmedabad" }
+      : worldCenter
   );
   const [historicOnly, setHistoricOnly] = useState(true);
   const [activeId, setActiveId] = useState<string>();
-  const [mapMode, setMapMode] = useState<MapMode>("satellite");
+  const [mapMode, setMapModeState] = useState<MapMode>(worldMapMode);
   const initialMode = useRef(mapMode);
+
+  const setCenter = (next: WorldCenter) => {
+    setCenterState(next);
+    setStore({ worldCenter: next });
+  };
+  const setChoices = (next: GeoPlace[]) => {
+    setChoicesState(next);
+    setStore({ worldChoices: next });
+  };
+  const setSelectedPlaceId = (id?: number) => {
+    setSelectedPlaceIdState(id);
+    setStore({ worldSelectedPlaceId: id });
+  };
+  const setMapMode = (mode: MapMode) => {
+    setMapModeState(mode);
+    setStore({ worldMapMode: mode });
+  };
 
   const geo = useGeoArticles({ lat: center.lat, lon: center.lon }, 10000);
   const items = useMemo(() => {
@@ -89,7 +116,7 @@ export default function WorldPage() {
 
   useEffect(() => {
     if (!mapEl.current || mapRef.current) return;
-    const map = new maplibregl.Map({ container: mapEl.current, style: makeStyle(mapMode), center: [center.lon, center.lat], zoom: 11, attributionControl: { compact: true } });
+    const map = new maplibregl.Map({ container: mapEl.current, style: makeStyle(mapMode), center: [center.lon, center.lat], zoom: 11, attributionControl: false });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     mapRef.current = map;
     return () => { map.remove(); mapRef.current = null; };
@@ -152,6 +179,7 @@ export default function WorldPage() {
     e.preventDefault();
     const term = query.trim();
     if (!term) return;
+    setStore({ worldQuery: term });
     setGeoLoading(true); setGeoError(undefined); setChoices([]);
     try {
       const r = await geocode(term);
