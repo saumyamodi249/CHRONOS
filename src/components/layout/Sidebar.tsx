@@ -1,4 +1,5 @@
-import { NavLink, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuColumns2, LuBookmark, LuTelescope, LuX } from "react-icons/lu";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -24,13 +25,32 @@ export function Logo({ size = "text-3xl" }: { size?: string }) {
 }
 
 export default function Sidebar() {
+  const { pathname } = useLocation();
   const { menuOpen, setMenuOpen } = useUIStore();
   const count = useLiveQuery(() => db.saved.count(), [], 0);
+  const [lastSection, setLastSection] = useState(() => sessionStorage.getItem("chronos-nav") || "/");
 
-  const link = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] transition ${
-      isActive ? "bg-gold/10 text-gold-soft" : "text-[#8b8983] hover:bg-white/[0.04] hover:text-ink"
+  useEffect(() => {
+    const match = [...nav.map((n) => n.to), "/collections"].find((to) =>
+      to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`)
+    );
+    if (match) {
+      setLastSection(match);
+      sessionStorage.setItem("chronos-nav", match);
+    }
+  }, [pathname]);
+
+  const fallbackSection =
+    pathname.startsWith("/artifact") ? (lastSection || "/archive")
+      : pathname.startsWith("/article") ? (lastSection || "/discover")
+        : undefined;
+
+  const linkClass = (to: string) => ({ isActive }: { isActive: boolean }) => {
+    const active = isActive || (fallbackSection !== undefined && fallbackSection === to);
+    return `flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] transition ${
+      active ? "bg-gold/10 text-gold-soft" : "text-[#8b8983] hover:bg-white/[0.04] hover:text-ink"
     }`;
+  };
 
   return (
     <>
@@ -54,7 +74,7 @@ export default function Sidebar() {
 
         <nav className="space-y-1" onClick={() => setMenuOpen(false)}>
           {nav.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} className={link}>
+            <NavLink key={to} to={to} end={end} className={linkClass(to)}>
               <Icon size={17} strokeWidth={1.6} />
               {label}
             </NavLink>
@@ -63,7 +83,7 @@ export default function Sidebar() {
 
         <div className="gold-line my-6 opacity-40" />
 
-        <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={link}>
+        <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={linkClass("/collections")}>
           <LuBookmark size={17} strokeWidth={1.6} />
           My Collection
           {count > 0 && <span className="ml-auto rounded-full bg-gold/20 px-2 py-0.5 text-[10px] text-gold-soft">{count}</span>}
