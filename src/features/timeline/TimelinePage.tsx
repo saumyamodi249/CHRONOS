@@ -122,14 +122,14 @@ export default function TimelinePage() {
 
   return (
     <>
-      <PageHeader eyebrow="Timeline Explorer" title="Five thousand years, one line." description="Drag to pan. Use the buttons, or Ctrl/⌘ + scroll, to zoom between millennia, centuries and decades. Select an event to read its sourced summary.">
+      <PageHeader eyebrow="Timeline Explorer" title="Five thousand years, one line." description="Explore 5,000 years of human history on a single interactive timeline. Discover civilizations, historic milestones, and defining moments across regions and eras. Filter by subject, zoom through time, and uncover the stories that shaped our world.">
         <div className="flex flex-wrap gap-2">
           {ERA_PERIODS.map((p) => <Chip key={p.id} onClick={() => viewTo(p.from, p.to)}>{p.label}</Chip>)}
           <Chip onClick={() => viewTo(MIN, MAX)}>Whole timeline</Chip>
         </div>
       </PageHeader>
 
-      <div className="mx-auto max-w-[1400px] px-5 pt-8 md:px-9">
+      <div className="pt-8">
         <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="label mr-1 text-faint">Region</span>

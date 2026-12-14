@@ -218,11 +218,10 @@ export default function WorldPage() {
               <button
                 key={c.place_id}
                 onClick={() => choose(c)}
-                className={`rounded-full border px-3.5 py-1.5 transition ${
-                  selectedPlaceId === c.place_id
-                    ? "border-gold bg-gold/15 text-gold-soft"
-                    : "border-white/10 text-muted hover:border-gold hover:text-ink"
-                }`}
+                className={`rounded-full border px-3.5 py-1.5 transition ${selectedPlaceId === c.place_id
+                  ? "border-gold bg-gold/15 text-gold-soft"
+                  : "border-white/10 text-muted hover:border-gold hover:text-ink"
+                  }`}
               >
                 {formatPlaceLabel(c)}
               </button>
@@ -231,7 +230,7 @@ export default function WorldPage() {
         )}
       </PageHeader>
 
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-5 pt-8 md:px-9 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid gap-6 pt-8 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative">
           <div ref={mapEl} className="h-[420px] overflow-hidden rounded-xl border border-white/[0.08] lg:h-[640px]" />
           <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-gold/40 bg-bg/90 px-4 py-2 text-xs text-gold-soft backdrop-blur hover:bg-gold hover:text-bg">

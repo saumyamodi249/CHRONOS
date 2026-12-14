@@ -76,7 +76,7 @@ export default function CollectionsPage() {
         </div>
       </PageHeader>
 
-      <div className="mx-auto max-w-[1400px] px-5 pt-8 md:px-9">
+      <div className="pt-8">
         {tab === "saved" && (
           <>
             <div className="mb-8 flex flex-wrap items-center gap-2">

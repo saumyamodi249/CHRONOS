@@ -16,7 +16,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-4 border-b border-white/[0.07] bg-bg/90 px-5 backdrop-blur-xl md:px-9">
+    <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-4 border-b border-white/[0.07] bg-bg/90 px-6 backdrop-blur-xl md:px-12 xl:px-16">
       <div className="flex items-center gap-4">
         <button onClick={() => setMenuOpen(true)} className="text-[#b8b2a7] lg:hidden" aria-label="Open menu">
           <LuMenu size={22} />

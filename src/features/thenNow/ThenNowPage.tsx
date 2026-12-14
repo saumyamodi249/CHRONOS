@@ -92,7 +92,7 @@ export default function ThenNowPage() {
         </form>
       </PageHeader>
 
-      <div className="mx-auto max-w-[1400px] px-5 pt-10 md:px-9">
+      <div className="pt-10">
         {then && now ? <Compare then={then} now={now} /> : (
           <div className="rounded-lg border border-dashed border-white/10 px-6 py-10 text-center text-sm text-muted">Choose one photo from each side to start comparing.</div>
         )}

@@ -33,7 +33,7 @@ export default function ArtifactPage() {
   const dateLabel = item.dateKind === "created" ? "Date made" : item.dateKind === "event" ? "Event date" : "Date";
 
   return (
-    <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pt-10 md:px-9 lg:grid-cols-[1.3fr_1fr]">
+    <div className="grid gap-10 pt-10 lg:grid-cols-[1.3fr_1fr]">
       <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0e11]">
         <SafeImage src={item.fullImageUrl ?? item.imageUrl} alt={item.title} className="max-h-[78vh] w-full object-contain" />
       </div>
