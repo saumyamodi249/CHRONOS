@@ -18,26 +18,34 @@ interface Placed { ev: TimelineEvent; x: number; lane: number | null }
 
 function Detail({ ev }: { ev: TimelineEvent }) {
   const { data, isLoading, error } = useWikiSummary(ev.wiki);
+  const img = data?.originalimage?.source ?? data?.thumbnail?.source;
   return (
-    <div className="grid gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:grid-cols-[240px_1fr] md:p-7">
-      <SafeImage src={data?.thumbnail?.source} alt={ev.title} className="h-48 w-full rounded-md object-cover md:h-full md:min-h-[200px]" />
-      <div>
-        <p className="label text-gold">{ev.subject} · {ev.region}</p>
-        <h3 className="mt-2 font-serif text-3xl text-ink md:text-4xl">{ev.title}</h3>
-        <p className="mt-1 text-sm text-gold-soft">
-          {ev.approx ? "c. " : ""}{formatYear(ev.year)}
-          {ev.approx && <span className="ml-2 text-xs text-faint">traditional or estimated date</span>}
-        </p>
-        {isLoading ? <Spinner /> : error ? (
-          <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
-        ) : (
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#b4aea3]">{truncate(data?.extract, 520)}</p>
-        )}
-        <div className="mt-5 flex flex-wrap gap-4 text-xs">
+    <div className="grid items-stretch gap-8 rounded-xl border border-white/[0.08] bg-card p-6 md:grid-cols-[1fr_340px] md:p-8 lg:grid-cols-[1fr_420px]">
+      <div className="flex flex-col justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="label text-gold">{ev.subject} · {ev.region}</span>
+            <span className="text-xs text-white/20">•</span>
+            <span className="font-serif text-lg text-gold-soft">
+              {ev.approx ? "c. " : ""}{formatYear(ev.year)}
+            </span>
+            {ev.approx && <span className="text-[11px] text-faint">(estimated)</span>}
+          </div>
+          <h3 className="mt-2 font-serif text-3xl leading-tight text-ink md:text-4xl">{ev.title}</h3>
+          {isLoading ? <Spinner /> : error ? (
+            <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
+          ) : (
+            <p className="mt-4 text-sm leading-7 text-[#b4aea3]">{truncate(data?.extract, 520)}</p>
+          )}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-xs">
           <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
           <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
-          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft">Source: Wikipedia <LuExternalLink size={12} /></a>}
+          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="ml-auto flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft">Source: Wikipedia <LuExternalLink size={12} /></a>}
         </div>
+      </div>
+      <div className="overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11]">
+        <SafeImage src={img} alt={ev.title} className="h-64 w-full object-cover md:h-full md:min-h-[280px]" />
       </div>
     </div>
   );
@@ -122,7 +130,7 @@ export default function TimelinePage() {
 
   return (
     <>
-      <PageHeader eyebrow="Timeline Explorer" title="Five thousand years, one line." description="Explore 5,000 years of human history on a single interactive timeline. Discover civilizations, historic milestones, and defining moments across regions and eras. Filter by subject, zoom through time, and uncover the stories that shaped our world.">
+      <PageHeader eyebrow="Timeline Explorer" title="Five thousand years, one line." description="Explore 5,000 years of human history across eras, regions, and subjects. Pan, zoom, and select any milestone to uncover its story.">
         <div className="flex flex-wrap gap-2">
           {ERA_PERIODS.map((p) => <Chip key={p.id} onClick={() => viewTo(p.from, p.to)}>{p.label}</Chip>)}
           <Chip onClick={() => viewTo(MIN, MAX)}>Whole timeline</Chip>
