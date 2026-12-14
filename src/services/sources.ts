@@ -11,8 +11,10 @@ import { locToItem, europeanaToItem, commonsToItem } from "./adapters/archiveAda
 const nonNull = (x: HistoricalItem | null): x is HistoricalItem => x !== null;
 
 export async function fetchWikipedia(q: string, limit = 12): Promise<SourceResult> {
-  const pages = await searchWikipedia(q, limit);
-  const items = cacheItems(pages.map(wikiPageToItem));
+  const pages = await searchWikipedia(q, Math.min(limit * 2, 20));
+  const all = cacheItems(pages.map(wikiPageToItem));
+  const withImages = all.filter((i) => Boolean(i.imageUrl)).slice(0, limit);
+  const items = withImages.length > 0 ? withImages : all.slice(0, limit);
   return { items, total: items.length };
 }
 

@@ -56,8 +56,8 @@ export async function searchWikipedia(q: string, limit = 12): Promise<WikiPage[]
   const { data } = await http.get(ACTION, {
     params: {
       action: "query", format: "json", origin: "*",
-      generator: "search", gsrsearch: q, gsrlimit: limit, gsrnamespace: 0,
-      prop: "pageimages|extracts|info", piprop: "thumbnail", pithumbsize: 700, pilimit: "max", pilicense: "any",
+      generator: "search", gsrsearch: q, gsrlimit: Math.min(limit, 20), gsrnamespace: 0,
+      prop: "pageimages|extracts|description|info", piprop: "thumbnail", pithumbsize: 700, pilimit: "max", pilicense: "any",
       exintro: 1, explaintext: 1, exsentences: 3, exlimit: "max", inprop: "url",
     },
   });
