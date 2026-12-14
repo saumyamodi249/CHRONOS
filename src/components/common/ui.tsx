@@ -1,16 +1,73 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { LuTriangleAlert, LuImageOff, LuLoader, LuSearchX, LuChevronLeft, LuChevronRight } from "react-icons/lu";
+
+const fallbackCache = new Map<string, string | null>();
+
+async function findCommonsThumb(query: string): Promise<string | null> {
+  const key = query.trim().toLowerCase();
+  if (!key || key === "historic site") return null;
+  if (fallbackCache.has(key)) return fallbackCache.get(key) ?? null;
+  try {
+    const params = new URLSearchParams({
+      action: "query", format: "json", origin: "*",
+      generator: "search", gsrsearch: query, gsrnamespace: "6", gsrlimit: "3",
+      prop: "imageinfo", iiprop: "url|mime", iiurlwidth: "500",
+    });
+    const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const pages = data?.query?.pages ? (Object.values(data.query.pages) as Array<{ imageinfo?: Array<{ thumburl?: string; url?: string; mime?: string }> }>) : [];
+    const hit = pages.find((p) => {
+      const m = p.imageinfo?.[0]?.mime ?? "";
+      return m === "image/jpeg" || m === "image/png";
+    });
+    const url = hit?.imageinfo?.[0]?.thumburl ?? hit?.imageinfo?.[0]?.url ?? null;
+    fallbackCache.set(key, url);
+    return url;
+  } catch {
+    return null;
+  }
+}
 
 export function SafeImage({ src, alt, className = "" }: { src?: string; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false);
-  if (!src || failed) {
+  const [fallback, setFallback] = useState<string | null>(null);
+
+  useEffect(() => {
+    setFailed(false);
+    setFallback(null);
+  }, [src, alt]);
+
+  useEffect(() => {
+    if ((src && !failed) || !alt) return;
+    let cancelled = false;
+    void findCommonsThumb(alt).then((url) => {
+      if (!cancelled && url) setFallback(url);
+    });
+    return () => { cancelled = true; };
+  }, [src, failed, alt]);
+
+  const activeSrc = !src || failed ? fallback : src;
+  if (!activeSrc) {
     return (
       <div className={`flex items-center justify-center bg-[#14151a] text-faint ${className}`} role="img" aria-label={alt}>
         <LuImageOff size={22} strokeWidth={1.4} />
       </div>
     );
   }
-  return <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} className={className} />;
+  return (
+    <img
+      src={activeSrc}
+      alt={alt}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => {
+        if (activeSrc === fallback) setFallback(null);
+        else setFailed(true);
+      }}
+      className={className}
+    />
+  );
 }
 
 export function SectionHeading({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
