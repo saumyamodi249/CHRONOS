@@ -7,7 +7,7 @@ import { PageHeader, Spinner, ErrorState, EmptyState, SafeImage } from "../../co
 import SaveButton from "../../components/common/SaveButton";
 import { linkFor } from "../../components/cards/ItemCard";
 import { useGeoArticles } from "../../services/queries";
-import { geocode, formatPlaceLabel, type GeoPlace } from "../../services/api/nominatim";
+import { geocode, reverseGeocode, formatPlaceLabel, type GeoPlace } from "../../services/api/nominatim";
 import { getWikiSummary } from "../../services/api/wikipedia";
 import { useExplorerStore, type WorldCenter } from "../../store/useExplorerStore";
 import { truncate } from "../../utils/text";
@@ -192,7 +192,8 @@ export default function WorldPage() {
         // If Nominatim only returned small POIs (e.g. airport/bus port), try Wikipedia's coordinates for the city itself.
         const wiki = await getWikiSummary(term).catch(() => undefined);
         if (wiki?.coordinates) {
-          const a = unique[0]?.address;
+          const rev = await reverseGeocode(wiki.coordinates.lat, wiki.coordinates.lon).catch(() => undefined);
+          const a = rev?.address;
           const label = [wiki.title, a?.state, a?.country].filter(Boolean).join(", ");
           const synthetic: GeoPlace = {
             place_id: -Date.now(),
