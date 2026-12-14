@@ -1,0 +1,154 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { LuArrowRight, LuChevronRight } from "react-icons/lu";
+import DiscoverBar from "../../components/common/DiscoverBar";
+import { SafeImage, SectionHeading, CardSkeletons, ErrorState } from "../../components/common/ui";
+import ItemCard from "../../components/cards/ItemCard";
+import WikiImageCard from "../../components/cards/WikiImageCard";
+import { useOnThisDay, useWikiSummary } from "../../services/queries";
+import { ERA_PERIODS } from "../../data/periods";
+import { STORIES } from "../../data/stories";
+import { formatYear } from "../../utils/year";
+
+const HERO = [
+  "Great Wall of China",
+  "Petra",
+  "Colosseum",
+  "Chichen Itza",
+  "Machu Picchu",
+  "Taj Mahal",
+  "Christ the Redeemer (statue)",
+];
+const ERA_IMAGES: Record<string, string> = {
+  ancient: "Great Pyramid of Giza", medieval: "Alhambra", renaissance: "Florence Cathedral", modern: "Eiffel Tower",
+};
+const ERA_BLURBS: Record<string, string> = {
+  ancient: "The birth of cities, writing and empires.", medieval: "Kingdoms, trade routes and cathedrals.",
+  renaissance: "A rebirth of art and learning.", modern: "A world remade by revolution and industry.",
+};
+const CIVILIZATIONS = ["Ancient Egypt", "Roman Empire", "Mughal Empire", "Maya civilization", "Han dynasty", "Ottoman Empire"];
+
+function Hero() {
+  const [i, setI] = useState(0);
+  const { data } = useWikiSummary(HERO[i]);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % HERO.length), 4500);
+    return () => clearInterval(t);
+  }, []);
+  const img = data?.originalimage?.source ?? data?.thumbnail?.source;
+
+  return (
+    <section className="px-5 pt-6 md:px-9 md:pt-9">
+      <div className="relative mx-auto flex min-h-[600px] max-w-[1400px] flex-col justify-end overflow-hidden rounded-xl border border-white/[0.08] bg-surface">
+        <AnimatePresence mode="wait">
+          <motion.div key={HERO[i]} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
+            <SafeImage src={img} alt={data?.title ?? "Historic site"} className="h-full w-full object-cover object-center" />
+          </motion.div>
+        </AnimatePresence>
+        <div className="hero-shade absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
+
+        <div className="relative p-7 md:p-14">
+          <h1 className="font-serif text-6xl font-medium leading-[0.96] tracking-tight text-[#f0e9dc] sm:text-7xl lg:text-[96px]">
+            Choose a place.<br />Choose a time.<br />
+            <span className="italic text-[#c5a875]">Discover its past.</span>
+          </h1>
+          <p className="mt-6 max-w-md text-sm leading-7 text-[#c3bdb2] md:text-base">
+            Articles, archival photographs and museum objects from four collections, gathered around one place and one period.
+          </p>
+          <div className="mt-9"><DiscoverBar /></div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/55">
+            <span>Now showing: {data?.title ?? "…"} {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="underline decoration-white/30 hover:text-gold-soft">(Wikipedia)</a>}</span>
+            <div className="flex gap-2">
+              {HERO.map((h, n) => (
+                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-1 w-9 transition ${n === i ? "bg-gold" : "bg-white/25 hover:bg-white/50"}`} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Today() {
+  const { data, isLoading, error, refetch } = useOnThisDay();
+  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  return (
+    <section className="mx-auto max-w-[1400px] px-5 pt-24 md:px-9">
+      <SectionHeading eyebrow={`Today in history · ${today}`} title="What happened on this day" description="Dated events from Wikipedia's “On this day” feed." />
+      {isLoading ? <CardSkeletons count={4} /> : error ? <ErrorState error={error} onRetry={() => refetch()} /> : (
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {(data ?? []).slice(0, 8).map((item) => (
+            <div key={item.id + item.year} className="flex flex-col">
+              <p className="mb-3 font-serif text-4xl text-gold/80">{item.year !== undefined ? formatYear(item.year) : ""}</p>
+              <ItemCard item={item} aspect="h-40" />
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Eras() {
+  return (
+    <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+      <SectionHeading eyebrow="Explore through time" title="Choose your era." description="Each era opens the timeline at that period." />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {ERA_PERIODS.map((era) => (
+          <WikiImageCard key={era.id} title={ERA_IMAGES[era.id]} label={era.label} blurb={`${ERA_BLURBS[era.id]} ${formatYear(era.from)} to ${era.to >= 2000 ? "present" : formatYear(era.to)}.`} to={`/timeline?from=${era.from}&to=${era.to}`} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Civilizations() {
+  return (
+    <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+      <SectionHeading eyebrow="Featured civilizations" title="Worlds worth knowing" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {CIVILIZATIONS.map((c) => (
+          <WikiImageCard key={c} title={c} to={`/article/${encodeURIComponent(c)}`} height="h-[280px]" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function StoriesTeaser() {
+  return (
+    <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+      <SectionHeading eyebrow="Stories" title="History, retold." action={<Link to="/stories" className="flex items-center gap-1 text-sm text-gold-soft hover:underline">All stories <LuChevronRight size={15} /></Link>} />
+      <div className="grid gap-4 md:grid-cols-3">
+        {STORIES.slice(0, 3).map((s) => (
+          <WikiImageCard key={s.slug} title={s.cover} label={s.title} blurb={s.deck} to={`/stories/${s.slug}`} height="h-[360px]" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Today />
+      <Eras />
+      <Civilizations />
+      <StoriesTeaser />
+      <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+        <div className="gold-line mb-14" />
+        <div className="flex flex-col items-center text-center">
+          <h2 className="font-serif text-5xl text-ink md:text-7xl">The past is always present.</h2>
+          <p className="mt-5 max-w-md text-sm leading-7 text-muted">Start with a place you know and see how far back it goes.</p>
+          <Link to="/discover" className="mt-8 flex items-center gap-3 border border-gold/50 px-7 py-4 text-xs text-gold-soft transition hover:bg-gold hover:text-bg">
+            Open Discover <LuArrowRight size={14} />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
