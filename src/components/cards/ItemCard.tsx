@@ -16,15 +16,14 @@ function dateBadge(item: HistoricalItem) {
 
 export default function ItemCard({ item, aspect = "h-48" }: { item: HistoricalItem; aspect?: string }) {
   return (
-    <article className="group relative row-span-5 grid h-full grid-rows-subgrid overflow-hidden rounded-lg border border-white/[0.07] bg-card transition hover:border-gold/40">
+    <article className="group relative row-span-4 grid h-full grid-rows-subgrid overflow-hidden rounded-lg border border-white/[0.07] bg-card transition hover:border-gold/40">
       <Link to={linkFor(item)} className="contents">
         <div className={`relative overflow-hidden ${aspect}`}>
           <SafeImage src={item.imageUrl} alt={item.title} className="h-full w-full object-cover object-[center_20%] transition duration-700 group-hover:scale-105" />
         </div>
         <p className="label px-4 pt-4 text-[9px] text-gold">{dateBadge(item)}</p>
         <h3 className="line-clamp-2 px-4 pt-2 font-serif text-[20px] leading-snug text-ink">{truncate(item.title, 90)}</h3>
-        <p className="px-4 pt-2 text-xs leading-5 text-muted">{item.description ? truncate(item.description, 120) : ""}</p>
-        <p className="mt-auto px-4 pb-4 pt-4 text-[11px] text-faint">{item.source}</p>
+        <p className="mb-4 line-clamp-4 px-4 pt-2 text-xs leading-5 text-muted">{item.description ? truncate(item.description, 185) : ""}</p>
       </Link>
       <div className="absolute right-3 top-3">
         <SaveButton item={item} />
