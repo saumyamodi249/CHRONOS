@@ -26,10 +26,10 @@ export default function ArticlePage() {
 
   return (
     <article>
-      <div className="relative h-[420px] overflow-hidden border-b border-white/[0.07] md:h-[520px]">
-        <SafeImage src={hero} alt={s.title} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/10" />
-        <div className="relative flex h-full max-w-[1100px] flex-col justify-end px-6 pb-10 md:px-10">
+      <div className="relative h-[480px] overflow-hidden border-b border-white/[0.07] md:h-[600px]">
+        <SafeImage src={hero} alt={s.title} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/10" />
+        <div className="absolute inset-x-0 bottom-0 flex max-w-[1100px] flex-col justify-end px-6 pb-10 md:px-10">
           <p className="label mb-3 text-gold">Article · Wikipedia</p>
           <h1 className="font-serif text-5xl font-medium leading-[1.02] text-ink md:text-7xl">{s.title}</h1>
           {s.description && <p className="mt-3 text-base text-[#c3bdb2]">{s.description}</p>}
