@@ -87,7 +87,7 @@ export default function ThenNowPage() {
     <>
       <PageHeader eyebrow="Then & Now" title="See how a place has changed." description="Pick a place, choose one historical photograph and one modern photograph, then slide between them. Only photographs with a known date are offered.">
         <form onSubmit={submit} className="flex max-w-2xl gap-3">
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="A city or landmark, e.g. Jama Masjid Ahmedabad" aria-label="Place" className="h-12 flex-1 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="A city or landmark, e.g. Jama Masjid Ahmedabad" aria-label="Place" className="h-12 flex-1 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
           <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Find photos</button>
         </form>
       </PageHeader>
