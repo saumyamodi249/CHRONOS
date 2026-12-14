@@ -29,14 +29,14 @@ export default function ArticlePage() {
       <div className="relative h-[420px] overflow-hidden border-b border-white/[0.07] md:h-[520px]">
         <SafeImage src={hero} alt={s.title} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/10" />
-        <div className="relative mx-auto flex h-full max-w-[1100px] flex-col justify-end px-5 pb-10 md:px-9">
+        <div className="relative flex h-full max-w-[1100px] flex-col justify-end px-6 pb-10 md:px-10">
           <p className="label mb-3 text-gold">Article · Wikipedia</p>
           <h1 className="font-serif text-5xl font-medium leading-[1.02] text-ink md:text-7xl">{s.title}</h1>
           {s.description && <p className="mt-3 text-base text-[#c3bdb2]">{s.description}</p>}
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1100px] px-5 pt-10 md:px-9">
+      <div className="max-w-[1100px] pt-10">
         <div className="mb-10 flex flex-wrap items-center gap-4">
           <SaveButton item={item} variant="full" />
           <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 border border-white/20 px-5 py-3 text-xs hover:border-gold">Read on Wikipedia <LuExternalLink size={13} /></a>

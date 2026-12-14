@@ -68,7 +68,7 @@ export default function ArchivePage() {
         </div>
       </PageHeader>
 
-      <div className="mx-auto max-w-[1400px] px-5 pt-8 md:px-9">
+      <div className="pt-8">
         <p className="mb-6 border-l-2 border-gold/50 pl-4 text-xs leading-5 text-muted"><span className="text-ink">Licence note.</span> {info.licence} {source !== "met" && source !== "commons" && range.from === undefined && "Year filters use positive (CE) years."}</p>
 
         {source === "europeana" && !EUROPEANA_KEY ? (

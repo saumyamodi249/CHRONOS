@@ -86,7 +86,7 @@ export default function DiscoverPage() {
         </form>
       </PageHeader>
 
-      <div className="mx-auto max-w-[1400px] px-5 pb-10 md:px-9">
+      <div className="pb-10">
         {!hasQuery ? (
           <div className="mt-12"><EmptyState title="Pick a place to begin" hint="Try “Ahmedabad” with the 15th century and Architecture, or “Egypt” in the Ancient World." /></div>
         ) : (

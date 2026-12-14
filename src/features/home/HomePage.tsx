@@ -39,8 +39,8 @@ function Hero() {
   const img = data?.originalimage?.source ?? data?.thumbnail?.source;
 
   return (
-    <section className="px-5 pt-6 md:px-9 md:pt-9">
-      <div className="relative mx-auto flex min-h-[600px] max-w-[1400px] flex-col justify-end overflow-hidden rounded-xl border border-white/[0.08] bg-surface">
+    <section className="pt-6 md:pt-9">
+      <div className="relative flex min-h-[600px] flex-col justify-end overflow-hidden rounded-xl border border-white/[0.08] bg-surface">
         <AnimatePresence mode="wait">
           <motion.div key={HERO[i]} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
             <SafeImage src={img} alt={data?.title ?? "Historic site"} className="h-full w-full object-cover object-center" />
@@ -76,7 +76,7 @@ function Today() {
   const { data, isLoading, error, refetch } = useOnThisDay();
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   return (
-    <section className="mx-auto max-w-[1400px] px-5 pt-24 md:px-9">
+    <section className="pt-24">
       <SectionHeading eyebrow={`Today in history · ${today}`} title="What happened on this day" description="Dated events from Wikipedia's “On this day” feed." />
       {isLoading ? <CardSkeletons count={4} /> : error ? <ErrorState error={error} onRetry={() => refetch()} /> : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -94,7 +94,7 @@ function Today() {
 
 function Eras() {
   return (
-    <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+    <section className="pt-28">
       <SectionHeading eyebrow="Explore through time" title="Choose your era." description="Each era opens the timeline at that period." />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {ERA_PERIODS.map((era) => (
@@ -107,7 +107,7 @@ function Eras() {
 
 function Civilizations() {
   return (
-    <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+    <section className="pt-28">
       <SectionHeading eyebrow="Featured civilizations" title="Worlds worth knowing" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CIVILIZATIONS.map((c) => (
@@ -120,7 +120,7 @@ function Civilizations() {
 
 function StoriesTeaser() {
   return (
-    <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+    <section className="pt-28">
       <SectionHeading eyebrow="Stories" title="History, retold." action={<Link to="/stories" className="flex items-center gap-1 text-sm text-gold-soft hover:underline">All stories <LuChevronRight size={15} /></Link>} />
       <div className="grid gap-4 md:grid-cols-3">
         {STORIES.slice(0, 3).map((s) => (
@@ -139,7 +139,7 @@ export default function HomePage() {
       <Eras />
       <Civilizations />
       <StoriesTeaser />
-      <section className="mx-auto max-w-[1400px] px-5 pt-28 md:px-9">
+      <section className="pt-28">
         <div className="gold-line mb-14" />
         <div className="flex flex-col items-center text-center">
           <h2 className="font-serif text-5xl text-ink md:text-7xl">The past is always present.</h2>

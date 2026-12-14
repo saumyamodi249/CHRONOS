@@ -44,14 +44,14 @@ export default function StoryPage() {
       <div className="relative h-[460px] overflow-hidden border-b border-white/[0.07]">
         <SafeImage src={cover.data?.originalimage?.source ?? cover.data?.thumbnail?.source} alt={story.title} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/20" />
-        <div className="relative mx-auto flex h-full max-w-[1100px] flex-col justify-end px-5 pb-12 md:px-9">
+        <div className="relative flex h-full max-w-[1100px] flex-col justify-end px-6 pb-12 md:px-10">
           <Link to="/stories" className="mb-6 flex items-center gap-2 text-xs text-muted hover:text-gold-soft"><LuArrowLeft size={14} /> All stories</Link>
           <p className="label mb-3 text-gold">{story.category}</p>
           <h1 className="font-serif text-5xl font-medium leading-[1.02] md:text-7xl">{story.title}</h1>
           <p className="mt-4 max-w-xl text-base text-[#c3bdb2]">{story.deck}</p>
         </div>
       </div>
-      <div className="mx-auto max-w-[1100px] px-5 md:px-9">
+      <div className="max-w-[1100px]">
         {story.chapters.map((c, i) => <Chapter key={c.wiki} ch={c} index={i} />)}
       </div>
     </div>

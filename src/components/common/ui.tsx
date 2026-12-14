@@ -33,13 +33,11 @@ export function SectionHeading({ eyebrow, title, description, action }: { eyebro
 
 export function PageHeader({ eyebrow, title, description, children }: { eyebrow: string; title: string; description?: string; children?: ReactNode }) {
   return (
-    <div className="border-b border-white/[0.07] px-5 pb-8 pt-10 md:px-9 md:pt-14">
-      <div className="mx-auto max-w-[1400px]">
-        <p className="label mb-3 text-gold">{eyebrow}</p>
-        <h1 className="font-serif text-5xl font-medium leading-[1.02] text-ink md:text-7xl">{title}</h1>
-        {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">{description}</p>}
-        {children && <div className="mt-7">{children}</div>}
-      </div>
+    <div className="border-b border-white/[0.07] pb-8 pt-10 md:pt-14">
+      <p className="label mb-3 text-gold">{eyebrow}</p>
+      <h1 className="font-serif text-5xl font-medium leading-[1.02] text-ink md:text-7xl">{title}</h1>
+      {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">{description}</p>}
+      {children && <div className="mt-7">{children}</div>}
     </div>
   );
 }
@@ -114,9 +112,8 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-4 py-2 text-xs transition ${
-        active ? "border-gold bg-gold/15 text-gold-soft" : "border-white/10 text-muted hover:border-gold/50 hover:text-ink"
-      }`}
+      className={`rounded-full border px-4 py-2 text-xs transition ${active ? "border-gold bg-gold/15 text-gold-soft" : "border-white/10 text-muted hover:border-gold/50 hover:text-ink"
+        }`}
     >
       {children}
     </button>
