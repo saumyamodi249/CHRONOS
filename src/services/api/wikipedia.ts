@@ -56,7 +56,7 @@ export async function searchWikipedia(q: string, limit = 12): Promise<WikiPage[]
     params: {
       action: "query", format: "json", origin: "*",
       generator: "search", gsrsearch: q, gsrlimit: limit, gsrnamespace: 0,
-      prop: "pageimages|extracts|info", piprop: "thumbnail", pithumbsize: 700,
+      prop: "pageimages|extracts|info", piprop: "thumbnail", pithumbsize: 700, pilicense: "any",
       exintro: 1, explaintext: 1, exsentences: 3, exlimit: "max", inprop: "url",
     },
   });
@@ -91,7 +91,7 @@ export async function geoSearchWikipedia(lat: number, lon: number, radius = 1000
       action: "query", format: "json", origin: "*",
       generator: "geosearch", ggscoord: `${lat}|${lon}`, ggsradius: Math.min(radius, 10000), ggslimit: 20,
       prop: "coordinates|pageimages|extracts|info", colimit: "max",
-      piprop: "thumbnail", pithumbsize: 500, exintro: 1, explaintext: 1, exsentences: 2, exlimit: "max",
+      piprop: "thumbnail", pithumbsize: 500, pilicense: "any", exintro: 1, explaintext: 1, exsentences: 2, exlimit: "max",
       inprop: "url",
     },
   });
