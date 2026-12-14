@@ -235,7 +235,7 @@ export default function WorldPage() {
         <form onSubmit={submit} className="flex max-w-2xl gap-3">
           <div className="relative flex-1">
             <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full rounded-[10px] border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
           </div>
           <button className="h-12 rounded-[10px] bg-gold px-7 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Go</button>
         </form>

@@ -72,13 +72,13 @@ export default function DiscoverPage() {
     <>
       <PageHeader eyebrow="Discover" title="Choose a place. Choose a time." description="One search, four collections. Results are grouped by source so you can see what each one contributes.">
         <form onSubmit={submit} className="grid gap-3 md:grid-cols-[1.3fr_1fr_1fr_1fr_auto]">
-          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-12 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-12 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <select value={periodP} onChange={(e) => update({ period: e.target.value })} aria-label="Period" className="h-12 border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
+          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+          <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+          <select value={periodP} onChange={(e) => update({ period: e.target.value })} aria-label="Period" className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
             <option value="">Any time</option>
             {PERIODS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
-          <select value={topicP} onChange={(e) => update({ topic: e.target.value })} aria-label="Topic" className="h-12 border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
+          <select value={topicP} onChange={(e) => update({ topic: e.target.value })} aria-label="Topic" className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
             <option value="">Any topic</option>
             {TOPICS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>

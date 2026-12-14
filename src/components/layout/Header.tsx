@@ -32,7 +32,7 @@ export default function Header() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search all of history"
           aria-label="Search all of history"
-          className="h-10 w-full rounded-full border border-white/10 bg-white/[0.035] pl-9 pr-3 text-xs text-ink outline-none transition placeholder:text-faint focus:border-gold/50"
+          className="h-10 w-full rounded-[10px] border border-white/10 bg-white/[0.035] pl-9 pr-3 text-xs text-ink outline-none transition placeholder:text-faint focus:border-gold/50"
         />
       </form>
     </header>
