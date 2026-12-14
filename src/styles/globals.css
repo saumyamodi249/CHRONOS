@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08090b;
+  --color-surface: #151619;
+  --color-card: #111216;
+  --color-gold: #b99a65;
+  --color-gold-soft: #d2b98e;
+  --color-ink: #e9e2d5;
+  --color-muted: #8f8a80;
+  --color-faint: #5f5b54;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+
+html { background: #08090b; scroll-behavior: smooth; }
+body {
+  margin: 0; min-width: 320px; min-height: 100vh;
+  background: #08090b; color: #e9e2d5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+::selection { background: #b99a65; color: #08090b; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #08090b; }
+::-webkit-scrollbar-thumb { background: #4a4030; border-radius: 20px; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #b99a65; outline-offset: 2px; }
+
+.font-serif { font-family: var(--font-serif); }
+.label { font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
+.gold-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(185,154,101,.6), transparent); }
+.hero-shade { background: linear-gradient(90deg, rgba(8,9,11,.96) 0%, rgba(8,9,11,.74) 45%, rgba(8,9,11,.15) 100%); }
+
+.maplibregl-map { font-family: var(--font-sans); }
+.maplibregl-popup-content { background: #151619; color: #e9e2d5; border: 1px solid rgba(185,154,101,.3); border-radius: 8px; padding: 12px 14px; }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #151619; }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: #151619; }
+.maplibregl-ctrl-group { background: #151619 !important; }
+.maplibregl-ctrl-group button + button { border-top: 1px solid #2a2b30 !important; }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
