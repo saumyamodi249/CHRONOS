@@ -7,7 +7,7 @@ import { PageHeader, Spinner, ErrorState, EmptyState, SafeImage } from "../../co
 import SaveButton from "../../components/common/SaveButton";
 import { linkFor } from "../../components/cards/ItemCard";
 import { useGeoArticles } from "../../services/queries";
-import { geocode, type GeoPlace } from "../../services/api/nominatim";
+import { geocode, formatPlaceLabel, type GeoPlace } from "../../services/api/nominatim";
 import { getWikiSummary } from "../../services/api/wikipedia";
 import { truncate } from "../../utils/text";
 
@@ -58,6 +58,8 @@ export default function WorldPage() {
   const markers = useRef<maplibregl.Marker[]>([]);
 
   const [query, setQuery] = useState("");
+  const [choices, setChoices] = useState<GeoPlace[]>([]);
+  const [selectedPlaceId, setSelectedPlaceId] = useState<number>();
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string>();
   const [center, setCenter] = useState({ lat: 23.0225, lon: 72.5714, name: "Ahmedabad" });
@@ -107,40 +109,52 @@ export default function WorldPage() {
 
   const choose = (p: GeoPlace) => {
     const lat = Number(p.lat), lon = Number(p.lon);
-    setCenter({ lat, lon, name: p.name || p.display_name.split(",")[0] });
+    const label = formatPlaceLabel(p);
+    setSelectedPlaceId(p.place_id);
+    setCenter({ lat, lon, name: label.split(",")[0] || p.name });
     const [s, n, w, e] = p.boundingbox.map(Number);
     if (Math.max(n - s, e - w) > 1) mapRef.current?.fitBounds([[w, s], [e, n]], { padding: 40, duration: 1400 });
     else fly(lat, lon, 11);
   };
 
-  const pickBestPlace = (places: GeoPlace[]) => {
-    const area = places.find((p) => p.type === "city" || p.type === "town" || p.type === "administrative" || p.type === "country");
-    if (area) return area;
-    return [...places].sort((a, b) => {
-      const [as, an, aw, ae] = a.boundingbox.map(Number);
-      const [bs, bn, bw, be] = b.boundingbox.map(Number);
-      return (bn - bs) * (be - bw) - (an - as) * (ae - aw);
-    })[0];
+  const isSettlement = (p: GeoPlace) =>
+    p.type === "city" || p.type === "town" || p.type === "village" || p.type === "administrative" || p.type === "country";
+
+  const dedupeByCityStateCountry = (places: GeoPlace[]) => {
+    const sorted = [...places].sort((a, b) => Number(isSettlement(b)) - Number(isSettlement(a)));
+    const seen = new Set<string>();
+    const out: GeoPlace[] = [];
+    for (const p of sorted) {
+      const key = formatPlaceLabel(p).toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(p);
+      }
+    }
+    return out;
   };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const term = query.trim();
     if (!term) return;
-    setGeoLoading(true); setGeoError(undefined);
+    setGeoLoading(true); setGeoError(undefined); setChoices([]);
     try {
       const r = await geocode(term);
-      const best = r.length ? pickBestPlace(r) : undefined;
-      if (best && (best.type === "city" || best.type === "town" || best.type === "administrative" || best.type === "country")) {
-        choose(best);
+      const unique = dedupeByCityStateCountry(r);
+      const settlements = unique.filter(isSettlement);
+      if (settlements.length > 0) {
+        setChoices(settlements);
+        choose(settlements[0]);
       } else {
         // If Nominatim only returned small POIs (e.g. airport/bus port), try Wikipedia's coordinates for the city itself.
         const wiki = await getWikiSummary(term).catch(() => undefined);
         if (wiki?.coordinates) {
           setCenter({ lat: wiki.coordinates.lat, lon: wiki.coordinates.lon, name: wiki.title });
           fly(wiki.coordinates.lat, wiki.coordinates.lon, 11);
-        } else if (best) {
-          choose(best);
+        } else if (unique[0]) {
+          setChoices(unique);
+          choose(unique[0]);
         } else {
           setGeoError("No matching place found. Try a city or country name.");
         }
@@ -167,6 +181,23 @@ export default function WorldPage() {
         </form>
         {geoLoading && <Spinner label="Finding place" />}
         {geoError && <p className="mt-3 text-sm text-red-300/80">{geoError}</p>}
+        {choices.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2 text-xs">
+            {choices.map((c) => (
+              <button
+                key={c.place_id}
+                onClick={() => choose(c)}
+                className={`rounded-full border px-3.5 py-1.5 transition ${
+                  selectedPlaceId === c.place_id
+                    ? "border-gold bg-gold/15 text-gold-soft"
+                    : "border-white/10 text-muted hover:border-gold hover:text-ink"
+                }`}
+              >
+                {formatPlaceLabel(c)}
+              </button>
+            ))}
+          </div>
+        )}
       </PageHeader>
 
       <div className="mx-auto grid max-w-[1400px] gap-6 px-5 pt-8 md:px-9 lg:grid-cols-[1.5fr_1fr]">
