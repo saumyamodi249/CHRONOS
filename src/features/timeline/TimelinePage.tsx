@@ -39,8 +39,8 @@ function Detail({ ev }: { ev: TimelineEvent }) {
           )}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-xs">
-          <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
-          <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
+          <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
+          <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
           {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="ml-auto flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft">Source: Wikipedia <LuExternalLink size={12} /></a>}
         </div>
       </div>
@@ -155,10 +155,10 @@ export default function TimelinePage() {
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 text-xs text-muted">
             <span>{spanLabel} · {placed.filter((p) => p.lane !== null).length} of {filtered.length} events labelled</span>
             <div className="flex items-center gap-1">
-              <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuChevronLeft size={16} /></button>
-              <button aria-label="Later" onClick={() => shift(1)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuChevronRight size={16} /></button>
-              <button aria-label="Zoom out" onClick={() => zoomBy(0.5)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuZoomOut size={16} /></button>
-              <button aria-label="Zoom in" onClick={() => zoomBy(2)} className="rounded p-2 hover:bg-white/5 hover:text-gold"><LuZoomIn size={16} /></button>
+              <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronLeft size={16} /></button>
+              <button aria-label="Later" onClick={() => shift(1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronRight size={16} /></button>
+              <button aria-label="Zoom out" onClick={() => zoomBy(0.5)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuZoomOut size={16} /></button>
+              <button aria-label="Zoom in" onClick={() => zoomBy(2)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuZoomIn size={16} /></button>
             </div>
           </div>
 

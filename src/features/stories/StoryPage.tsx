@@ -22,7 +22,7 @@ function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
           <>
             <p className="mt-5 font-serif text-xl leading-relaxed text-[#c9c2b4]">{data.extract}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4 text-xs">
-              <Link to={`/article/${encodeURIComponent(ch.wiki)}`} className="border border-gold/50 px-4 py-2.5 text-gold-soft hover:bg-gold hover:text-bg">Read the article</Link>
+              <Link to={`/article/${encodeURIComponent(ch.wiki)}`} className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft hover:bg-gold hover:text-bg">Read the article</Link>
               <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-muted hover:text-gold-soft">Wikipedia <LuExternalLink size={12} /></a>
               <SaveButton item={wikiSummaryToItem(data)} />
             </div>

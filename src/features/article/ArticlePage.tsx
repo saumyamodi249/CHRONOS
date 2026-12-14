@@ -39,7 +39,7 @@ export default function ArticlePage() {
       <div className="pt-10">
         <div className="mb-10 flex flex-wrap items-center gap-4">
           <SaveButton item={item} variant="full" />
-          <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 border border-white/20 px-5 py-3 text-xs hover:border-gold">Read on Wikipedia <LuExternalLink size={13} /></a>
+          <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-xs hover:border-gold">Read on Wikipedia <LuExternalLink size={13} /></a>
           {s.coordinates && (
             <Link
               to={`/world?lat=${s.coordinates.lat}&lon=${s.coordinates.lon}&name=${encodeURIComponent(s.title)}`}

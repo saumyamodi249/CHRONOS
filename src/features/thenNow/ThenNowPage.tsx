@@ -53,7 +53,7 @@ function Picker({ title, hint, items, loading, error, selected, onPick }: {
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {items.slice(0, 12).map((i) => (
-            <button key={i.id} onClick={() => onPick(i)} aria-pressed={selected?.id === i.id} className={`group overflow-hidden rounded-md border text-left transition ${selected?.id === i.id ? "border-gold" : "border-white/[0.08] hover:border-gold/50"}`}>
+            <button key={i.id} onClick={() => onPick(i)} aria-pressed={selected?.id === i.id} className={`group overflow-hidden rounded-[10px] border text-left transition ${selected?.id === i.id ? "border-gold" : "border-white/[0.08] hover:border-gold/50"}`}>
               <SafeImage src={i.imageUrl} alt={i.title} className="h-28 w-full object-cover" />
               <p className="px-2 py-1.5 text-[11px] text-muted">{i.date ? `${i.date}` : "Undated"} · {i.sourceId === "loc" ? "LoC" : "Commons"}</p>
             </button>
@@ -88,7 +88,7 @@ export default function ThenNowPage() {
       <PageHeader eyebrow="Then & Now" title="See how a place has changed." description="Pick a place, choose one historical photograph and one modern photograph, then slide between them. Only photographs with a known date are offered.">
         <form onSubmit={submit} className="flex max-w-2xl gap-3">
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="A city or landmark, e.g. Jama Masjid Ahmedabad" aria-label="Place" className="h-12 flex-1 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <button className="h-12 bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Find photos</button>
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Find photos</button>
         </form>
       </PageHeader>
 

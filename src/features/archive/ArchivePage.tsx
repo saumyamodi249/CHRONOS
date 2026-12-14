@@ -54,17 +54,17 @@ export default function ArchivePage() {
         <div className="flex flex-wrap gap-2">
           {SOURCES.map((s) => <Chip key={s.id} active={source === s.id} onClick={() => pick(s.id)}>{s.label}</Chip>)}
         </div>
-        <form onSubmit={submit} className="mt-5 flex max-w-4xl flex-col gap-2 border border-white/15 bg-white/[0.03] p-2 transition focus-within:border-gold/50 md:flex-row md:items-center">
+        <form onSubmit={submit} className="mt-5 flex max-w-4xl flex-col gap-2 rounded-[10px] border border-white/15 bg-white/[0.03] p-2 transition focus-within:border-gold/50 md:flex-row md:items-center">
           <div className="flex flex-1 items-center gap-3 border-b border-white/10 px-3 py-2 md:border-b-0 md:border-r md:py-0">
             <LuSearch size={16} className="shrink-0 text-gold" />
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-10 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none" />
           </div>
           <YearRangePicker from={fromIn} to={toIn} onChange={(f, t) => { setFromIn(f); setToIn(t); }} />
-          <button className="h-10 bg-gold px-7 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft">Search</button>
+          <button className="h-10 rounded-[10px] bg-gold px-7 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft">Search</button>
         </form>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-faint">
           Try:
-          {QUICK.map((t) => <button key={t} onClick={() => { setInput(t); setQ(t); setPage(1); }} className="rounded-full border border-white/10 px-3 py-1 text-muted hover:border-gold hover:text-ink">{t}</button>)}
+          {QUICK.map((t) => <button key={t} onClick={() => { setInput(t); setQ(t); setPage(1); }} className="rounded-[10px] border border-white/10 px-3 py-1 text-muted hover:border-gold hover:text-ink">{t}</button>)}
         </div>
       </PageHeader>
 

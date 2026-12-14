@@ -14,7 +14,7 @@ export default function SaveButton({ item, variant = "icon" }: { item: Historica
 
   if (variant === "full") {
     return (
-      <button onClick={onClick} className={`flex items-center gap-2 border px-5 py-3 text-xs transition ${isSaved ? "border-gold bg-gold/15 text-gold-soft" : "border-white/20 text-ink hover:border-gold"}`}>
+      <button onClick={onClick} className={`flex items-center gap-2 rounded-[10px] border px-5 py-3 text-xs transition ${isSaved ? "border-gold bg-gold/15 text-gold-soft" : "border-white/20 text-ink hover:border-gold"}`}>
         {isSaved ? <LuBookmarkCheck size={16} /> : <LuBookmark size={16} />}
         {isSaved ? "Saved to My Collection" : "Save to My Collection"}
       </button>
@@ -25,7 +25,7 @@ export default function SaveButton({ item, variant = "icon" }: { item: Historica
       onClick={onClick}
       aria-label={isSaved ? "Remove from My Collection" : "Save to My Collection"}
       aria-pressed={isSaved}
-      className="rounded-full border border-white/20 bg-black/60 p-2 text-white backdrop-blur transition hover:border-gold"
+      className="rounded-[10px] border border-white/20 bg-black/60 p-2 text-white backdrop-blur transition hover:border-gold"
     >
       {isSaved ? <LuBookmarkCheck size={15} className="text-gold-soft" /> : <LuBookmark size={15} />}
     </button>

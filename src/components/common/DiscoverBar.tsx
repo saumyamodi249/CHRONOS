@@ -24,7 +24,7 @@ export default function DiscoverBar() {
   };
 
   return (
-    <form onSubmit={submit} className="flex w-full max-w-4xl flex-col gap-1 border border-white/15 bg-black/55 p-3 backdrop-blur-md md:flex-row md:items-center md:p-2">
+    <form onSubmit={submit} className="flex w-full max-w-4xl flex-col gap-1 rounded-[10px] border border-white/15 bg-black/55 p-3 backdrop-blur-md md:flex-row md:items-center md:p-2">
       <label className={field}>
         <LuMapPin size={16} className="shrink-0 text-gold" />
         <input value={local} onChange={(e) => setLocal(e.target.value)} placeholder="Choose a place: Ahmedabad, Rome, Egypt" aria-label="Place" className={input} />
@@ -43,7 +43,7 @@ export default function DiscoverBar() {
           {TOPICS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
       </label>
-      <button type="submit" className="group mt-2 flex items-center justify-center gap-2 bg-gold px-7 py-3.5 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft md:mt-0">
+      <button type="submit" className="group mt-2 flex items-center justify-center gap-2 rounded-[10px] bg-gold px-7 py-3.5 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft md:mt-0">
         Discover its past
         <LuArrowRight size={14} className="transition group-hover:translate-x-1" />
       </button>
