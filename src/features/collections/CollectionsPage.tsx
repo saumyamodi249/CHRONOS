@@ -72,7 +72,7 @@ export default function CollectionsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Chip active={tab === "saved"} onClick={() => setTab("saved")}>Saved items ({saved.length})</Chip>
           <Chip active={tab === "timeline"} onClick={() => setTab("timeline")}>Personal timeline</Chip>
-          <button onClick={exportJson} className="ml-auto flex items-center gap-2 border border-white/15 px-4 py-2 text-xs text-muted hover:border-gold hover:text-ink"><LuDownload size={14} /> Export JSON</button>
+          <button onClick={exportJson} className="ml-auto flex items-center gap-2 rounded-[10px] border border-white/15 px-4 py-2 text-xs text-muted hover:border-gold hover:text-ink"><LuDownload size={14} /> Export JSON</button>
         </div>
       </PageHeader>
 
@@ -84,12 +84,12 @@ export default function CollectionsPage() {
               {collections.map((c) => (
                 <span key={c.id} className="inline-flex items-center gap-1">
                   <Chip active={filter === c.id} onClick={() => setFilter(c.id!)}>{c.name}</Chip>
-                  <button aria-label={`Delete collection ${c.name}`} onClick={() => { if (filter === c.id) setFilter("all"); void deleteCollection(c.id!); }} className="p-1 text-faint hover:text-red-300"><LuTrash2 size={13} /></button>
+                  <button aria-label={`Delete collection ${c.name}`} onClick={() => { if (filter === c.id) setFilter("all"); void deleteCollection(c.id!); }} className="rounded-[10px] p-1 text-faint hover:text-red-300"><LuTrash2 size={13} /></button>
                 </span>
               ))}
               <form onSubmit={addCollection} className="ml-2 flex items-center gap-2">
-                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New collection" aria-label="New collection name" className="h-9 w-40 border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60" />
-                <button aria-label="Create collection" className="flex h-9 items-center gap-1 border border-gold/50 px-3 text-xs text-gold-soft hover:bg-gold hover:text-bg"><LuFolderPlus size={14} /></button>
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New collection" aria-label="New collection name" className="h-9 w-40 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60" />
+                <button aria-label="Create collection" className="flex h-9 items-center gap-1 rounded-[10px] border border-gold/50 px-3 text-xs text-gold-soft hover:bg-gold hover:text-bg"><LuFolderPlus size={14} /></button>
               </form>
             </div>
 
@@ -146,7 +146,7 @@ export default function CollectionsPage() {
               <input value={evTitle} onChange={(e) => setEvTitle(e.target.value)} placeholder="What happened?" aria-label="Event title" className="h-11 w-full border border-white/12 bg-white/[0.03] px-3 text-sm outline-none focus:border-gold/60" />
               <input value={evYear} onChange={(e) => setEvYear(e.target.value)} placeholder="Year (negative for BCE)" inputMode="numeric" aria-label="Year" className="h-11 w-full border border-white/12 bg-white/[0.03] px-3 text-sm outline-none focus:border-gold/60" />
               <textarea value={evNote} onChange={(e) => setEvNote(e.target.value)} placeholder="Note or source (optional)" aria-label="Note" rows={3} className="w-full border border-white/12 bg-white/[0.03] px-3 py-2 text-sm outline-none focus:border-gold/60" />
-              <button className="flex w-full items-center justify-center gap-2 bg-gold py-3 text-xs font-semibold text-[#101012] hover:bg-gold-soft"><LuPlus size={14} /> Add to timeline</button>
+              <button className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gold py-3 text-xs font-semibold text-[#101012] hover:bg-gold-soft"><LuPlus size={14} /> Add to timeline</button>
             </form>
           </div>
         )}

@@ -1,4 +1,4 @@
-import { LuCalendar, LuX } from "react-icons/lu";
+import { LuX } from "react-icons/lu";
 
 interface YearRangePickerProps {
   from: string;
@@ -10,8 +10,7 @@ export default function YearRangePicker({ from, to, onChange }: YearRangePickerP
   const hasValue = Boolean(from || to);
 
   return (
-    <div className="flex h-10 items-center gap-1.5 px-3 md:w-[210px]">
-      <LuCalendar size={14} className="shrink-0 text-gold" />
+    <div className="flex h-10 items-center gap-1.5 px-3 md:w-[190px]">
       <input
         value={from}
         onChange={(e) => onChange(e.target.value, to)}
@@ -34,7 +33,7 @@ export default function YearRangePicker({ from, to, onChange }: YearRangePickerP
           type="button"
           onClick={() => onChange("", "")}
           aria-label="Clear year range"
-          className="shrink-0 rounded p-0.5 text-faint transition hover:text-ink"
+          className="shrink-0 rounded-[10px] p-0.5 text-faint transition hover:text-ink"
         >
           <LuX size={13} />
         </button>

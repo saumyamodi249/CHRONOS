@@ -237,7 +237,7 @@ export default function WorldPage() {
             <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
           </div>
-          <button className="h-12 bg-gold px-7 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Go</button>
+          <button className="h-12 rounded-[10px] bg-gold px-7 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Go</button>
         </form>
         {geoLoading && <Spinner label="Finding place" />}
         {geoError && <p className="mt-3 text-sm text-red-300/80">{geoError}</p>}
@@ -247,7 +247,7 @@ export default function WorldPage() {
               <button
                 key={c.place_id}
                 onClick={() => choose(c)}
-                className={`rounded-full border px-3.5 py-1.5 transition ${selectedPlaceId === c.place_id
+                className={`rounded-[10px] border px-3.5 py-1.5 transition ${selectedPlaceId === c.place_id
                   ? "border-gold bg-gold/15 text-gold-soft"
                   : "border-white/10 text-muted hover:border-gold hover:text-ink"
                   }`}
@@ -262,21 +262,21 @@ export default function WorldPage() {
       <div className="grid gap-6 pt-8 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative">
           <div ref={mapEl} className="h-[420px] overflow-hidden rounded-xl border border-white/[0.08] lg:h-[640px]" />
-          <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-gold/40 bg-bg/90 px-4 py-2 text-xs text-gold-soft backdrop-blur hover:bg-gold hover:text-bg">
+          <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-[10px] border border-gold/40 bg-bg/90 px-4 py-2 text-xs text-gold-soft backdrop-blur hover:bg-gold hover:text-bg">
             <LuLocateFixed size={14} /> Search this area
           </button>
-          <div className="absolute bottom-4 left-4 flex overflow-hidden rounded-full border border-white/15 bg-bg/90 text-xs backdrop-blur">
-            <button onClick={() => setMapMode("satellite")} className={`px-3.5 py-1.5 transition ${mapMode === "satellite" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
+          <div className="absolute bottom-4 left-4 flex overflow-hidden rounded-[10px] border border-white/15 bg-bg/90 text-xs backdrop-blur">
+            <button onClick={() => setMapMode("satellite")} className={`rounded-[10px] px-3.5 py-1.5 transition ${mapMode === "satellite" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
               Satellite
             </button>
-            <button onClick={() => setMapMode("map")} className={`px-3.5 py-1.5 transition ${mapMode === "map" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
+            <button onClick={() => setMapMode("map")} className={`rounded-[10px] px-3.5 py-1.5 transition ${mapMode === "map" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
               Map
             </button>
           </div>
           <div className="group absolute bottom-4 right-4">
             <button
               type="button"
-              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-bg/90 px-3 py-1.5 text-[11px] text-muted backdrop-blur transition hover:border-gold/40 hover:text-ink focus:text-ink"
+              className="flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-bg/90 px-3 py-1.5 text-[11px] text-muted backdrop-blur transition hover:border-gold/40 hover:text-ink focus:text-ink"
             >
               <span>Sources &amp; Attributions</span>
               <LuInfo size={13} />

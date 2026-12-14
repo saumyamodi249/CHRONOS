@@ -144,7 +144,7 @@ export default function HomePage() {
         <div className="flex flex-col items-center text-center">
           <h2 className="font-serif text-5xl text-ink md:text-7xl">The past is always present.</h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-muted">Start with a place you know and see how far back it goes.</p>
-          <Link to="/discover" className="mt-8 flex items-center gap-3 border border-gold/50 px-7 py-4 text-xs text-gold-soft transition hover:bg-gold hover:text-bg">
+          <Link to="/discover" className="mt-8 flex items-center gap-3 rounded-[10px] border border-gold/50 px-7 py-4 text-xs text-gold-soft transition hover:bg-gold hover:text-bg">
             Open Discover <LuArrowRight size={14} />
           </Link>
         </div>

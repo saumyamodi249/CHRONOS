@@ -82,7 +82,7 @@ export default function DiscoverPage() {
             <option value="">Any topic</option>
             {TOPICS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
-          <button className="h-12 bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Discover</button>
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Discover</button>
         </form>
       </PageHeader>
 
