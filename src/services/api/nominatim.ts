@@ -36,3 +36,10 @@ export async function geocode(q: string): Promise<GeoPlace[]> {
   });
   return data as GeoPlace[];
 }
+
+export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace | undefined> {
+  const { data } = await http.get("https://nominatim.openstreetmap.org/reverse", {
+    params: { lat, lon, format: "jsonv2", addressdetails: 1, "accept-language": "en" },
+  });
+  return data as GeoPlace;
+}
