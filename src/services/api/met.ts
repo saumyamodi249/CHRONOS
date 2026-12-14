@@ -29,9 +29,9 @@ export interface MetObject {
 
 export async function searchMetIds(q: string, from?: number, to?: number): Promise<number[]> {
   const params: Record<string, string | number | boolean> = { q, hasImages: true };
-  if (from !== undefined && to !== undefined) {
-    params.dateBegin = from;
-    params.dateEnd = to;
+  if (from !== undefined || to !== undefined) {
+    params.dateBegin = from ?? -4000;
+    params.dateEnd = to ?? new Date().getFullYear();
   }
   const { data } = await http.get(SEARCH_URL, { params });
   return (data?.objectIDs ?? []) as number[];

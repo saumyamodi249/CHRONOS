@@ -1,14 +1,15 @@
 import { useState, type FormEvent } from "react";
+import { LuSearch } from "react-icons/lu";
 import { PageHeader, Chip, CardSkeletons, EmptyState, ErrorState, Pager } from "../../components/common/ui";
+import YearRangePicker from "../../components/common/YearRangePicker";
 import { ItemGrid } from "../../components/cards/ItemCard";
 import { useLocSearch, useMetSearch, useEuropeanaSearch, useCommonsSearch } from "../../services/queries";
 import { EUROPEANA_KEY } from "../../services/api/europeana";
-import type { LocFormat } from "../../services/api/loc";
 
 type Source = "loc" | "met" | "europeana" | "commons";
 
 const SOURCES: { id: Source; label: string; licence: string }[] = [
-  { id: "loc", label: "Library of Congress", licence: "Many items are public domain, but rights vary by item. Always check the rights statement on the source page." },
+  { id: "loc", label: "All Library of Congress", licence: "Many items are public domain, but rights vary by item. Always check the rights statement on the source page." },
   { id: "met", label: "The Met", licence: "Only items marked Open Access are CC0. Other items are labelled and need permission to reuse." },
   { id: "europeana", label: "Europeana", licence: "Each item carries its own rights statement from the contributing institution." },
   { id: "commons", label: "Wikimedia Commons", licence: "Licences vary per file (public domain, CC BY, CC BY-SA and others). Credit is shown when the file provides it." },
@@ -18,7 +19,6 @@ const PER_PAGE = 24;
 
 export default function ArchivePage() {
   const [source, setSource] = useState<Source>("loc");
-  const [format, setFormat] = useState<LocFormat>("photos");
   const [input, setInput] = useState("Taj Mahal");
   const [q, setQ] = useState("Taj Mahal");
   const [fromIn, setFromIn] = useState("");
@@ -27,10 +27,10 @@ export default function ArchivePage() {
   const [page, setPage] = useState(1);
 
   const common = { q, page, from: range.from, to: range.to, perPage: PER_PAGE };
-  const loc = useLocSearch({ ...common, format, enabled: source === "loc" });
+  const loc = useLocSearch({ ...common, enabled: source === "loc" });
   const met = useMetSearch({ ...common, perPage: 20, enabled: source === "met" });
   const eu = useEuropeanaSearch({ ...common, enabled: source === "europeana" });
-  const commons = useCommonsSearch(q, source === "commons", 30);
+  const commons = useCommonsSearch(q, source === "commons", PER_PAGE, range.from, range.to, page);
 
   const active = { loc, met, europeana: eu, commons }[source];
   const info = SOURCES.find((s) => s.id === source)!;
@@ -38,9 +38,12 @@ export default function ArchivePage() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setQ(input.trim());
-    const f = fromIn ? Number(fromIn) : undefined;
-    const t = toIn ? Number(toIn) : undefined;
-    setRange(f !== undefined && t !== undefined && !Number.isNaN(f) && !Number.isNaN(t) ? { from: f, to: t } : {});
+    const f = fromIn.trim() ? Number(fromIn.trim()) : undefined;
+    const t = toIn.trim() ? Number(toIn.trim()) : undefined;
+    setRange({
+      from: f !== undefined && !Number.isNaN(f) ? f : undefined,
+      to: t !== undefined && !Number.isNaN(t) ? t : undefined,
+    });
     setPage(1);
   };
   const pick = (s: Source) => { setSource(s); setPage(1); };
@@ -51,16 +54,13 @@ export default function ArchivePage() {
         <div className="flex flex-wrap gap-2">
           {SOURCES.map((s) => <Chip key={s.id} active={source === s.id} onClick={() => pick(s.id)}>{s.label}</Chip>)}
         </div>
-        <form onSubmit={submit} className="mt-5 grid gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto]">
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-12 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          {source === "loc" ? (
-            <select value={format} onChange={(e) => { setFormat(e.target.value as LocFormat); setPage(1); }} aria-label="Format" className="h-12 border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
-              <option value="photos">Photographs</option><option value="maps">Maps</option><option value="manuscripts">Manuscripts</option>
-            </select>
-          ) : <div className="hidden md:block" />}
-          <input value={fromIn} onChange={(e) => setFromIn(e.target.value)} inputMode="numeric" placeholder="From year" aria-label="From year" className="h-12 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <input value={toIn} onChange={(e) => setToIn(e.target.value)} inputMode="numeric" placeholder="To year" aria-label="To year" className="h-12 border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <button className="h-12 bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Search</button>
+        <form onSubmit={submit} className="mt-5 flex max-w-4xl flex-col gap-2 border border-white/15 bg-white/[0.03] p-2 transition focus-within:border-gold/50 md:flex-row md:items-center">
+          <div className="flex flex-1 items-center gap-3 border-b border-white/10 px-3 py-2 md:border-b-0 md:border-r md:py-0">
+            <LuSearch size={16} className="shrink-0 text-gold" />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-10 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none" />
+          </div>
+          <YearRangePicker from={fromIn} to={toIn} onChange={(f, t) => { setFromIn(f); setToIn(t); }} />
+          <button className="h-10 bg-gold px-7 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft">Search</button>
         </form>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-faint">
           Try:
@@ -80,7 +80,7 @@ export default function ArchivePage() {
         ) : (
           <>
             <ItemGrid items={active.data!.items} />
-            {source !== "commons" && <Pager page={page} onPage={setPage} hasMore={active.data!.hasMore} total={active.data!.total} />}
+            <Pager page={page} onPage={setPage} hasMore={active.data!.hasMore} total={active.data!.total} />
           </>
         )}
       </div>

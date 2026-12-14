@@ -96,12 +96,12 @@ export function ErrorState({ title = "This source could not be reached", error, 
 export function Pager({ page, onPage, hasMore, total }: { page: number; onPage: (p: number) => void; hasMore?: boolean; total?: number }) {
   return (
     <div className="mt-10 flex items-center justify-center gap-5 text-sm text-muted">
-      <button disabled={page <= 1} onClick={() => onPage(page - 1)} className="flex items-center gap-1 border border-white/10 px-4 py-2 transition enabled:hover:border-gold enabled:hover:text-gold disabled:opacity-30">
-        <LuChevronLeft size={15} /> Previous
+      <button aria-label="Previous page" disabled={page <= 1} onClick={() => onPage(page - 1)} className="p-2 transition enabled:hover:text-gold disabled:opacity-30">
+        <LuChevronLeft size={18} />
       </button>
       <span>Page {page}{total ? ` · ${total.toLocaleString()} results` : ""}</span>
-      <button disabled={!hasMore} onClick={() => onPage(page + 1)} className="flex items-center gap-1 border border-white/10 px-4 py-2 transition enabled:hover:border-gold enabled:hover:text-gold disabled:opacity-30">
-        Next <LuChevronRight size={15} />
+      <button aria-label="Next page" disabled={!hasMore} onClick={() => onPage(page + 1)} className="p-2 transition enabled:hover:text-gold disabled:opacity-30">
+        <LuChevronRight size={18} />
       </button>
     </div>
   );
