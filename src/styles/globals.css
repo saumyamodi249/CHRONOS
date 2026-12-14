@@ -31,7 +31,9 @@ body::after {
 ::-webkit-scrollbar-track { background: #08090b; }
 ::-webkit-scrollbar-thumb { background: #4a4030; border-radius: 20px; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid #b99a65; outline-offset: 2px; }
+@layer base {
+  :focus-visible { outline: 2px solid #b99a65; outline-offset: 2px; }
+}
 
 .font-serif { font-family: var(--font-serif); }
 .label { font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
