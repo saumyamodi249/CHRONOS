@@ -68,7 +68,31 @@ export const useCommonsSearch = (q: string, enabled = true, limit = 24) =>
 export const useGeoArticles = (center: { lat: number; lon: number } | null, radius: number) =>
   useQuery({
     queryKey: ["geo", center?.lat, center?.lon, radius],
-    queryFn: async () => cacheItems((await geoSearchWikipedia(center!.lat, center!.lon, radius)).map(wikiPageToItem)),
+    queryFn: async () => {
+      const { lat, lon } = center!;
+      const d = 0.09; // ~10 km offset to cover the full city/district radius in one view
+      const pts = [
+        [lat, lon],
+        [lat + d, lon],
+        [lat - d, lon],
+        [lat, lon + d],
+        [lat, lon - d],
+      ];
+      const settled = await Promise.allSettled(pts.map(([la, lo]) => geoSearchWikipedia(la, lo, radius)));
+      const seen = new Set<string>();
+      const all = [];
+      for (const r of settled) {
+        if (r.status !== "fulfilled") continue;
+        for (const p of r.value) {
+          const item = wikiPageToItem(p);
+          if (!seen.has(item.id)) {
+            seen.add(item.id);
+            all.push(item);
+          }
+        }
+      }
+      return cacheItems(all);
+    },
     enabled: !!center,
     staleTime: DAY,
   });

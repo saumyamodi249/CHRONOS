@@ -8,6 +8,7 @@ import SaveButton from "../../components/common/SaveButton";
 import { linkFor } from "../../components/cards/ItemCard";
 import { useGeoArticles } from "../../services/queries";
 import { geocode, type GeoPlace } from "../../services/api/nominatim";
+import { getWikiSummary } from "../../services/api/wikipedia";
 import { truncate } from "../../utils/text";
 
 const HISTORIC = /(temple|fort|palace|mosque|church|cathedral|museum|ruins|tomb|monument|castle|heritage|historic|archaeolog|mausoleum|gate|stepwell|memorial|shrine|synagogue|abbey|monastery|walls|ancient|century|battle|ashram)/i;
@@ -57,7 +58,6 @@ export default function WorldPage() {
   const markers = useRef<maplibregl.Marker[]>([]);
 
   const [query, setQuery] = useState("");
-  const [choices, setChoices] = useState<GeoPlace[]>([]);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string>();
   const [center, setCenter] = useState({ lat: 23.0225, lon: 72.5714, name: "Ahmedabad" });
@@ -67,7 +67,9 @@ export default function WorldPage() {
 
   const geo = useGeoArticles({ lat: center.lat, lon: center.lon }, 10000);
   const items = useMemo(
-    () => (geo.data ?? []).filter((i) => i.coords && (!historicOnly || HISTORIC.test(`${i.title} ${i.description ?? ""}`))),
+    () => (geo.data ?? [])
+      .filter((i) => i.coords && (!historicOnly || HISTORIC.test(`${i.title} ${i.description ?? ""}`)))
+      .sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl))),
     [geo.data, historicOnly]
   );
 
@@ -108,17 +110,41 @@ export default function WorldPage() {
     setCenter({ lat, lon, name: p.name || p.display_name.split(",")[0] });
     const [s, n, w, e] = p.boundingbox.map(Number);
     if (Math.max(n - s, e - w) > 1) mapRef.current?.fitBounds([[w, s], [e, n]], { padding: 40, duration: 1400 });
-    else fly(lat, lon, 12);
+    else fly(lat, lon, 11);
+  };
+
+  const pickBestPlace = (places: GeoPlace[]) => {
+    const area = places.find((p) => p.type === "city" || p.type === "town" || p.type === "administrative" || p.type === "country");
+    if (area) return area;
+    return [...places].sort((a, b) => {
+      const [as, an, aw, ae] = a.boundingbox.map(Number);
+      const [bs, bn, bw, be] = b.boundingbox.map(Number);
+      return (bn - bs) * (be - bw) - (an - as) * (ae - aw);
+    })[0];
   };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!query.trim()) return;
+    const term = query.trim();
+    if (!term) return;
     setGeoLoading(true); setGeoError(undefined);
     try {
-      const r = await geocode(query.trim());
-      setChoices(r);
-      if (r[0]) choose(r[0]); else setGeoError("No matching place found. Try a city or country name.");
+      const r = await geocode(term);
+      const best = r.length ? pickBestPlace(r) : undefined;
+      if (best && (best.type === "city" || best.type === "town" || best.type === "administrative" || best.type === "country")) {
+        choose(best);
+      } else {
+        // If Nominatim only returned small POIs (e.g. airport/bus port), try Wikipedia's coordinates for the city itself.
+        const wiki = await getWikiSummary(term).catch(() => undefined);
+        if (wiki?.coordinates) {
+          setCenter({ lat: wiki.coordinates.lat, lon: wiki.coordinates.lon, name: wiki.title });
+          fly(wiki.coordinates.lat, wiki.coordinates.lon, 11);
+        } else if (best) {
+          choose(best);
+        } else {
+          setGeoError("No matching place found. Try a city or country name.");
+        }
+      }
     } catch (err) {
       setGeoError(err instanceof Error ? err.message : "Place search failed");
     } finally { setGeoLoading(false); }
@@ -131,7 +157,7 @@ export default function WorldPage() {
 
   return (
     <>
-      <PageHeader eyebrow="World Through Time" title="Places, and what happened there." description="Search a city or country, then explore Wikipedia articles about landmarks and sites within 10 km of the map centre.">
+      <PageHeader eyebrow="World Through Time" title="Places, and what happened there." description="Search a city or country to explore all Wikipedia landmarks and historic sites across the entire area at once.">
         <form onSubmit={submit} className="flex max-w-2xl gap-3">
           <div className="relative flex-1">
             <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
@@ -141,13 +167,6 @@ export default function WorldPage() {
         </form>
         {geoLoading && <Spinner label="Finding place" />}
         {geoError && <p className="mt-3 text-sm text-red-300/80">{geoError}</p>}
-        {choices.length > 1 && (
-          <div className="mt-4 flex flex-wrap gap-2 text-xs">
-            {choices.map((c) => (
-              <button key={c.place_id} onClick={() => choose(c)} className="rounded-full border border-white/10 px-3 py-1.5 text-muted hover:border-gold hover:text-ink">{truncate(c.display_name, 52)}</button>
-            ))}
-          </div>
-        )}
       </PageHeader>
 
       <div className="mx-auto grid max-w-[1400px] gap-6 px-5 pt-8 md:px-9 lg:grid-cols-[1.5fr_1fr]">
@@ -185,7 +204,7 @@ export default function WorldPage() {
                 </button>
                 <div className="min-w-0 flex-1 pr-8">
                   <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-ink hover:text-gold-soft">{item.title}</Link>
-                  <p className="mt-1 text-xs leading-5 text-muted">{truncate(item.description, 90)}</p>
+                  <p className="mt-1 text-xs leading-5 text-muted">{truncate(item.description, 90) || `Historic site near ${center.name} · Wikipedia`}</p>
                 </div>
                 <div className="absolute right-2 top-2"><SaveButton item={item} /></div>
               </div>

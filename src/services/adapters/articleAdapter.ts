@@ -8,7 +8,7 @@ export function wikiPageToItem(p: WikiPage): HistoricalItem {
   return {
     id: `wiki:${p.title}`,
     title: p.title,
-    description: p.extract,
+    description: p.extract || p.description,
     type: "article",
     imageUrl: p.thumbnail?.source,
     source: "Wikipedia",
