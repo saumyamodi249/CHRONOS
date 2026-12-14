@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { LuSearch, LuLocateFixed } from "react-icons/lu";
@@ -53,19 +53,30 @@ function makeStyle(mode: MapMode): maplibregl.StyleSpecification {
 }
 
 export default function WorldPage() {
+  const [searchParams] = useSearchParams();
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markers = useRef<maplibregl.Marker[]>([]);
+
+  const paramLat = Number(searchParams.get("lat"));
+  const paramLon = Number(searchParams.get("lon"));
+  const paramName = searchParams.get("name");
+  const hasParamCoords = searchParams.has("lat") && searchParams.has("lon") && !Number.isNaN(paramLat) && !Number.isNaN(paramLon);
 
   const [query, setQuery] = useState("");
   const [choices, setChoices] = useState<GeoPlace[]>([]);
   const [selectedPlaceId, setSelectedPlaceId] = useState<number>();
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string>();
-  const [center, setCenter] = useState({ lat: 23.0225, lon: 72.5714, name: "Ahmedabad" });
+  const [center, setCenter] = useState(() =>
+    hasParamCoords
+      ? { lat: paramLat, lon: paramLon, name: paramName || "Selected location" }
+      : { lat: 23.0225, lon: 72.5714, name: "Ahmedabad" }
+  );
   const [historicOnly, setHistoricOnly] = useState(true);
   const [activeId, setActiveId] = useState<string>();
   const [mapMode, setMapMode] = useState<MapMode>("satellite");
+  const initialMode = useRef(mapMode);
 
   const geo = useGeoArticles({ lat: center.lat, lon: center.lon }, 10000);
   const items = useMemo(() => {
@@ -86,6 +97,8 @@ export default function WorldPage() {
   }, []);
 
   useEffect(() => {
+    if (initialMode.current === mapMode) return;
+    initialMode.current = mapMode;
     mapRef.current?.setStyle(makeStyle(mapMode));
   }, [mapMode]);
 
