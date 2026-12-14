@@ -36,7 +36,7 @@ export default function ArticlePage() {
         </div>
       </div>
 
-      <div className="max-w-[1100px] pt-10">
+      <div className="pt-10">
         <div className="mb-10 flex flex-wrap items-center gap-4">
           <SaveButton item={item} variant="full" />
           <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 border border-white/20 px-5 py-3 text-xs hover:border-gold">Read on Wikipedia <LuExternalLink size={13} /></a>
@@ -52,18 +52,14 @@ export default function ArticlePage() {
 
         <p className="font-serif text-2xl leading-relaxed text-ink md:text-[28px]">{s.extract}</p>
 
-        <div className="mt-8 max-w-[680px] space-y-5 font-serif text-[19px] leading-[1.75] text-[#c9c2b4]">
+        <div className="mt-8 space-y-6 font-serif text-[19px] leading-[1.8] text-[#c9c2b4]">
           {extract.isLoading ? <Spinner label="Loading full text" /> : body.slice(1).map((p, i) => (
             /^[A-Z][^.!?]{0,60}$/.test(p) ? <h3 key={i} className="pt-4 font-serif text-3xl text-ink">{p}</h3> : <p key={i}>{p}</p>
           ))}
         </div>
-        <p className="mt-8 border-l-2 border-gold/50 pl-4 text-xs leading-5 text-muted">
-          Text from Wikipedia, licensed CC BY-SA 4.0. This page shows the first part of the article; the full text and its edit history are on Wikipedia.
-          Lead image: see its file page on Wikimedia Commons for author and licence.
-        </p>
 
         <div className="mt-20">
-          <SectionHeading eyebrow="Related in the archive" title="Records that mention this topic" description="Matched by search text from The Met and the Library of Congress. They may relate loosely, so check each date and source." />
+          <SectionHeading eyebrow="Related in the archive" title="Records that mention this topic" description="Historical artworks, photographs, and records connected to this topic across museum and archive collections." />
           {related.length ? <ItemGrid items={related} /> : met.isLoading || loc.isLoading ? <Spinner /> : <p className="text-sm text-muted">No related archive items found.</p>}
         </div>
       </div>

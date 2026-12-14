@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { LuSearch, LuLocateFixed } from "react-icons/lu";
+import { LuSearch, LuLocateFixed, LuInfo } from "react-icons/lu";
 import { PageHeader, Spinner, ErrorState, EmptyState, SafeImage } from "../../components/common/ui";
 import SaveButton from "../../components/common/SaveButton";
 import { linkFor } from "../../components/cards/ItemCard";
@@ -273,6 +273,18 @@ export default function WorldPage() {
               Map
             </button>
           </div>
+          <div className="group absolute bottom-4 right-4">
+            <button
+              type="button"
+              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-bg/90 px-3 py-1.5 text-[11px] text-muted backdrop-blur transition hover:border-gold/40 hover:text-ink focus:text-ink"
+            >
+              <span>Sources &amp; Attributions</span>
+              <LuInfo size={13} />
+            </button>
+            <div className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 w-80 rounded-lg border border-gold/30 bg-[#151619]/95 p-3 text-[11px] leading-5 text-muted opacity-0 shadow-xl backdrop-blur transition group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+              Articles sourced from Wikipedia. Place information provided by OpenStreetMap. Satellite images © Esri. Map data © OpenStreetMap contributors.
+            </div>
+          </div>
         </div>
 
         <div className="flex max-h-[640px] flex-col">
@@ -300,7 +312,6 @@ export default function WorldPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] leading-5 text-faint">Articles by Wikipedia (CC BY-SA 4.0), places by OpenStreetMap Nominatim, satellite imagery © Esri, street map © OpenStreetMap contributors. Historical map overlays are not included yet.</p>
         </div>
       </div>
     </>
