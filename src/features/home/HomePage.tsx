@@ -84,7 +84,7 @@ function Today() {
   const { data, isLoading, error, refetch } = useOnThisDay();
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   return (
-    <section className="pt-16 md:pt-20 lg:pt-24">
+    <section className="pt-10 md:pt-14 lg:pt-16">
       <SectionHeading eyebrow={`Today in history · ${today}`} title="What happened on this day" description="Dated events from Wikipedia's “On this day” feed." />
       {isLoading ? <CardSkeletons count={4} /> : error ? <ErrorState error={error} onRetry={() => refetch()} /> : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4 md:gap-5 lg:grid-cols-4">
@@ -102,7 +102,7 @@ function Today() {
 
 function Eras() {
   return (
-    <section className="pt-20 lg:pt-28">
+    <section className="pt-10 md:pt-14 lg:pt-16">
       <SectionHeading eyebrow="Explore through time" title="Choose your era." description="Each era opens the timeline at that period." />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {ERA_PERIODS.map((era) => (
@@ -115,7 +115,7 @@ function Eras() {
 
 function Civilizations() {
   return (
-    <section className="pt-20 lg:pt-28">
+    <section className="pt-10 md:pt-14 lg:pt-16">
       <SectionHeading eyebrow="Featured civilizations" title="Worlds worth knowing" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {CIVILIZATIONS.map((c) => (
@@ -128,7 +128,7 @@ function Civilizations() {
 
 function StoriesTeaser() {
   return (
-    <section className="pt-20 lg:pt-28">
+    <section className="pt-10 md:pt-14 lg:pt-16">
       <SectionHeading eyebrow="Stories" title="History, retold." action={<Link to="/stories" className="flex items-center gap-1 text-sm text-gold-soft hover:underline">All stories <LuChevronRight size={15} /></Link>} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {STORIES.slice(0, 3).map((s) => (
@@ -147,7 +147,7 @@ export default function HomePage() {
       <Eras />
       <Civilizations />
       <StoriesTeaser />
-      <section className="pt-20 lg:pt-28">
+      <section className="pt-10 md:pt-14 lg:pt-16">
         <div className="gold-line mb-12 lg:mb-14" />
         <div className="flex flex-col items-center text-center">
           <h2 className="font-serif text-4xl text-ink md:text-6xl lg:text-7xl">The past is always present.</h2>
