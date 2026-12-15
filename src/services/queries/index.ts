@@ -23,7 +23,9 @@ export const useOnThisDay = () => {
     queryKey: ["on-this-day", month, day],
     queryFn: async () => {
       const events = await getOnThisDay(month, day);
-      return cacheItems(events.filter((e) => e.pages?.length).map(onThisDayToItem));
+      const items = events.filter((e) => e.pages?.length).map(onThisDayToItem);
+      const withImages = items.filter((i) => Boolean(i.imageUrl));
+      return cacheItems(withImages.length >= 8 ? withImages : items);
     },
     staleTime: DAY,
   });
