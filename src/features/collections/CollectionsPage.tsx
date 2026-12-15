@@ -72,7 +72,7 @@ export default function CollectionsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Chip active={tab === "saved"} onClick={() => setTab("saved")}>Saved items ({saved.length})</Chip>
           <Chip active={tab === "timeline"} onClick={() => setTab("timeline")}>Personal timeline</Chip>
-          <button onClick={exportJson} className="ml-auto flex items-center gap-2 rounded-[10px] border border-white/15 px-4 py-2 text-xs text-muted hover:border-gold hover:text-ink"><LuDownload size={14} /> Export JSON</button>
+          <button onClick={exportJson} className="flex items-center gap-2 rounded-[10px] border border-white/15 px-4 py-2 text-sm text-muted hover:border-gold hover:text-ink md:ml-auto lg:text-base"><LuDownload size={14} /> Export JSON</button>
         </div>
       </PageHeader>
 
@@ -87,8 +87,8 @@ export default function CollectionsPage() {
                   <button aria-label={`Delete collection ${c.name}`} onClick={() => { if (filter === c.id) setFilter("all"); void deleteCollection(c.id!); }} className="rounded-[10px] p-1 text-faint hover:text-red-300"><LuTrash2 size={13} /></button>
                 </span>
               ))}
-              <form onSubmit={addCollection} className="ml-2 flex items-center gap-2">
-                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New collection" aria-label="New collection name" className="h-9 w-40 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60" />
+              <form onSubmit={addCollection} className="flex w-full items-center gap-2 md:ml-2 md:w-auto">
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New collection" aria-label="New collection name" className="h-9 flex-1 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:w-40 md:flex-none" />
                 <button aria-label="Create collection" className="flex h-9 items-center gap-1 rounded-[10px] border border-gold/50 px-3 text-xs text-gold-soft hover:bg-gold hover:text-bg"><LuFolderPlus size={14} /></button>
               </form>
             </div>
@@ -96,7 +96,7 @@ export default function CollectionsPage() {
             {shown.length === 0 ? (
               <EmptyState title={saved.length ? "Nothing in this collection yet" : "No saved items yet"} hint="Use the bookmark on any card to save it here, then group it into collections." />
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                 {shown.map((r) => (
                   <div key={r.id}>
                     <ItemCard item={r.item} />
@@ -121,7 +121,7 @@ export default function CollectionsPage() {
         )}
 
         {tab === "timeline" && (
-          <div className="grid gap-12 lg:grid-cols-[1fr_340px]">
+          <div className="grid gap-8 md:gap-10 lg:grid-cols-[1fr_340px] lg:gap-12">
             <div>
               {timeline.length === 0 ? (
                 <EmptyState title="Your timeline is empty" hint="Save dated items, or add your own events with the form. Undated articles are left out because they have no single year." />
@@ -146,7 +146,7 @@ export default function CollectionsPage() {
               <input value={evTitle} onChange={(e) => setEvTitle(e.target.value)} placeholder="What happened?" aria-label="Event title" className="h-11 w-full rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-sm outline-none focus:border-gold/60" />
               <input value={evYear} onChange={(e) => setEvYear(e.target.value)} placeholder="Year (negative for BCE)" inputMode="numeric" aria-label="Year" className="h-11 w-full rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-sm outline-none focus:border-gold/60" />
               <textarea value={evNote} onChange={(e) => setEvNote(e.target.value)} placeholder="Note or source (optional)" aria-label="Note" rows={3} className="w-full rounded-[10px] border border-white/12 bg-white/[0.03] px-3 py-2 text-sm outline-none focus:border-gold/60" />
-              <button className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gold py-3 text-xs font-semibold text-[#101012] hover:bg-gold-soft"><LuPlus size={14} /> Add to timeline</button>
+              <button className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gold py-3 text-sm font-semibold text-[#101012] hover:bg-gold-soft lg:text-base"><LuPlus size={14} /> Add to timeline</button>
             </form>
           </div>
         )}

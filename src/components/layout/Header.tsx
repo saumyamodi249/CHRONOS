@@ -16,7 +16,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-4 border-b border-white/[0.07] bg-bg/90 px-6 backdrop-blur-xl md:px-12 xl:px-16">
+    <header className="sticky top-0 z-30 flex h-[64px] items-center justify-between gap-3 border-b border-white/[0.07] bg-bg/90 px-4 backdrop-blur-xl md:h-[68px] md:px-10 lg:px-14">
       <div className="flex items-center gap-4">
         <button onClick={() => setMenuOpen(true)} className="text-[#b8b2a7] lg:hidden" aria-label="Open menu">
           <LuMenu size={22} />
@@ -25,7 +25,7 @@ export default function Header() {
         <span className="label hidden text-[#77736c] lg:block">An interactive journey through human history</span>
       </div>
 
-      <form onSubmit={submit} className="relative w-[190px] sm:w-[300px]" role="search">
+      <form onSubmit={submit} className="relative w-[160px] md:w-[280px] lg:w-[340px]" role="search">
         <LuSearch size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#77736c]" />
         <input
           value={q}

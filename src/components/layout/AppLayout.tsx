@@ -12,8 +12,8 @@ export default function AppLayout() {
       <Sidebar />
       <div className="min-h-screen lg:ml-[236px]">
         <Header />
-        <main className="mx-auto max-w-[1400px] px-6 md:px-12 xl:px-16"><Outlet /></main>
-        <footer className="mt-24 border-t border-white/[0.07] px-6 py-8 md:px-12 xl:px-16">
+        <main className="mx-auto max-w-[1440px] px-4 md:px-10 lg:px-14"><Outlet /></main>
+        <footer className="mt-20 border-t border-white/[0.07] px-4 py-8 md:mt-24 md:px-10 lg:px-14">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-start justify-between gap-6">
             <Logo size="text-2xl" />
             <p className="max-w-xl text-[11px] leading-5 text-faint">

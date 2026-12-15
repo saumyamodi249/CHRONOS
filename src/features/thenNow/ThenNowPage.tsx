@@ -17,7 +17,7 @@ function Compare({ then, now }: { then: HistoricalItem; now: HistoricalItem }) {
   );
   return (
     <div>
-      <div className="relative h-[420px] select-none overflow-hidden rounded-xl border border-white/[0.08] bg-black md:h-[580px]">
+      <div className="relative h-[280px] select-none overflow-hidden rounded-xl border border-white/[0.08] bg-black md:h-[460px] lg:h-[560px]">
         <SafeImage src={now.fullImageUrl ?? now.imageUrl} alt={`Modern view: ${now.title}`} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           <SafeImage src={then.fullImageUrl ?? then.imageUrl} alt={`Historical view: ${then.title}`} className="h-full w-full object-cover" />
@@ -46,12 +46,12 @@ function Picker({ title, hint, items, loading, error, selected, onPick }: {
 }) {
   return (
     <div>
-      <h3 className="font-serif text-3xl text-ink">{title}</h3>
+      <h3 className="font-serif text-xl text-ink md:text-2xl lg:text-3xl">{title}</h3>
       <p className="mb-4 text-xs text-faint">{hint}</p>
       {loading ? <CardSkeletons count={4} /> : error ? <ErrorState error={error} /> : items.length === 0 ? (
         <EmptyState title="No dated photos found" hint="Try a more specific place name, such as a monument, street or city." />
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {items.slice(0, 12).map((i) => (
             <button key={i.id} onClick={() => onPick(i)} aria-pressed={selected?.id === i.id} className={`group overflow-hidden rounded-[10px] border text-left transition ${selected?.id === i.id ? "border-gold" : "border-white/[0.08] hover:border-gold/50"}`}>
               <SafeImage src={i.imageUrl} alt={i.title} className="h-28 w-full object-cover" />
@@ -86,9 +86,9 @@ export default function ThenNowPage() {
   return (
     <>
       <PageHeader eyebrow="Then & Now" title="See how a place has changed." description="Pick a place, choose one historical photograph and one modern photograph, then slide between them. Only photographs with a known date are offered.">
-        <form onSubmit={submit} className="flex max-w-2xl gap-3">
+        <form onSubmit={submit} className="flex flex-col gap-3 md:max-w-2xl md:flex-row">
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="A city or landmark, e.g. Jama Masjid Ahmedabad" aria-label="Place" className="h-12 flex-1 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Find photos</button>
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-sm font-semibold text-[#101012] hover:bg-gold-soft lg:text-base">Find photos</button>
         </form>
       </PageHeader>
 
@@ -97,7 +97,7 @@ export default function ThenNowPage() {
           <div className="rounded-lg border border-dashed border-white/10 px-6 py-10 text-center text-sm text-muted">Choose one photo from each side to start comparing.</div>
         )}
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-2">
+        <div className="mt-10 grid gap-8 md:mt-12 md:gap-10 lg:mt-14 lg:grid-cols-2 lg:gap-12">
           <Picker title="Then" hint={`Before ${HISTORIC_YEAR}. Library of Congress and Wikimedia Commons.`} items={thenItems} loading={loc.isLoading && cThen.isLoading} error={loc.error && cThen.error ? loc.error : undefined} selected={then} onPick={setThen} />
           <Picker title="Now" hint={`${MODERN_YEAR} onwards. Wikimedia Commons.`} items={nowItems} loading={cNow.isLoading} error={cNow.error} selected={now} onPick={setNow} />
         </div>

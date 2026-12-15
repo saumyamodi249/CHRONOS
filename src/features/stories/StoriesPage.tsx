@@ -6,7 +6,7 @@ export default function StoriesPage() {
   return (
     <>
       <PageHeader eyebrow="Stories" title="History, retold." description="Curated journeys through civilizations, people, inventions and ideas. Every chapter is drawn live from Wikipedia, with a link to the full article." />
-      <div className="grid gap-5 pt-10 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 pt-8 md:grid-cols-2 md:pt-10 lg:grid-cols-3">
         {STORIES.map((s) => (
           <div key={s.slug}>
             <WikiImageCard title={s.cover} label={s.title} blurb={s.deck} to={`/stories/${s.slug}`} height="h-[400px]" />
