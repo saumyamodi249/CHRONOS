@@ -40,13 +40,14 @@ export function wikiSummaryToItem(s: WikiSummary): HistoricalItem {
 /** Wikipedia "On this day" entries are real dated events, so they get dateKind "event". */
 export function onThisDayToItem(e: OnThisDayEvent): HistoricalItem {
   const page = e.pages?.[0];
+  const imgPage = e.pages?.find((p) => p.thumbnail?.source);
   const title = page?.normalizedtitle ?? page?.title ?? e.text;
   return {
     id: `wiki:${page?.title ?? e.text}`,
     title: e.text,
     description: page?.extract,
     type: "article",
-    imageUrl: page?.thumbnail?.source,
+    imageUrl: imgPage?.thumbnail?.source,
     source: "Wikipedia · On this day",
     sourceId: "wikipedia",
     sourceUrl: page?.content_urls?.desktop.page ?? wikiUrl(title),
