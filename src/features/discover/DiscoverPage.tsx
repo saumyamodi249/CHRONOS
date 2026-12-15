@@ -34,15 +34,30 @@ function Block({ title, subtitle, q, limit }: { title: string; subtitle: string;
 export default function DiscoverPage() {
   const [params, setParams] = useSearchParams();
   const stored = useExplorerStore();
-  const placeP = params.get("place") ?? "";
-  const periodP = params.get("period") ?? "";
-  const topicP = params.get("topic") ?? "";
-  const qP = params.get("q") ?? "";
+  const hasUrlParams = ["place", "period", "topic", "q"].some((k) => params.has(k));
+  const placeP = hasUrlParams ? (params.get("place") ?? "") : stored.place;
+  const periodP = hasUrlParams ? (params.get("period") ?? "") : stored.periodId;
+  const topicP = hasUrlParams ? (params.get("topic") ?? "") : stored.topicId;
+  const qP = hasUrlParams ? (params.get("q") ?? "") : stored.discoverQ;
 
   const [place, setPlace] = useState(placeP);
   const [free, setFree] = useState(qP);
-  const [tab, setTab] = useState<Tab>("all");
-  useEffect(() => { setPlace(placeP); setFree(qP); }, [placeP, qP]);
+  const tab = stored.discoverTab;
+
+  useEffect(() => {
+    setPlace(placeP);
+    setFree(qP);
+    if (!hasUrlParams && (stored.place || stored.discoverQ || stored.periodId || stored.topicId)) {
+      const next = new URLSearchParams();
+      if (stored.place) next.set("place", stored.place);
+      if (stored.discoverQ) next.set("q", stored.discoverQ);
+      if (stored.periodId) next.set("period", stored.periodId);
+      if (stored.topicId) next.set("topic", stored.topicId);
+      setParams(next, { replace: true });
+    } else if (hasUrlParams && (stored.place !== placeP || stored.discoverQ !== qP || stored.periodId !== periodP || stored.topicId !== topicP)) {
+      stored.set({ place: placeP, discoverQ: qP, periodId: periodP, topicId: topicP });
+    }
+  }, [hasUrlParams, placeP, qP, periodP, topicP, stored, setParams]);
 
   const period = getPeriod(periodP);
   const topic = getTopic(topicP);
@@ -58,11 +73,16 @@ export default function DiscoverPage() {
   const update = (patch: Record<string, string>) => {
     const next = new URLSearchParams(params);
     Object.entries(patch).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)));
+    stored.set({
+      place: next.get("place") ?? "",
+      discoverQ: next.get("q") ?? "",
+      periodId: next.get("period") ?? "",
+      topicId: next.get("topic") ?? "",
+    });
     setParams(next);
   };
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    stored.set({ place: place.trim() });
     update({ place: place.trim(), q: free.trim() });
   };
 
@@ -100,7 +120,7 @@ export default function DiscoverPage() {
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
               {([["all", "All sources"], ["articles", "Articles"], ["photos", "Photographs"], ["art", "Art and artifacts"], ["europe", "European collections"]] as [Tab, string][]).map(([t, label]) => (
-                <Chip key={t} active={tab === t} onClick={() => setTab(t)}>{label}</Chip>
+                <Chip key={t} active={tab === t} onClick={() => stored.set({ discoverTab: t })}>{label}</Chip>
               ))}
             </div>
 

@@ -3,10 +3,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import * as d3 from "d3";
 import { LuChevronLeft, LuChevronRight, LuZoomIn, LuZoomOut, LuExternalLink } from "react-icons/lu";
 import { PageHeader, Chip, SafeImage, Spinner } from "../../components/common/ui";
-import { EVENTS, REGIONS, SUBJECTS, type Region, type Subject, type TimelineEvent } from "../../data/events";
+import { EVENTS, REGIONS, SUBJECTS, type TimelineEvent } from "../../data/events";
 import { ERA_PERIODS } from "../../data/periods";
 import { useWikiSummary } from "../../services/queries";
 import { formatYear } from "../../utils/year";
+import { useExplorerStore } from "../../store/useExplorerStore";
 import { truncate } from "../../utils/text";
 
 const MIN = -3300;
@@ -58,9 +59,8 @@ export default function TimelinePage() {
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [width, setWidth] = useState(960);
   const [t, setT] = useState<d3.ZoomTransform>(d3.zoomIdentity);
-  const [region, setRegion] = useState<Region | "">("");
-  const [subject, setSubject] = useState<Subject | "">("");
-  const [selected, setSelected] = useState<TimelineEvent | null>(EVENTS.find((e) => e.id === "jama") ?? null);
+  const { timelineRegion: region, timelineSubject: subject, timelineSelectedId, set } = useExplorerStore();
+  const selected = useMemo(() => (timelineSelectedId ? EVENTS.find((e) => e.id === timelineSelectedId) ?? null : null), [timelineSelectedId]);
 
   const base = useMemo(() => d3.scaleLinear().domain([MIN, MAX]).range([30, width - 30]), [width]);
   const x = useMemo(() => t.rescaleX(base), [t, base]);
@@ -141,13 +141,13 @@ export default function TimelinePage() {
         <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="label mr-1 text-faint">Region</span>
-            <Chip active={!region} onClick={() => setRegion("")}>All</Chip>
-            {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => setRegion(region === r ? "" : r)}>{r}</Chip>)}
+            <Chip active={!region} onClick={() => set({ timelineRegion: "" })}>All</Chip>
+            {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => set({ timelineRegion: region === r ? "" : r })}>{r}</Chip>)}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="label mr-1 text-faint">Subject</span>
-            <Chip active={!subject} onClick={() => setSubject("")}>All</Chip>
-            {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => setSubject(subject === s ? "" : s)}>{s}</Chip>)}
+            <Chip active={!subject} onClick={() => set({ timelineSubject: "" })}>All</Chip>
+            {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => set({ timelineSubject: subject === s ? "" : s })}>{s}</Chip>)}
           </div>
         </div>
 
@@ -177,7 +177,7 @@ export default function TimelinePage() {
               const y = AXIS_Y - 40 - lane * 56;
               return (
                 <g key={ev.id} role="button" tabIndex={0} aria-label={`${ev.title}, ${formatYear(ev.year)}`} className="cursor-pointer outline-none"
-                  onClick={() => setSelected(ev)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelected(ev)}>
+                  onClick={() => set({ timelineSelectedId: ev.id })} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && set({ timelineSelectedId: ev.id })}>
                   <line x1={px} x2={px} y1={y} y2={AXIS_Y} stroke={active ? "#b99a65" : "rgba(185,154,101,.3)"} />
                   <circle cx={px} cy={y} r={active ? 7 : 5} fill={active ? "#b99a65" : "#0e0f13"} stroke="#b99a65" strokeWidth={2} />
                   <text x={px + 11} y={y - 4} fontSize={13} fontFamily="Cormorant Garamond, serif" fontWeight={600} fill={active ? "#e9e2d5" : "#c9c2b4"}>
