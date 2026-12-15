@@ -34,7 +34,7 @@ export default function ItemCard({ item, aspect = "h-48" }: { item: HistoricalIt
 
 export function ItemGrid({ items }: { items: HistoricalItem[] }) {
   return (
-    <div className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 [&>*]:mb-5">
+    <div className="grid grid-cols-1 gap-x-5 md:grid-cols-2 lg:grid-cols-4 [&>*]:mb-5">
       {items.map((i) => (
         <ItemCard key={i.id} item={i} />
       ))}

@@ -33,13 +33,13 @@ export default function ArtifactPage() {
   const dateLabel = item.dateKind === "created" ? "Date made" : item.dateKind === "event" ? "Event date" : "Date";
 
   return (
-    <div className="grid gap-10 pt-10 lg:grid-cols-[1.3fr_1fr]">
+    <div className="grid gap-6 pt-6 md:gap-8 md:pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10 lg:pt-10">
       <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0e11]">
-        <SafeImage src={item.fullImageUrl ?? item.imageUrl} alt={item.title} className="max-h-[78vh] w-full object-contain" />
+        <SafeImage src={item.fullImageUrl ?? item.imageUrl} alt={item.title} className="max-h-[55vh] w-full object-contain md:max-h-[68vh] lg:max-h-[78vh]" />
       </div>
       <div>
         <p className="label text-gold">{typeLabel} · {item.source}</p>
-        <h1 className="mt-3 font-serif text-4xl font-medium leading-tight text-ink md:text-5xl">{item.title}</h1>
+        <h1 className="mt-3 font-serif text-2xl font-medium leading-tight text-ink md:text-3xl lg:text-4xl">{item.title}</h1>
         {item.description && <p className="mt-5 text-sm leading-7 text-[#b4aea3]">{item.description}</p>}
 
         <dl className="mt-8 border-t border-white/[0.06]">
@@ -57,7 +57,7 @@ export default function ArtifactPage() {
 
         <div className="mt-8 flex flex-wrap gap-4">
           <SaveButton item={item} variant="full" />
-          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-xs hover:border-gold">
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-sm hover:border-gold lg:text-base">
             View at source <LuExternalLink size={13} />
           </a>
         </div>

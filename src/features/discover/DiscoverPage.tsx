@@ -19,7 +19,7 @@ function Block({ title, subtitle, q, limit }: { title: string; subtitle: string;
   return (
     <section className="mt-14">
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-3xl text-ink">{title}</h2>
+        <h2 className="font-serif text-xl text-ink md:text-2xl lg:text-3xl">{title}</h2>
         <p className="text-xs text-faint">{subtitle}{q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}</p>
       </div>
       {q.isLoading ? <CardSkeletons count={4} /> : q.error ? (
@@ -71,7 +71,7 @@ export default function DiscoverPage() {
   return (
     <>
       <PageHeader eyebrow="Discover" title="Choose a place. Choose a time." description="One search, four collections. Results are grouped by source so you can see what each one contributes.">
-        <form onSubmit={submit} className="grid gap-3 md:grid-cols-[1.3fr_1fr_1fr_1fr_auto]">
+        <form onSubmit={submit} className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto]">
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
           <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
           <select value={periodP} onChange={(e) => update({ period: e.target.value })} aria-label="Period" className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
@@ -82,7 +82,7 @@ export default function DiscoverPage() {
             <option value="">Any topic</option>
             {TOPICS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
-          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Discover</button>
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-sm font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1 lg:text-base">Discover</button>
         </form>
       </PageHeader>
 

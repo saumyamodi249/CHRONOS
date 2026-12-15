@@ -23,7 +23,7 @@ export function SectionHeading({ eyebrow, title, description, action }: { eyebro
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="label mb-2 text-gold">{eyebrow}</p>}
-        <h2 className="font-serif text-4xl font-medium leading-tight text-ink md:text-5xl">{title}</h2>
+        <h2 className="font-serif text-xl font-medium leading-tight text-ink md:text-2xl lg:text-3xl">{title}</h2>
         {description && <p className="mt-2 max-w-xl text-sm leading-6 text-muted">{description}</p>}
       </div>
       {action}
@@ -33,11 +33,11 @@ export function SectionHeading({ eyebrow, title, description, action }: { eyebro
 
 export function PageHeader({ eyebrow, title, description, children }: { eyebrow: string; title: string; description?: string; children?: ReactNode }) {
   return (
-    <div className="border-b border-white/[0.07] pb-8 pt-10 md:pt-14">
+    <div className="border-b border-white/[0.07] pb-7 pt-8 md:pb-8 md:pt-12 lg:pt-14">
       <p className="label mb-3 text-gold">{eyebrow}</p>
-      <h1 className="font-serif text-5xl font-medium leading-[1.02] text-ink md:text-7xl">{title}</h1>
-      {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">{description}</p>}
-      {children && <div className="mt-7">{children}</div>}
+      <h1 className="font-serif text-2xl font-medium leading-[1.08] text-ink md:text-3xl lg:text-4xl">{title}</h1>
+      {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base lg:text-lg">{description}</p>}
+      {children && <div className="mt-6 md:mt-7">{children}</div>}
     </div>
   );
 }
@@ -52,7 +52,7 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
 
 export function CardSkeletons({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden>
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="animate-pulse overflow-hidden rounded-lg border border-white/[0.06] bg-card">
           <div className="h-44 bg-white/[0.04]" />

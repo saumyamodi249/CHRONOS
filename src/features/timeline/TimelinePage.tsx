@@ -20,7 +20,7 @@ function Detail({ ev }: { ev: TimelineEvent }) {
   const { data, isLoading, error } = useWikiSummary(ev.wiki);
   const img = data?.originalimage?.source ?? data?.thumbnail?.source;
   return (
-    <div className="grid items-stretch gap-8 rounded-xl border border-white/[0.08] bg-card p-6 md:grid-cols-[1fr_340px] md:p-8 lg:grid-cols-[1fr_420px]">
+    <div className="grid items-stretch gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:grid-cols-[1fr_320px] md:gap-8 md:p-8 lg:grid-cols-[1fr_400px]">
       <div className="flex flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
@@ -31,21 +31,21 @@ function Detail({ ev }: { ev: TimelineEvent }) {
             </span>
             {ev.approx && <span className="text-[11px] text-faint">(estimated)</span>}
           </div>
-          <h3 className="mt-2 font-serif text-3xl leading-tight text-ink md:text-4xl">{ev.title}</h3>
+          <h3 className="mt-2 font-serif text-xl leading-tight text-ink md:text-2xl lg:text-3xl">{ev.title}</h3>
           {isLoading ? <Spinner /> : error ? (
             <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
           ) : (
             <p className="mt-4 text-sm leading-7 text-[#b4aea3]">{truncate(data?.extract, 520)}</p>
           )}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-xs">
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-sm lg:text-base">
           <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
           <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
-          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="ml-auto flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft">Source: Wikipedia <LuExternalLink size={12} /></a>}
+          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-xs text-muted hover:text-gold-soft md:ml-auto md:text-sm">Source: Wikipedia <LuExternalLink size={12} /></a>}
         </div>
       </div>
-      <div className="overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11]">
-        <SafeImage src={img} alt={ev.title} className="h-64 w-full object-cover md:h-full md:min-h-[280px]" />
+      <div className="h-56 overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11] md:h-[280px] lg:h-[310px]">
+        <SafeImage src={img} alt={ev.title} className="h-full w-full object-contain" />
       </div>
     </div>
   );
@@ -152,7 +152,7 @@ export default function TimelinePage() {
         </div>
 
         <div ref={wrapRef} className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0f13]">
-          <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 text-xs text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3 text-xs text-muted">
             <span>{spanLabel} · {placed.filter((p) => p.lane !== null).length} of {filtered.length} events labelled</span>
             <div className="flex items-center gap-1">
               <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronLeft size={16} /></button>

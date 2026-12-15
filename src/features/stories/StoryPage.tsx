@@ -10,13 +10,13 @@ function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
   const { data, isLoading, error } = useWikiSummary(ch.wiki);
   const flip = index % 2 === 1;
   return (
-    <section className="grid items-center gap-8 border-t border-white/[0.07] py-14 md:grid-cols-2 md:gap-14">
+    <section className="grid items-center gap-8 border-t border-white/[0.07] py-10 md:grid-cols-2 md:gap-10 md:py-12 lg:gap-14 lg:py-14">
       <div className={flip ? "md:order-2" : ""}>
         <SafeImage src={data?.originalimage?.source ?? data?.thumbnail?.source} alt={ch.heading} className="aspect-[4/3] w-full rounded-lg object-cover" />
       </div>
       <div>
         <p className="label text-gold">Chapter {index + 1}</p>
-        <h2 className="mt-2 font-serif text-4xl text-ink md:text-5xl">{ch.heading}</h2>
+        <h2 className="mt-2 font-serif text-xl text-ink md:text-2xl lg:text-3xl">{ch.heading}</h2>
         {isLoading ? <Spinner /> : error || !data ? <p className="mt-4 text-sm text-muted">This chapter could not be loaded.</p> : (
           <>
             <p className="mt-5 font-serif text-xl leading-relaxed text-[#c9c2b4]">{data.extract}</p>
@@ -40,14 +40,14 @@ export default function StoryPage() {
 
   return (
     <div>
-      <div className="relative h-[460px] overflow-hidden border-b border-white/[0.07]">
+      <div className="relative h-[340px] overflow-hidden border-b border-white/[0.07] md:h-[440px] lg:h-[520px]">
         <SafeImage src={cover.data?.originalimage?.source ?? cover.data?.thumbnail?.source} alt={story.title} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/20" />
-        <div className="relative flex h-full max-w-[1100px] flex-col justify-end px-6 pb-12 md:px-10">
-          <Link to="/stories" className="mb-6 flex items-center gap-2 text-xs text-muted hover:text-gold-soft"><LuArrowLeft size={14} /> All stories</Link>
-          <p className="label mb-3 text-gold">{story.category}</p>
-          <h1 className="font-serif text-5xl font-medium leading-[1.02] md:text-7xl">{story.title}</h1>
-          <p className="mt-4 max-w-xl text-base text-[#c3bdb2]">{story.deck}</p>
+        <div className="relative flex h-full max-w-[1100px] flex-col justify-end px-4 pb-8 md:px-10 md:pb-12">
+          <Link to="/stories" className="mb-4 flex items-center gap-2 text-xs text-muted hover:text-gold-soft md:mb-6 md:text-sm"><LuArrowLeft size={14} /> All stories</Link>
+          <p className="label mb-2 text-gold md:mb-3">{story.category}</p>
+          <h1 className="font-serif text-4xl font-medium leading-[1.04] md:text-5xl lg:text-6xl">{story.title}</h1>
+          <p className="mt-3 max-w-xl text-sm text-[#c3bdb2] md:mt-4 md:text-base lg:text-lg">{story.deck}</p>
         </div>
       </div>
       <div className="max-w-[1100px]">
