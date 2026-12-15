@@ -3,6 +3,7 @@ import { PageHeader, Chip, CardSkeletons, EmptyState, ErrorState, Pager } from "
 import { ItemGrid } from "../../components/cards/ItemCard";
 import { useLocSearch, useMetSearch, useEuropeanaSearch, useCommonsSearch } from "../../services/queries";
 import { EUROPEANA_KEY } from "../../services/api/europeana";
+import { useExplorerStore } from "../../store/useExplorerStore";
 
 type Source = "loc" | "met" | "europeana" | "commons";
 
@@ -16,13 +17,15 @@ const QUICK = ["Taj Mahal", "Roman", "Egypt", "Ahmedabad", "Samurai", "Mughal"];
 const PER_PAGE = 24;
 
 export default function ArchivePage() {
-  const [source, setSource] = useState<Source>("loc");
-  const [input, setInput] = useState("Taj Mahal");
-  const [q, setQ] = useState("Taj Mahal");
-  const [fromIn, setFromIn] = useState("");
-  const [toIn, setToIn] = useState("");
-  const [range, setRange] = useState<{ from?: number; to?: number }>({});
-  const [page, setPage] = useState(1);
+  const { archiveSource: source, archiveQ: q, archiveFrom, archiveTo, archivePage: page, set } = useExplorerStore();
+  const [input, setInput] = useState(q);
+  const [fromIn, setFromIn] = useState(archiveFrom);
+  const [toIn, setToIn] = useState(archiveTo);
+
+  const range = {
+    from: archiveFrom && !Number.isNaN(Number(archiveFrom)) ? Number(archiveFrom) : undefined,
+    to: archiveTo && !Number.isNaN(Number(archiveTo)) ? Number(archiveTo) : undefined,
+  };
 
   const common = { q, page, from: range.from, to: range.to, perPage: PER_PAGE };
   const loc = useLocSearch({ ...common, enabled: source === "loc" });
@@ -35,22 +38,14 @@ export default function ArchivePage() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    setQ(input.trim());
-    const f = fromIn.trim() ? Number(fromIn.trim()) : undefined;
-    const t = toIn.trim() ? Number(toIn.trim()) : undefined;
-    setRange({
-      from: f !== undefined && !Number.isNaN(f) ? f : undefined,
-      to: t !== undefined && !Number.isNaN(t) ? t : undefined,
-    });
-    setPage(1);
+    set({ archiveQ: input.trim(), archiveFrom: fromIn.trim(), archiveTo: toIn.trim(), archivePage: 1 });
   };
-  const pick = (s: Source) => { setSource(s); setPage(1); };
 
   return (
     <>
       <PageHeader eyebrow="Archive" title="A visual library of the past." description="Photographs, maps, manuscripts, paintings and objects from public collections, each with its source and licence.">
         <div className="flex flex-wrap gap-2">
-          {SOURCES.map((s) => <Chip key={s.id} active={source === s.id} onClick={() => pick(s.id)}>{s.label}</Chip>)}
+          {SOURCES.map((s) => <Chip key={s.id} active={source === s.id} onClick={() => set({ archiveSource: s.id, archivePage: 1 })}>{s.label}</Chip>)}
         </div>
         <form onSubmit={submit} className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto]">
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60 md:col-span-2 lg:col-span-1" />
@@ -60,7 +55,7 @@ export default function ArchivePage() {
         </form>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-faint">
           Try:
-          {QUICK.map((t) => <button key={t} onClick={() => { setInput(t); setQ(t); setPage(1); }} className="rounded-[10px] border border-white/10 px-3 py-1 text-muted hover:border-gold hover:text-ink">{t}</button>)}
+          {QUICK.map((t) => <button key={t} onClick={() => { setInput(t); set({ archiveQ: t, archivePage: 1 }); }} className="rounded-[10px] border border-white/10 px-3 py-1 text-muted hover:border-gold hover:text-ink">{t}</button>)}
         </div>
       </PageHeader>
 
@@ -76,7 +71,7 @@ export default function ArchivePage() {
         ) : (
           <>
             <ItemGrid items={active.data!.items} />
-            <Pager page={page} onPage={setPage} hasMore={active.data!.hasMore} total={active.data!.total} />
+            <Pager page={page} onPage={(p) => set({ archivePage: p })} hasMore={active.data!.hasMore} total={active.data!.total} />
           </>
         )}
       </div>

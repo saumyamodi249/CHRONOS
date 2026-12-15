@@ -7,8 +7,7 @@ import ItemCard from "../../components/cards/ItemCard";
 import { formatYear } from "../../utils/year";
 import { Link } from "react-router-dom";
 import { linkFor } from "../../components/cards/ItemCard";
-
-type Tab = "saved" | "timeline";
+import { useExplorerStore } from "../../store/useExplorerStore";
 
 async function setMembership(id: string, collectionId: number, on: boolean) {
   await db.saved.where("id").equals(id).modify((r) => {
@@ -29,8 +28,7 @@ export default function CollectionsPage() {
   const saved = useLiveQuery(() => db.saved.orderBy("savedAt").reverse().toArray(), [], []);
   const collections = useLiveQuery(() => db.collections.orderBy("createdAt").toArray(), [], []);
   const events = useLiveQuery(() => db.events.orderBy("year").toArray(), [], []);
-  const [tab, setTab] = useState<Tab>("saved");
-  const [filter, setFilter] = useState<number | "all">("all");
+  const { collectionsTab: tab, collectionsFilter: filter, set } = useExplorerStore();
   const [name, setName] = useState("");
   const [evTitle, setEvTitle] = useState("");
   const [evYear, setEvYear] = useState("");
@@ -70,8 +68,8 @@ export default function CollectionsPage() {
     <>
       <PageHeader eyebrow="My Collection" title="Your discoveries." description="Everything here is stored in this browser only (IndexedDB). It will not sync to other devices, so export a backup if it matters to you.">
         <div className="flex flex-wrap items-center gap-2">
-          <Chip active={tab === "saved"} onClick={() => setTab("saved")}>Saved items ({saved.length})</Chip>
-          <Chip active={tab === "timeline"} onClick={() => setTab("timeline")}>Personal timeline</Chip>
+          <Chip active={tab === "saved"} onClick={() => set({ collectionsTab: "saved" })}>Saved items ({saved.length})</Chip>
+          <Chip active={tab === "timeline"} onClick={() => set({ collectionsTab: "timeline" })}>Personal timeline</Chip>
           <button onClick={exportJson} className="flex items-center gap-2 rounded-[10px] border border-white/15 px-4 py-2 text-xs text-muted hover:border-gold hover:text-ink md:ml-auto"><LuDownload size={14} /> Export JSON</button>
         </div>
       </PageHeader>
@@ -80,11 +78,11 @@ export default function CollectionsPage() {
         {tab === "saved" && (
           <>
             <div className="mb-8 flex flex-wrap items-center gap-2">
-              <Chip active={filter === "all"} onClick={() => setFilter("all")}>All</Chip>
+              <Chip active={filter === "all"} onClick={() => set({ collectionsFilter: "all" })}>All</Chip>
               {collections.map((c) => (
                 <span key={c.id} className="inline-flex items-center gap-1">
-                  <Chip active={filter === c.id} onClick={() => setFilter(c.id!)}>{c.name}</Chip>
-                  <button aria-label={`Delete collection ${c.name}`} onClick={() => { if (filter === c.id) setFilter("all"); void deleteCollection(c.id!); }} className="rounded-[10px] p-1 text-faint hover:text-red-300"><LuTrash2 size={13} /></button>
+                  <Chip active={filter === c.id} onClick={() => set({ collectionsFilter: c.id! })}>{c.name}</Chip>
+                  <button aria-label={`Delete collection ${c.name}`} onClick={() => { if (filter === c.id) set({ collectionsFilter: "all" }); void deleteCollection(c.id!); }} className="rounded-[10px] p-1 text-faint hover:text-red-300"><LuTrash2 size={13} /></button>
                 </span>
               ))}
               <form onSubmit={addCollection} className="flex w-full items-center gap-2 md:ml-2 md:w-auto">

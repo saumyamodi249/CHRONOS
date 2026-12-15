@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { PageHeader, SafeImage, CardSkeletons, EmptyState, ErrorState } from "../../components/common/ui";
 import { useCommonsSearch, useLocSearch } from "../../services/queries";
+import { useExplorerStore } from "../../store/useExplorerStore";
 import type { HistoricalItem } from "../../types";
 import { truncate } from "../../utils/text";
 
@@ -65,10 +66,8 @@ function Picker({ title, hint, items, loading, error, selected, onPick }: {
 }
 
 export default function ThenNowPage() {
-  const [input, setInput] = useState("Ahmedabad");
-  const [place, setPlace] = useState("Ahmedabad");
-  const [then, setThen] = useState<HistoricalItem>();
-  const [now, setNow] = useState<HistoricalItem>();
+  const { thenNowPlace: place, thenNowThen: then, thenNowNow: now, set } = useExplorerStore();
+  const [input, setInput] = useState(place);
 
   const loc = useLocSearch({ q: place, format: "photos", from: 1840, to: HISTORIC_YEAR, perPage: 20 });
   const cThen = useCommonsSearch(`"${place}" (historic OR vintage OR 1890s OR 1900s OR 1910s OR 1920s OR 1930s OR 1940s) filetype:bitmap`, true, 40);
@@ -81,7 +80,7 @@ export default function ThenNowPage() {
   }, [loc.data, cThen.data]);
   const nowItems = useMemo(() => (cNow.data?.items ?? []).filter((i) => i.year !== undefined && i.year >= MODERN_YEAR), [cNow.data]);
 
-  const submit = (e: FormEvent) => { e.preventDefault(); setPlace(input.trim()); setThen(undefined); setNow(undefined); };
+  const submit = (e: FormEvent) => { e.preventDefault(); set({ thenNowPlace: input.trim(), thenNowThen: undefined, thenNowNow: undefined }); };
 
   return (
     <>
@@ -98,8 +97,8 @@ export default function ThenNowPage() {
         )}
 
         <div className="mt-10 grid gap-8 md:mt-12 md:gap-10 lg:mt-14 lg:grid-cols-2 lg:gap-12">
-          <Picker title="Then" hint={`Before ${HISTORIC_YEAR}. Library of Congress and Wikimedia Commons.`} items={thenItems} loading={loc.isLoading && cThen.isLoading} error={loc.error && cThen.error ? loc.error : undefined} selected={then} onPick={setThen} />
-          <Picker title="Now" hint={`${MODERN_YEAR} onwards. Wikimedia Commons.`} items={nowItems} loading={cNow.isLoading} error={cNow.error} selected={now} onPick={setNow} />
+          <Picker title="Then" hint={`Before ${HISTORIC_YEAR}. Library of Congress and Wikimedia Commons.`} items={thenItems} loading={loc.isLoading && cThen.isLoading} error={loc.error && cThen.error ? loc.error : undefined} selected={then} onPick={(item) => set({ thenNowThen: item })} />
+          <Picker title="Now" hint={`${MODERN_YEAR} onwards. Wikimedia Commons.`} items={nowItems} loading={cNow.isLoading} error={cNow.error} selected={now} onPick={(item) => set({ thenNowNow: item })} />
         </div>
       </div>
     </>
