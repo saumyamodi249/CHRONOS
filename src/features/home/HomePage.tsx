@@ -41,15 +41,15 @@ function Hero() {
   return (
     <section className="pt-4 md:pt-8 lg:pt-9">
       <div className="relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-xl border border-white/[0.08] bg-surface md:min-h-[560px] lg:min-h-[620px]">
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           <motion.div key={HERO[i]} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
-            <SafeImage src={img} alt={data?.title ?? "Historic site"} className={`h-full w-full object-cover ${HERO[i] === "Christ the Redeemer (statue)" ? "object-[center_12%]" : "object-[center_20%]"}`} />
+            <SafeImage src={img} fallbackSrc={data?.thumbnail?.source} alt={data?.title ?? "Historic site"} className={`h-full w-full object-cover ${HERO[i] === "Christ the Redeemer (statue)" ? "object-[center_12%]" : "object-[center_20%]"}`} />
           </motion.div>
         </AnimatePresence>
         <div className="hero-shade absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/45 to-transparent md:from-bg/80 md:via-transparent" />
 
-        <div className="absolute right-5 top-5 z-10 text-right text-xs text-white/85 drop-shadow md:right-10 md:top-8 md:text-sm lg:right-14 lg:top-10 lg:text-base">
+        <div className="absolute left-5 right-5 top-4 z-10 text-right text-[11px] text-white/85 drop-shadow md:left-auto md:right-10 md:top-8 md:text-sm lg:right-14 lg:top-10 lg:text-base">
           Now showing: <div className="inline font-medium text-ink">{data?.title ?? "…"}</div>{" "}
           {data && (
             <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="underline decoration-white/40 hover:text-gold-soft">
@@ -58,19 +58,19 @@ function Hero() {
           )}
         </div>
 
-        <div className="relative p-5 md:p-10 lg:p-14">
-          <h1 className="font-serif text-4xl font-medium leading-[0.98] tracking-tight text-[#f0e9dc] md:text-7xl lg:text-[92px]">
+        <div className="relative p-5 pt-14 md:p-10 md:pt-16 lg:p-14">
+          <h1 className="font-serif text-[40px] font-medium leading-[1.02] tracking-tight text-[#f0e9dc] md:text-[66px] lg:text-[92px]">
             Choose a place.<br />Choose a time.<br />
             <div className="inline italic text-[#c5a875]">Discover its past.</div>
           </h1>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[#c3bdb2] md:mt-6 md:text-base">
+          <p className="mt-3 max-w-md text-xs leading-6 text-[#c3bdb2] md:mt-3.5 md:text-sm lg:mt-5 lg:text-base lg:leading-7">
             Articles, archival photographs and museum objects from four collections, gathered around one place and one period.
           </p>
-          <div className="mt-6 md:mt-9"><DiscoverBar /></div>
-          <div className="mt-5 flex justify-end md:mt-6">
+          <div className="mt-7 md:mt-12"><DiscoverBar /></div>
+          <div className="mt-5 flex justify-center md:mt-6 md:justify-end">
             <div className="flex gap-1.5 md:gap-2">
               {HERO.map((h, n) => (
-                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-1 w-5 transition md:w-8 lg:w-9 ${n === i ? "bg-gold" : "bg-white/25 hover:bg-white/50"}`} />
+                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-[1px] w-3.5 transition md:w-5 lg:w-6 ${n === i ? "bg-gold" : "bg-white/25 hover:bg-white/50"}`} />
               ))}
             </div>
           </div>
