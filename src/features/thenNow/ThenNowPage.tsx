@@ -46,7 +46,7 @@ function Picker({ title, hint, items, loading, error, selected, onPick }: {
 }) {
   return (
     <div>
-      <h3 className="font-serif text-xl text-ink md:text-2xl lg:text-3xl">{title}</h3>
+      <h3 className="font-serif text-2xl text-ink md:text-3xl">{title}</h3>
       <p className="mb-4 text-xs text-faint">{hint}</p>
       {loading ? <CardSkeletons count={4} /> : error ? <ErrorState error={error} /> : items.length === 0 ? (
         <EmptyState title="No dated photos found" hint="Try a more specific place name, such as a monument, street or city." />
@@ -88,7 +88,7 @@ export default function ThenNowPage() {
       <PageHeader eyebrow="Then & Now" title="See how a place has changed." description="Pick a place, choose one historical photograph and one modern photograph, then slide between them. Only photographs with a known date are offered.">
         <form onSubmit={submit} className="flex flex-col gap-3 md:max-w-2xl md:flex-row">
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="A city or landmark, e.g. Jama Masjid Ahmedabad" aria-label="Place" className="h-12 flex-1 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <button className="h-12 rounded-[10px] bg-gold px-8 text-sm font-semibold text-[#101012] hover:bg-gold-soft lg:text-base">Find photos</button>
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Find photos</button>
         </form>
       </PageHeader>
 

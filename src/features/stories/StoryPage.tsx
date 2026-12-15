@@ -16,7 +16,7 @@ function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
       </div>
       <div>
         <p className="label text-gold">Chapter {index + 1}</p>
-        <h2 className="mt-2 font-serif text-xl text-ink md:text-2xl lg:text-3xl">{ch.heading}</h2>
+        <h2 className="mt-2 font-serif text-3xl text-ink md:text-4xl lg:text-5xl">{ch.heading}</h2>
         {isLoading ? <Spinner /> : error || !data ? <p className="mt-4 text-sm text-muted">This chapter could not be loaded.</p> : (
           <>
             <p className="mt-5 font-serif text-xl leading-relaxed text-[#c9c2b4]">{data.extract}</p>
@@ -44,10 +44,10 @@ export default function StoryPage() {
         <SafeImage src={cover.data?.originalimage?.source ?? cover.data?.thumbnail?.source} alt={story.title} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/20" />
         <div className="relative flex h-full max-w-[1100px] flex-col justify-end px-4 pb-8 md:px-10 md:pb-12">
-          <Link to="/stories" className="mb-4 flex items-center gap-2 text-xs text-muted hover:text-gold-soft md:mb-6 md:text-sm"><LuArrowLeft size={14} /> All stories</Link>
+          <Link to="/stories" className="mb-4 flex items-center gap-2 text-xs text-muted hover:text-gold-soft md:mb-6"><LuArrowLeft size={14} /> All stories</Link>
           <p className="label mb-2 text-gold md:mb-3">{story.category}</p>
-          <h1 className="font-serif text-4xl font-medium leading-[1.04] md:text-5xl lg:text-6xl">{story.title}</h1>
-          <p className="mt-3 max-w-xl text-sm text-[#c3bdb2] md:mt-4 md:text-base lg:text-lg">{story.deck}</p>
+          <h1 className="font-serif text-4xl font-medium leading-[1.02] md:text-6xl lg:text-7xl">{story.title}</h1>
+          <p className="mt-3 max-w-xl text-sm text-[#c3bdb2] md:mt-4 md:text-base">{story.deck}</p>
         </div>
       </div>
       <div className="max-w-[1100px]">
