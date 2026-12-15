@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LuInfo } from "react-icons/lu";
 import { PageHeader, CardSkeletons, EmptyState, ErrorState, Chip } from "../../components/common/ui";
+import SelectMenu from "../../components/common/SelectMenu";
 import { ItemGrid } from "../../components/cards/ItemCard";
 import { PERIODS, getPeriod } from "../../data/periods";
 import { TOPICS, getTopic } from "../../data/topics";
@@ -94,14 +95,20 @@ export default function DiscoverPage() {
         <form onSubmit={submit} className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto]">
           <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
           <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <select value={periodP} onChange={(e) => update({ period: e.target.value })} aria-label="Period" className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
-            <option value="">Any time</option>
-            {PERIODS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-          </select>
-          <select value={topicP} onChange={(e) => update({ topic: e.target.value })} aria-label="Topic" className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-sm outline-none focus:border-gold/60">
-            <option value="">Any topic</option>
-            {TOPICS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
-          </select>
+          <SelectMenu
+            value={periodP}
+            onChange={(v) => update({ period: v })}
+            ariaLabel="Period"
+            className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 focus:border-gold/60"
+            options={[{ value: "", label: "Any time" }, ...PERIODS.map((p) => ({ value: p.id, label: p.label }))]}
+          />
+          <SelectMenu
+            value={topicP}
+            onChange={(v) => update({ topic: v })}
+            ariaLabel="Topic"
+            className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 focus:border-gold/60"
+            options={[{ value: "", label: "Any topic" }, ...TOPICS.map((t) => ({ value: t.id, label: t.label }))]}
+          />
           <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1">Discover</button>
         </form>
       </PageHeader>
