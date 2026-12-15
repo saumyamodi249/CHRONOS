@@ -43,11 +43,20 @@ function Hero() {
       <div className="relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-xl border border-white/[0.08] bg-surface md:min-h-[560px] lg:min-h-[620px]">
         <AnimatePresence mode="wait">
           <motion.div key={HERO[i]} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
-            <SafeImage src={img} alt={data?.title ?? "Historic site"} className="h-full w-full object-cover object-center" />
+            <SafeImage src={img} alt={data?.title ?? "Historic site"} className={`h-full w-full object-cover ${HERO[i] === "Christ the Redeemer (statue)" ? "object-[center_12%]" : "object-[center_20%]"}`} />
           </motion.div>
         </AnimatePresence>
         <div className="hero-shade absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
+
+        <div className="absolute right-5 top-5 z-10 text-right text-xs text-white/85 drop-shadow md:right-10 md:top-8 md:text-sm lg:right-14 lg:top-10 lg:text-base">
+          Now showing: <span className="font-medium text-ink">{data?.title ?? "…"}</span>{" "}
+          {data && (
+            <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="underline decoration-white/40 hover:text-gold-soft">
+              (Wikipedia)
+            </a>
+          )}
+        </div>
 
         <div className="relative p-5 md:p-10 lg:p-14">
           <h1 className="font-serif text-4xl font-medium leading-[0.98] tracking-tight text-[#f0e9dc] md:text-7xl lg:text-[92px]">
@@ -58,8 +67,7 @@ function Hero() {
             Articles, archival photographs and museum objects from four collections, gathered around one place and one period.
           </p>
           <div className="mt-6 md:mt-9"><DiscoverBar /></div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/55 md:mt-6">
-            <span>Now showing: {data?.title ?? "…"} {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="underline decoration-white/30 hover:text-gold-soft">(Wikipedia)</a>}</span>
+          <div className="mt-5 flex justify-end md:mt-6">
             <div className="flex gap-1.5 md:gap-2">
               {HERO.map((h, n) => (
                 <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-1 w-5 transition md:w-8 lg:w-9 ${n === i ? "bg-gold" : "bg-white/25 hover:bg-white/50"}`} />

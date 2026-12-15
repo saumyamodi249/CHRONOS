@@ -44,7 +44,7 @@ export default function DiscoverBar() {
         </select>
       </label>
       <button type="submit" className="group mt-2 flex items-center justify-center gap-2 rounded-[10px] bg-gold px-7 py-3.5 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft md:mt-0">
-        Discover its past
+        Discover
         <LuArrowRight size={14} className="transition group-hover:translate-x-1" />
       </button>
     </form>
