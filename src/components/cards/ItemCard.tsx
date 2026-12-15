@@ -14,9 +14,9 @@ function dateBadge(item: HistoricalItem) {
   return item.type === "article" ? "Article" : "Undated record";
 }
 
-export default function ItemCard({ item, aspect = "h-48" }: { item: HistoricalItem; aspect?: string }) {
+export default function ItemCard({ item, aspect = "h-48", subgrid = false }: { item: HistoricalItem; aspect?: string; subgrid?: boolean }) {
   return (
-    <article className="group relative row-span-4 grid h-full grid-rows-subgrid overflow-hidden rounded-lg border border-white/[0.07] bg-card transition hover:border-gold/40">
+    <article className={`group relative overflow-hidden rounded-lg border border-white/[0.07] bg-card transition hover:border-gold/40 ${subgrid ? "row-span-4 grid h-full grid-rows-subgrid" : "flex h-full flex-col"}`}>
       <Link to={linkFor(item)} className="contents">
         <div className={`relative overflow-hidden ${aspect}`}>
           <SafeImage src={item.imageUrl} alt={item.title} className="h-full w-full object-cover object-[center_20%] transition duration-700 group-hover:scale-105" />
@@ -36,7 +36,7 @@ export function ItemGrid({ items }: { items: HistoricalItem[] }) {
   return (
     <div className="grid grid-cols-1 gap-x-5 md:grid-cols-2 lg:grid-cols-4 [&>*]:mb-5">
       {items.map((i) => (
-        <ItemCard key={i.id} item={i} />
+        <ItemCard key={i.id} item={i} subgrid />
       ))}
     </div>
   );
