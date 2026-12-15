@@ -21,8 +21,11 @@ function Detail({ ev }: { ev: TimelineEvent }) {
   const { data, isLoading, error } = useWikiSummary(ev.wiki);
   const img = data?.originalimage?.source ?? data?.thumbnail?.source;
   return (
-    <div className="grid items-stretch gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:grid-cols-[1fr_320px] md:gap-8 md:p-8 lg:grid-cols-[1fr_400px]">
-      <div className="flex flex-col justify-between">
+    <div className="flex flex-col gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:gap-8 md:p-8 xl:flex-row-reverse xl:items-stretch xl:gap-12">
+      <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11] sm:h-64 md:h-[300px] xl:h-auto xl:min-h-[260px] xl:w-[44%] xl:max-w-[520px]">
+        <SafeImage src={img} alt={ev.title} className="h-full w-full object-cover xl:absolute xl:inset-0" />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3 [&>*]:leading-none">
             <div className="label text-gold">{ev.subject}</div>
@@ -34,11 +37,11 @@ function Detail({ ev }: { ev: TimelineEvent }) {
             </div>
             {ev.approx && <div className="text-[11px] text-faint">(estimated)</div>}
           </div>
-          <h3 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-3xl lg:text-4xl">{ev.title}</h3>
+          <h3 className="mt-1.5 font-serif text-2xl leading-tight text-ink md:mt-2 md:text-3xl xl:text-4xl">{ev.title}</h3>
           {isLoading ? <Spinner /> : error ? (
             <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
           ) : (
-            <p className="mt-4 text-sm leading-7 text-[#b4aea3]">{truncate(data?.extract, 520)}</p>
+            <p className="mt-3 font-serif text-base leading-relaxed text-[#c9c2b4] md:mt-4 md:text-lg xl:mt-5 xl:text-xl">{truncate(data?.extract, 520)}</p>
           )}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-xs">
@@ -46,9 +49,6 @@ function Detail({ ev }: { ev: TimelineEvent }) {
           <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
           {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft md:ml-auto">Source: Wikipedia <LuExternalLink size={12} /></a>}
         </div>
-      </div>
-      <div className="h-56 overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11] md:h-[280px] lg:h-[310px]">
-        <SafeImage src={img} alt={ev.title} className="h-full w-full object-cover" />
       </div>
     </div>
   );
@@ -141,15 +141,19 @@ export default function TimelinePage() {
 
       <div className="pt-8">
         <div className="mb-5 flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="label mr-1 text-faint">Regions</div>
-            <Chip active={!region} onClick={() => set({ timelineRegion: "" })}>All</Chip>
-            {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => set({ timelineRegion: region === r ? "" : r })}>{r}</Chip>)}
+          <div className="flex items-start gap-3">
+            <div className="label w-16 shrink-0 pt-2 text-faint md:pt-2.5">Regions</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Chip active={!region} onClick={() => set({ timelineRegion: "" })}>All</Chip>
+              {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => set({ timelineRegion: region === r ? "" : r })}>{r}</Chip>)}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="label mr-1 text-faint">Subject</div>
-            <Chip active={!subject} onClick={() => set({ timelineSubject: "" })}>All</Chip>
-            {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => set({ timelineSubject: subject === s ? "" : s })}>{s}</Chip>)}
+          <div className="flex items-start gap-3">
+            <div className="label w-16 shrink-0 pt-2 text-faint md:pt-2.5">Subject</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Chip active={!subject} onClick={() => set({ timelineSubject: "" })}>All</Chip>
+              {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => set({ timelineSubject: subject === s ? "" : s })}>{s}</Chip>)}
+            </div>
           </div>
         </div>
 

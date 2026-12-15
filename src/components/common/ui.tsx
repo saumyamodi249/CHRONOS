@@ -123,7 +123,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-[10px] border px-3 py-1.5 text-[11px] transition md:px-4 md:py-2 md:text-xs ${active ? "border-gold bg-gold/15 text-gold-soft" : "border-white/10 text-muted hover:border-gold/50 hover:text-ink"
+      className={`shrink-0 whitespace-nowrap rounded-[10px] border px-3 py-1.5 text-[11px] transition md:px-4 md:py-2 md:text-xs ${active ? "border-gold bg-gold/15 text-gold-soft" : "border-white/10 text-muted hover:border-gold/50 hover:text-ink"
         }`}
     >
       {children}
