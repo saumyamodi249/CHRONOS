@@ -17,14 +17,14 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 flex h-[64px] items-center justify-between gap-3 border-b border-white/[0.07] bg-bg/90 px-4 backdrop-blur-xl md:h-[68px] md:px-10 lg:px-14">
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-4">
         <button onClick={() => setMenuOpen(true)} className="text-[#b8b2a7] lg:hidden" aria-label="Open menu">
           <LuMenu size={22} />
         </button>
         <div className="lg:hidden"><Logo size="text-2xl" /></div>
       </div>
 
-      <form onSubmit={submit} className="relative max-w-[185px] flex-1 md:max-w-[280px] lg:max-w-[340px]" role="search">
+      <form onSubmit={submit} className="relative min-w-0 max-w-[185px] flex-1 md:max-w-[280px] lg:max-w-[340px]" role="search">
         <LuSearch size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#77736c]" />
         <input
           value={q}
