@@ -10,17 +10,17 @@ function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
   const { data, isLoading, error } = useWikiSummary(ch.wiki);
   const flip = index % 2 === 1;
   return (
-    <section className="grid items-center gap-8 border-t border-white/[0.07] py-10 md:grid-cols-2 md:gap-10 md:py-12 lg:gap-14 lg:py-14">
-      <div className={flip ? "md:order-2" : ""}>
-        <SafeImage src={data?.originalimage?.source ?? data?.thumbnail?.source} alt={ch.heading} className="aspect-[4/3] w-full rounded-lg object-cover" />
+    <section className={`flex flex-col gap-6 border-t border-white/[0.07] py-8 md:gap-8 md:py-10 xl:items-stretch xl:gap-14 xl:py-14 ${flip ? "xl:flex-row-reverse" : "xl:flex-row"}`}>
+      <div className="relative mx-auto w-full max-w-[440px] shrink-0 xl:mx-0 xl:min-h-[260px] xl:w-[42%] xl:max-w-[520px]">
+        <SafeImage src={data?.originalimage?.source ?? data?.thumbnail?.source} alt={ch.heading} className="aspect-[4/3] w-full rounded-lg object-cover xl:aspect-auto xl:absolute xl:inset-0 xl:h-full" />
       </div>
-      <div>
+      <div className="min-w-0 flex-1">
         <p className="label text-gold">Chapter {index + 1}</p>
-        <h2 className="mt-2 font-serif text-3xl text-ink md:text-4xl lg:text-5xl">{ch.heading}</h2>
+        <h2 className="mt-1.5 font-serif text-2xl text-ink md:mt-2 md:text-3xl xl:text-4xl">{ch.heading}</h2>
         {isLoading ? <Spinner /> : error || !data ? <p className="mt-4 text-sm text-muted">This chapter could not be loaded.</p> : (
           <>
-            <p className="mt-5 font-serif text-xl leading-relaxed text-[#c9c2b4]">{data.extract}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-xs">
+            <p className="mt-3 font-serif text-base leading-relaxed text-[#c9c2b4] md:mt-4 md:text-lg xl:mt-5 xl:text-xl">{data.extract}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs md:mt-6 md:gap-4">
               <Link to={`/article/${encodeURIComponent(ch.wiki)}`} className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft hover:bg-gold hover:text-bg">Read the article</Link>
               <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-muted hover:text-gold-soft">Wikipedia <LuExternalLink size={12} /></a>
               <SaveButton item={wikiSummaryToItem(data)} />
@@ -50,7 +50,7 @@ export default function StoryPage() {
           <p className="mt-3 max-w-xl text-sm text-[#c3bdb2] md:mt-4 md:text-base">{story.deck}</p>
         </div>
       </div>
-      <div className="max-w-[1100px]">
+      <div>
         {story.chapters.map((c, i) => <Chapter key={c.wiki} ch={c} index={i} />)}
       </div>
     </div>
