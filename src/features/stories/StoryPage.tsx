@@ -13,7 +13,6 @@ function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
     <section className="grid items-center gap-8 border-t border-white/[0.07] py-14 md:grid-cols-2 md:gap-14">
       <div className={flip ? "md:order-2" : ""}>
         <SafeImage src={data?.originalimage?.source ?? data?.thumbnail?.source} alt={ch.heading} className="aspect-[4/3] w-full rounded-lg object-cover" />
-        {data && <p className="mt-2 text-[11px] text-faint">Image via Wikipedia / Wikimedia Commons. Licence on the file page.</p>}
       </div>
       <div>
         <p className="label text-gold">Chapter {index + 1}</p>
