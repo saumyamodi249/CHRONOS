@@ -1,21 +1,32 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { LuTriangleAlert, LuLandmark, LuLoader, LuSearchX, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-export function SafeImage({ src, alt, className = "" }: { src?: string; alt: string; className?: string }) {
-  const [failed, setFailed] = useState(false);
+export function SafeImage({ src, fallbackSrc, alt, className = "" }: { src?: string; fallbackSrc?: string; alt: string; className?: string }) {
+  const [stage, setStage] = useState<"primary" | "fallback" | "failed">("primary");
 
   useEffect(() => {
-    setFailed(false);
-  }, [src]);
+    setStage("primary");
+  }, [src, fallbackSrc]);
 
-  if (!src || failed) {
+  const activeSrc = stage === "primary" ? src : stage === "fallback" ? fallbackSrc : undefined;
+
+  if (!activeSrc) {
     return (
       <div className={`flex items-center justify-center border border-white/[0.06] bg-[#14151a] text-gold/35 ${className}`} role="img" aria-label={alt}>
         <LuLandmark size={20} strokeWidth={1.4} />
       </div>
     );
   }
-  return <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} className={className} />;
+  return (
+    <img
+      src={activeSrc}
+      alt={alt}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setStage((s) => (s === "primary" && fallbackSrc && fallbackSrc !== src ? "fallback" : "failed"))}
+      className={className}
+    />
+  );
 }
 
 export function SectionHeading({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {

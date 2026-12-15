@@ -25,7 +25,7 @@ export default function Header() {
         <div className="label hidden text-[#77736c] lg:block">An interactive journey through human history</div>
       </div>
 
-      <form onSubmit={submit} className="relative w-[160px] md:w-[280px] lg:w-[340px]" role="search">
+      <form onSubmit={submit} className="relative max-w-[185px] flex-1 md:max-w-[280px] lg:max-w-[340px]" role="search">
         <LuSearch size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#77736c]" />
         <input
           value={q}
