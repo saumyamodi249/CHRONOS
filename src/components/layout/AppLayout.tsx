@@ -8,9 +8,9 @@ export default function AppLayout() {
   useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-bg text-ink">
+    <div className="min-h-screen overflow-x-clip bg-bg text-ink">
       <Sidebar />
-      <div className="min-h-screen lg:ml-[236px]">
+      <div className="min-h-screen min-w-0 lg:ml-[236px]">
         <Header />
         <main className="px-4 md:px-10 lg:px-14"><Outlet /></main>
         <footer className="mt-20 border-t border-white/[0.07] px-4 py-8 md:mt-24 md:px-10 lg:px-14">
