@@ -56,7 +56,7 @@ export default function ArchivePage() {
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive" aria-label="Search the archive" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60 md:col-span-2 lg:col-span-1" />
           <input value={fromIn} onChange={(e) => setFromIn(e.target.value)} inputMode="numeric" placeholder="From year, e.g. 1850" aria-label="From year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
           <input value={toIn} onChange={(e) => setToIn(e.target.value)} inputMode="numeric" placeholder="To year, e.g. 1950" aria-label="To year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <button className="h-12 rounded-[10px] bg-gold px-8 text-sm font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1 lg:text-base">Search</button>
+          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1">Search</button>
         </form>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-faint">
           Try:

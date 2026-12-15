@@ -31,17 +31,17 @@ function Detail({ ev }: { ev: TimelineEvent }) {
             </span>
             {ev.approx && <span className="text-[11px] text-faint">(estimated)</span>}
           </div>
-          <h3 className="mt-2 font-serif text-xl leading-tight text-ink md:text-2xl lg:text-3xl">{ev.title}</h3>
+          <h3 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-3xl lg:text-4xl">{ev.title}</h3>
           {isLoading ? <Spinner /> : error ? (
             <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
           ) : (
             <p className="mt-4 text-sm leading-7 text-[#b4aea3]">{truncate(data?.extract, 520)}</p>
           )}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-sm lg:text-base">
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-xs">
           <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
           <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
-          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-xs text-muted hover:text-gold-soft md:ml-auto md:text-sm">Source: Wikipedia <LuExternalLink size={12} /></a>}
+          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft md:ml-auto">Source: Wikipedia <LuExternalLink size={12} /></a>}
         </div>
       </div>
       <div className="h-56 overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11] md:h-[280px] lg:h-[310px]">

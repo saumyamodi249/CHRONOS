@@ -15,7 +15,7 @@ export default function WikiImageCard({ title, label, to, height = "h-[330px]", 
       <SafeImage src={data?.thumbnail?.source ?? img} alt={label ?? title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
       <div className="absolute bottom-0 p-5">
-        <h3 className="font-serif text-3xl leading-tight text-white">{label ?? title}</h3>
+        <h3 className="font-serif text-2xl leading-tight text-white md:text-3xl">{label ?? title}</h3>
         <p className="mt-2 text-xs leading-5 text-white/70">{truncate(blurb ?? data?.description ?? data?.extract, 110)}</p>
         <span className="mt-4 flex items-center gap-2 text-xs text-gold-soft">Explore <LuArrowRight size={13} className="transition group-hover:translate-x-1" /></span>
       </div>

@@ -50,11 +50,11 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
 
         <div className="relative p-5 md:p-10 lg:p-14">
-          <h1 className="font-serif text-4xl font-medium leading-[1.02] tracking-tight text-[#f0e9dc] md:text-5xl lg:text-6xl">
+          <h1 className="font-serif text-4xl font-medium leading-[0.98] tracking-tight text-[#f0e9dc] md:text-7xl lg:text-[92px]">
             Choose a place.<br />Choose a time.<br />
             <span className="italic text-[#c5a875]">Discover its past.</span>
           </h1>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[#c3bdb2] md:mt-6 md:text-base lg:text-lg">
+          <p className="mt-4 max-w-md text-sm leading-7 text-[#c3bdb2] md:mt-6 md:text-base">
             Articles, archival photographs and museum objects from four collections, gathered around one place and one period.
           </p>
           <div className="mt-6 md:mt-9"><DiscoverBar /></div>
@@ -142,9 +142,9 @@ export default function HomePage() {
       <section className="pt-20 lg:pt-28">
         <div className="gold-line mb-12 lg:mb-14" />
         <div className="flex flex-col items-center text-center">
-          <h2 className="font-serif text-4xl text-ink md:text-5xl lg:text-6xl">The past is always present.</h2>
-          <p className="mt-5 max-w-md text-sm leading-7 text-muted md:text-base lg:text-lg">Start with a place you know and see how far back it goes.</p>
-          <Link to="/discover" className="mt-8 flex items-center gap-3 rounded-[10px] border border-gold/50 px-7 py-4 text-sm text-gold-soft transition hover:bg-gold hover:text-bg lg:text-base">
+          <h2 className="font-serif text-4xl text-ink md:text-6xl lg:text-7xl">The past is always present.</h2>
+          <p className="mt-5 max-w-md text-sm leading-7 text-muted">Start with a place you know and see how far back it goes.</p>
+          <Link to="/discover" className="mt-8 flex items-center gap-3 rounded-[10px] border border-gold/50 px-7 py-4 text-xs text-gold-soft transition hover:bg-gold hover:text-bg">
             Open Discover <LuArrowRight size={14} />
           </Link>
         </div>

@@ -237,7 +237,7 @@ export default function WorldPage() {
             <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full rounded-[10px] border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
           </div>
-          <button className="h-12 rounded-[10px] bg-gold px-7 text-sm font-semibold text-[#101012] hover:bg-gold-soft lg:text-base">Go</button>
+          <button className="h-12 rounded-[10px] bg-gold px-7 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Go</button>
         </form>
         {geoLoading && <Spinner label="Finding place" />}
         {geoError && <p className="mt-3 text-sm text-red-300/80">{geoError}</p>}
@@ -289,7 +289,7 @@ export default function WorldPage() {
 
         <div className="flex max-h-[420px] flex-col md:max-h-[520px] lg:max-h-[620px]">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="font-serif text-xl text-ink md:text-2xl lg:text-3xl">Near {center.name}</p>
+            <p className="font-serif text-2xl text-ink">Near {center.name}</p>
             <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
               <input type="checkbox" checked={historicOnly} onChange={(e) => setHistoricOnly(e.target.checked)} className="accent-[#b99a65]" /> Historic sites only
             </label>
@@ -305,8 +305,8 @@ export default function WorldPage() {
                   <SafeImage src={item.imageUrl} alt={item.title} className="h-20 w-24 rounded object-cover" />
                 </button>
                 <div className="min-w-0 flex-1 pr-8">
-                  <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-ink hover:text-gold-soft lg:text-xl">{item.title}</Link>
-                  <p className="mt-1 text-xs leading-5 text-muted md:text-sm">{truncate(item.description, 90) || `Historic site near ${center.name} · Wikipedia`}</p>
+                  <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-ink hover:text-gold-soft">{item.title}</Link>
+                  <p className="mt-1 text-xs leading-5 text-muted">{truncate(item.description, 90) || `Historic site near ${center.name} · Wikipedia`}</p>
                 </div>
                 <div className="absolute right-2 top-2"><SaveButton item={item} /></div>
               </div>

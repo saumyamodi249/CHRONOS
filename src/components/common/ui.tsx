@@ -23,7 +23,7 @@ export function SectionHeading({ eyebrow, title, description, action }: { eyebro
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="label mb-2 text-gold">{eyebrow}</p>}
-        <h2 className="font-serif text-xl font-medium leading-tight text-ink md:text-2xl lg:text-3xl">{title}</h2>
+        <h2 className="font-serif text-3xl font-medium leading-tight text-ink md:text-4xl lg:text-5xl">{title}</h2>
         {description && <p className="mt-2 max-w-xl text-sm leading-6 text-muted">{description}</p>}
       </div>
       {action}
@@ -35,8 +35,8 @@ export function PageHeader({ eyebrow, title, description, children }: { eyebrow:
   return (
     <div className="border-b border-white/[0.07] pb-7 pt-8 md:pb-8 md:pt-12 lg:pt-14">
       <p className="label mb-3 text-gold">{eyebrow}</p>
-      <h1 className="font-serif text-2xl font-medium leading-[1.08] text-ink md:text-3xl lg:text-4xl">{title}</h1>
-      {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base lg:text-lg">{description}</p>}
+      <h1 className="font-serif text-4xl font-medium leading-[1.08] text-ink md:text-6xl lg:text-7xl">{title}</h1>
+      {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">{description}</p>}
       {children && <div className="mt-6 md:mt-7">{children}</div>}
     </div>
   );

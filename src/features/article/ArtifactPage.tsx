@@ -39,7 +39,7 @@ export default function ArtifactPage() {
       </div>
       <div>
         <p className="label text-gold">{typeLabel} · {item.source}</p>
-        <h1 className="mt-3 font-serif text-2xl font-medium leading-tight text-ink md:text-3xl lg:text-4xl">{item.title}</h1>
+        <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink md:text-4xl lg:text-5xl">{item.title}</h1>
         {item.description && <p className="mt-5 text-sm leading-7 text-[#b4aea3]">{item.description}</p>}
 
         <dl className="mt-8 border-t border-white/[0.06]">
@@ -57,7 +57,7 @@ export default function ArtifactPage() {
 
         <div className="mt-8 flex flex-wrap gap-4">
           <SaveButton item={item} variant="full" />
-          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-sm hover:border-gold lg:text-base">
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-xs hover:border-gold">
             View at source <LuExternalLink size={13} />
           </a>
         </div>
