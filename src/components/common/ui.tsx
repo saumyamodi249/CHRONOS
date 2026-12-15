@@ -44,11 +44,11 @@ export function SectionHeading({ eyebrow, title, description, action }: { eyebro
 
 export function PageHeader({ eyebrow, title, description, children }: { eyebrow: string; title: string; description?: string; children?: ReactNode }) {
   return (
-    <div className="border-b border-white/[0.07] pb-7 pt-8 md:pb-8 md:pt-12 lg:pt-14">
-      <p className="label mb-3 text-gold">{eyebrow}</p>
-      <h1 className="font-serif text-4xl font-medium leading-[1.08] text-ink md:text-6xl lg:text-7xl">{title}</h1>
-      {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">{description}</p>}
-      {children && <div className="mt-6 md:mt-7">{children}</div>}
+    <div className="border-b border-white/[0.07] pb-6 pt-6 md:pb-8 md:pt-10 lg:pt-12">
+      <p className="label mb-2.5 text-gold md:mb-3">{eyebrow}</p>
+      <h1 className="font-serif text-3xl font-medium leading-[1.06] text-ink md:text-5xl lg:text-7xl">{title}</h1>
+      {description && <p className="mt-3 text-xs leading-6 text-muted md:mt-4 md:text-sm lg:text-base lg:leading-7">{description}</p>}
+      {children && <div className="mt-5 md:mt-6 lg:mt-7">{children}</div>}
     </div>
   );
 }
@@ -63,7 +63,7 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
 
 export function CardSkeletons({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4" aria-hidden>
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4 md:gap-5 lg:grid-cols-4" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="animate-pulse overflow-hidden rounded-lg border border-white/[0.06] bg-card">
           <div className="h-44 bg-white/[0.04]" />
@@ -123,7 +123,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-[10px] border px-4 py-2 text-xs transition ${active ? "border-gold bg-gold/15 text-gold-soft" : "border-white/10 text-muted hover:border-gold/50 hover:text-ink"
+      className={`rounded-[10px] border px-3 py-1.5 text-[11px] transition md:px-4 md:py-2 md:text-xs ${active ? "border-gold bg-gold/15 text-gold-soft" : "border-white/10 text-muted hover:border-gold/50 hover:text-ink"
         }`}
     >
       {children}

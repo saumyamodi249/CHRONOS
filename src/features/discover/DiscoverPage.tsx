@@ -18,10 +18,10 @@ type Tab = "all" | "articles" | "photos" | "art" | "europe";
 function Block({ title, subtitle, q, limit }: { title: string; subtitle: string; q: UseQueryResult<SourceResult>; limit?: number }) {
   const items = (q.data?.items ?? []).slice(0, limit ?? 100);
   return (
-    <section className="mt-14">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-2xl text-ink md:text-3xl">{title}</h2>
-        <p className="text-xs text-faint">{subtitle}{q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}</p>
+    <section className="mt-10 md:mt-12 lg:mt-14">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 md:mb-5">
+        <h2 className="font-serif text-xl text-ink md:text-2xl lg:text-3xl">{title}</h2>
+        <p className="text-[11px] text-faint md:text-xs">{subtitle}{q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}</p>
       </div>
       {q.isLoading ? <CardSkeletons count={4} /> : q.error ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
@@ -91,34 +91,34 @@ export default function DiscoverPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Discover" title="Choose a place. Choose a time." description="One search, four collections. Results are grouped by source so you can see what each one contributes.">
-        <form onSubmit={submit} className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto]">
-          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
+      <PageHeader eyebrow="Discover" title="Choose a place. Choose a time." description="Explore history through four collections, uncovering the people, places, events, and cultural treasures that shaped our world.">
+        <form onSubmit={submit} className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3 lg:grid-cols-5">
+          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
+          <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
           <SelectMenu
             value={periodP}
             onChange={(v) => update({ period: v })}
             ariaLabel="Period"
-            className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 focus:border-gold/60"
+            className="h-10 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-xs focus:border-gold/60 md:h-11 md:text-sm lg:h-12"
             options={[{ value: "", label: "Any time" }, ...PERIODS.map((p) => ({ value: p.id, label: p.label }))]}
           />
           <SelectMenu
             value={topicP}
             onChange={(v) => update({ topic: v })}
             ariaLabel="Topic"
-            className="h-12 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 focus:border-gold/60"
+            className="h-10 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-xs focus:border-gold/60 md:h-11 md:text-sm lg:h-12"
             options={[{ value: "", label: "Any topic" }, ...TOPICS.map((t) => ({ value: t.id, label: t.label }))]}
           />
-          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1">Discover</button>
+          <button className="h-10 rounded-[10px] bg-gold px-6 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft md:col-span-2 md:h-11 lg:col-span-1 lg:h-12 lg:px-8">Discover</button>
         </form>
       </PageHeader>
 
       <div className="pb-10">
         {!hasQuery ? (
-          <div className="mt-12"><EmptyState title="Pick a place to begin" hint="Try “Ahmedabad” with the 15th century and Architecture, or “Egypt” in the Ancient World." /></div>
+          <div className="mt-8 md:mt-10 lg:mt-12"><EmptyState title="Pick a place to begin" hint="Try “Ahmedabad” with the 15th century and Architecture, or “Egypt” in the Ancient World." /></div>
         ) : (
           <>
-            <div className="mt-8 flex items-start gap-3 rounded-lg border border-gold/20 bg-gold/[0.04] p-4 text-xs leading-5 text-muted">
+            <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-gold/20 bg-gold/[0.04] p-3 text-[11px] leading-5 text-muted md:mt-8 md:gap-3 md:p-4 md:text-xs">
               <LuInfo size={16} className="mt-0.5 shrink-0 text-gold" />
               <p>
                 Showing results for <div className="inline text-ink">“{base}”</div> · {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
@@ -135,8 +135,8 @@ export default function DiscoverPage() {
             {show("photos") && <Block title="Photographs, maps and documents" subtitle="Library of Congress" q={loc} />}
             {show("art") && <Block title="Art and artifacts" subtitle="The Metropolitan Museum of Art (Open Access)" q={met} />}
             {show("europe") && (EUROPEANA_KEY ? <Block title="European collections" subtitle="Europeana" q={eu} /> : (
-              <section className="mt-14">
-                <h2 className="mb-4 font-serif text-3xl">European collections</h2>
+              <section className="mt-10 md:mt-12 lg:mt-14">
+                <h2 className="mb-4 font-serif text-xl md:text-2xl lg:text-3xl">European collections</h2>
                 <EmptyState title="Europeana is switched off" hint="Add a free key as VITE_EUROPEANA_KEY in your .env file to enable it." />
               </section>
             ))}

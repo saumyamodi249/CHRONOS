@@ -91,7 +91,6 @@ export default function Sidebar() {
 
         <div className="mt-auto">
           <p className="font-serif text-xl leading-snug text-ink">Travel beyond the present.</p>
-          <p className="mt-2 text-[11px] leading-5 text-faint">An interactive journey through human history.</p>
         </div>
       </aside>
     </>
