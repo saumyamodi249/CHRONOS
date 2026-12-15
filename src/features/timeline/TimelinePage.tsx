@@ -25,12 +25,12 @@ function Detail({ ev }: { ev: TimelineEvent }) {
       <div className="flex flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="label text-gold">{ev.subject} · {ev.region}</span>
-            <span className="text-xs text-white/20">•</span>
-            <span className="font-serif text-lg text-gold-soft">
+            <div className="label text-gold">{ev.subject} · {ev.region}</div>
+            <div className="text-xs text-white/20">•</div>
+            <div className="font-serif text-lg text-gold-soft">
               {ev.approx ? "c. " : ""}{formatYear(ev.year)}
-            </span>
-            {ev.approx && <span className="text-[11px] text-faint">(estimated)</span>}
+            </div>
+            {ev.approx && <div className="text-[11px] text-faint">(estimated)</div>}
           </div>
           <h3 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-3xl lg:text-4xl">{ev.title}</h3>
           {isLoading ? <Spinner /> : error ? (
@@ -140,12 +140,12 @@ export default function TimelinePage() {
       <div className="pt-8">
         <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="label mr-1 text-faint">Region</span>
+            <div className="label mr-1 text-faint">Region</div>
             <Chip active={!region} onClick={() => set({ timelineRegion: "" })}>All</Chip>
             {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => set({ timelineRegion: region === r ? "" : r })}>{r}</Chip>)}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="label mr-1 text-faint">Subject</span>
+            <div className="label mr-1 text-faint">Subject</div>
             <Chip active={!subject} onClick={() => set({ timelineSubject: "" })}>All</Chip>
             {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => set({ timelineSubject: subject === s ? "" : s })}>{s}</Chip>)}
           </div>
@@ -153,7 +153,7 @@ export default function TimelinePage() {
 
         <div ref={wrapRef} className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0f13]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3 text-xs text-muted">
-            <span>{spanLabel} · {placed.filter((p) => p.lane !== null).length} of {filtered.length} events labelled</span>
+            <div>{spanLabel} · {placed.filter((p) => p.lane !== null).length} of {filtered.length} events labelled</div>
             <div className="flex items-center gap-1">
               <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronLeft size={16} /></button>
               <button aria-label="Later" onClick={() => shift(1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronRight size={16} /></button>

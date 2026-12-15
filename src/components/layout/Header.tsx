@@ -22,7 +22,7 @@ export default function Header() {
           <LuMenu size={22} />
         </button>
         <div className="lg:hidden"><Logo size="text-2xl" /></div>
-        <span className="label hidden text-[#77736c] lg:block">An interactive journey through human history</span>
+        <div className="label hidden text-[#77736c] lg:block">An interactive journey through human history</div>
       </div>
 
       <form onSubmit={submit} className="relative w-[160px] md:w-[280px] lg:w-[340px]" role="search">

@@ -114,7 +114,7 @@ export default function DiscoverPage() {
             <div className="mt-8 flex items-start gap-3 rounded-lg border border-gold/20 bg-gold/[0.04] p-4 text-xs leading-5 text-muted">
               <LuInfo size={16} className="mt-0.5 shrink-0 text-gold" />
               <p>
-                Showing results for <span className="text-ink">“{base}”</span> · {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
+                Showing results for <div className="inline text-ink">“{base}”</div> · {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
                 {" "}Explore historical records, museum collections, and related articles. Period filters apply to dated museum and archive objects, while articles are matched by topic relevance.
               </p>
             </div>
