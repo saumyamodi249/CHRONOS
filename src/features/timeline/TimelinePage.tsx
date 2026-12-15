@@ -138,9 +138,9 @@ export default function TimelinePage() {
       </PageHeader>
 
       <div className="pt-8">
-        <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mb-5 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="label mr-1 text-faint">Region</div>
+            <div className="label mr-1 text-faint">Regions</div>
             <Chip active={!region} onClick={() => set({ timelineRegion: "" })}>All</Chip>
             {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => set({ timelineRegion: region === r ? "" : r })}>{r}</Chip>)}
           </div>
