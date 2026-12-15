@@ -87,11 +87,11 @@ function Today() {
     <section className="pt-16 md:pt-20 lg:pt-24">
       <SectionHeading eyebrow={`Today in history · ${today}`} title="What happened on this day" description="Dated events from Wikipedia's “On this day” feed." />
       {isLoading ? <CardSkeletons count={4} /> : error ? <ErrorState error={error} onRetry={() => refetch()} /> : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4 md:gap-5 lg:grid-cols-4">
           {(data ?? []).slice(0, 8).map((item) => (
             <div key={item.id + item.year} className="flex flex-col">
-              <p className="mb-3 font-serif text-4xl text-gold/80">{item.year !== undefined ? formatYear(item.year) : ""}</p>
-              <ItemCard item={item} aspect="h-40" />
+              <p className="mb-2 font-serif text-2xl text-gold/80 md:mb-3 md:text-3xl lg:text-4xl">{item.year !== undefined ? formatYear(item.year) : ""}</p>
+              <ItemCard item={item} aspect="aspect-[16/10]" />
             </div>
           ))}
         </div>
