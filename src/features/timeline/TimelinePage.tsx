@@ -24,10 +24,12 @@ function Detail({ ev }: { ev: TimelineEvent }) {
     <div className="grid items-stretch gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:grid-cols-[1fr_320px] md:gap-8 md:p-8 lg:grid-cols-[1fr_400px]">
       <div className="flex flex-col justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="label text-gold">{ev.subject} · {ev.region}</div>
-            <div className="text-xs text-white/20">•</div>
-            <div className="font-serif text-lg text-gold-soft">
+          <div className="flex flex-wrap items-center gap-3 [&>*]:leading-none">
+            <div className="label text-gold">{ev.subject}</div>
+            <div className="text-xs text-white/20">·</div>
+            <div className="label text-gold">{ev.region}</div>
+            <div className="text-xs text-white/20">·</div>
+            <div className="font-serif text-lg leading-none -translate-y-[3px] text-gold-soft">
               {ev.approx ? "c. " : ""}{formatYear(ev.year)}
             </div>
             {ev.approx && <div className="text-[11px] text-faint">(estimated)</div>}
@@ -46,7 +48,7 @@ function Detail({ ev }: { ev: TimelineEvent }) {
         </div>
       </div>
       <div className="h-56 overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11] md:h-[280px] lg:h-[310px]">
-        <SafeImage src={img} alt={ev.title} className="h-full w-full object-contain" />
+        <SafeImage src={img} alt={ev.title} className="h-full w-full object-cover" />
       </div>
     </div>
   );
@@ -191,7 +193,7 @@ export default function TimelinePage() {
           </svg>
         </div>
         <p className="mt-3 text-xs text-faint">
-          This is a small curated set of well-known events, not a complete record. Dates marked “c.” are traditional or estimated. Open an event to see its Wikipedia source.
+        Explore the defining events, revolutions, discoveries, and milestones that have shaped human history across centuries. Select any event to uncover its story and historical significance.
         </p>
 
         <div className="mt-8">{selected ? <Detail ev={selected} /> : <p className="text-sm text-muted">Select an event on the timeline.</p>}</div>
