@@ -13,7 +13,20 @@ const SOURCES: { id: Source; label: string; licence: string }[] = [
   { id: "europeana", label: "Europeana", licence: "Each item carries its own rights statement from the contributing institution." },
   { id: "commons", label: "Wikimedia Commons", licence: "Licences vary per file (public domain, CC BY, CC BY-SA and others). Credit is shown when the file provides it." },
 ];
-const QUICK = ["Taj Mahal", "Roman", "Egypt", "Ahmedabad", "Samurai", "Mughal"];
+const QUICK = [
+  "Taj Mahal",
+  "Roman",
+  "Egypt",
+  "Ahmedabad",
+  "Samurai",
+  "Mughal",
+  "Greek",
+  "Renaissance",
+  "Victorian",
+  "Maya",
+  "Ottoman",
+  "Silk Road",
+];
 const PER_PAGE = 24;
 
 export default function ArchivePage() {
@@ -53,9 +66,11 @@ export default function ArchivePage() {
           <input value={toIn} onChange={(e) => setToIn(e.target.value)} inputMode="numeric" placeholder="To year, e.g. 1950" aria-label="To year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
           <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1">Search</button>
         </form>
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-faint">
-          Try:
-          {QUICK.map((t) => <button key={t} onClick={() => { setInput(t); set({ archiveQ: t, archivePage: 1 }); }} className="rounded-[10px] border border-white/10 px-3 py-1 text-muted hover:border-gold hover:text-ink">{t}</button>)}
+        <div className="mt-4 flex items-start gap-2.5 text-xs text-faint">
+          <div className="shrink-0 pt-1">Try:</div>
+          <div className="flex flex-wrap items-center gap-2">
+            {QUICK.map((t) => <button key={t} onClick={() => { setInput(t); set({ archiveQ: t, archivePage: 1 }); }} className="rounded-[10px] border border-white/10 px-3 py-1 text-muted hover:border-gold hover:text-ink">{t}</button>)}
+          </div>
         </div>
       </PageHeader>
 

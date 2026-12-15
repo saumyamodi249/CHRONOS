@@ -10,7 +10,6 @@ import { useGeoArticles } from "../../services/queries";
 import { geocode, reverseGeocode, formatPlaceLabel, type GeoPlace } from "../../services/api/nominatim";
 import { getWikiSummary } from "../../services/api/wikipedia";
 import { useExplorerStore, type WorldCenter } from "../../store/useExplorerStore";
-import { truncate } from "../../utils/text";
 
 const HISTORIC = /(temple|fort|palace|mosque|church|cathedral|museum|ruins|tomb|monument|castle|heritage|historic|archaeolog|mausoleum|gate|stepwell|memorial|shrine|synagogue|abbey|monastery|walls|ancient|century|battle|ashram)/i;
 
@@ -261,7 +260,7 @@ export default function WorldPage() {
 
       <div className="grid gap-6 pt-6 md:gap-8 md:pt-8 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative">
-          <div ref={mapEl} className="h-[340px] overflow-hidden rounded-xl border border-white/[0.08] md:h-[500px] lg:h-[620px]" />
+          <div ref={mapEl} className="h-[260px] overflow-hidden rounded-xl border border-white/[0.08] md:h-[340px] lg:h-[400px]" />
           <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-[10px] border border-gold/40 bg-bg/90 px-4 py-2 text-xs text-gold-soft backdrop-blur hover:bg-gold hover:text-bg">
             <LuLocateFixed size={14} /> Search this area
           </button>
@@ -287,7 +286,7 @@ export default function WorldPage() {
           </div>
         </div>
 
-        <div className="flex max-h-[420px] flex-col md:max-h-[520px] lg:max-h-[620px]">
+        <div className="flex max-h-[340px] flex-col md:max-h-[400px] lg:max-h-[400px]">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="font-serif text-2xl text-ink">Near {center.name}</p>
             <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
@@ -306,7 +305,7 @@ export default function WorldPage() {
                 </button>
                 <div className="min-w-0 flex-1 pr-8">
                   <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-ink hover:text-gold-soft">{item.title}</Link>
-                  <p className="mt-1 text-xs leading-5 text-muted">{truncate(item.description, 90) || `Historic site near ${center.name} · Wikipedia`}</p>
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">{item.description || `Historic site near ${center.name} · Wikipedia`}</p>
                 </div>
                 <div className="absolute right-2 top-2"><SaveButton item={item} /></div>
               </div>
