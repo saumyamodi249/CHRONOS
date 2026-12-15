@@ -80,10 +80,10 @@ export default function CollectionsPage() {
             <div className="mb-8 flex flex-wrap items-center gap-2">
               <Chip active={filter === "all"} onClick={() => set({ collectionsFilter: "all" })}>All</Chip>
               {collections.map((c) => (
-                <span key={c.id} className="inline-flex items-center gap-1">
+                <div key={c.id} className="inline-flex items-center gap-1">
                   <Chip active={filter === c.id} onClick={() => set({ collectionsFilter: c.id! })}>{c.name}</Chip>
                   <button aria-label={`Delete collection ${c.name}`} onClick={() => { if (filter === c.id) set({ collectionsFilter: "all" }); void deleteCollection(c.id!); }} className="rounded-[10px] p-1 text-faint hover:text-red-300"><LuTrash2 size={13} /></button>
-                </span>
+                </div>
               ))}
               <form onSubmit={addCollection} className="flex w-full items-center gap-2 md:ml-2 md:w-auto">
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New collection" aria-label="New collection name" className="h-9 flex-1 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:w-40 md:flex-none" />
@@ -127,7 +127,7 @@ export default function CollectionsPage() {
                 <ol className="relative border-l border-gold/30 pl-8">
                   {timeline.map((t) => (
                     <li key={t.key} className="relative pb-9">
-                      <span className="absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-gold" />
+                      <div className="absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-gold" />
                       <p className="font-serif text-3xl text-gold/90">{formatYear(t.year)}</p>
                       <div className="flex items-start gap-3">
                         {t.to ? <Link to={t.to} className="font-serif text-2xl text-ink hover:text-gold-soft">{t.title}</Link> : <p className="font-serif text-2xl text-ink">{t.title}</p>}

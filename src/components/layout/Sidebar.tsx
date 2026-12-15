@@ -86,7 +86,7 @@ export default function Sidebar() {
         <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={linkClass("/collections")}>
           <LuBookmark size={17} strokeWidth={1.6} />
           My Collection
-          {count > 0 && <span className="ml-auto rounded-full bg-gold/20 px-2 py-0.5 text-[10px] text-gold-soft">{count}</span>}
+          {count > 0 && <div className="ml-auto rounded-full bg-gold/20 px-2 py-0.5 text-[10px] text-gold-soft">{count}</div>}
         </NavLink>
 
         <div className="mt-auto">

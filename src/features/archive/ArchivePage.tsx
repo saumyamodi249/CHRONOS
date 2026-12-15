@@ -60,7 +60,7 @@ export default function ArchivePage() {
       </PageHeader>
 
       <div className="pt-8">
-        <p className="mb-6 border-l-2 border-gold/50 pl-4 text-xs leading-5 text-muted"><span className="text-ink">Licence note.</span> {info.licence} {source !== "met" && source !== "commons" && range.from === undefined && "Year filters use positive (CE) years."}</p>
+        <p className="mb-6 border-l-2 border-gold/50 pl-4 text-xs leading-5 text-muted"><div className="inline text-ink">Licence note.</div> {info.licence} {source !== "met" && source !== "commons" && range.from === undefined && "Year filters use positive (CE) years."}</p>
 
         {source === "europeana" && !EUROPEANA_KEY ? (
           <EmptyState title="Europeana is switched off" hint="Add a free key as VITE_EUROPEANA_KEY in your .env file and restart the dev server." />

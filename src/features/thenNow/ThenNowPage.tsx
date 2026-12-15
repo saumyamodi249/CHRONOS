@@ -12,7 +12,7 @@ function Compare({ then, now }: { then: HistoricalItem; now: HistoricalItem }) {
   const [pos, setPos] = useState(50);
   const cap = (i: HistoricalItem, label: string) => (
     <div className="max-w-[46%] bg-black/70 px-3 py-2 text-[11px] leading-4 text-white backdrop-blur">
-      <span className="label text-[9px] text-gold-soft">{label}</span><br />
+      <div className="label inline text-[9px] text-gold-soft">{label}</div><br />
       {truncate(i.title, 60)} · {i.date ?? "undated"}
     </div>
   );
@@ -32,7 +32,7 @@ function Compare({ then, now }: { then: HistoricalItem; now: HistoricalItem }) {
       </div>
       <div className="mt-4 grid gap-4 text-xs leading-5 text-muted md:grid-cols-2">
         {[then, now].map((i, n) => (
-          <p key={n}><span className="text-ink">{n === 0 ? "Then" : "Now"}:</span> {i.title}. {i.source}{i.creator ? `, ${truncate(i.creator, 50)}` : ""}. Licence: {truncate(i.license, 80)} <a href={i.sourceUrl} target="_blank" rel="noreferrer" className="text-gold-soft underline">Source</a></p>
+          <p key={n}><div className="inline text-ink">{n === 0 ? "Then" : "Now"}:</div> {i.title}. {i.source}{i.creator ? `, ${truncate(i.creator, 50)}` : ""}. Licence: {truncate(i.license, 80)} <a href={i.sourceUrl} target="_blank" rel="noreferrer" className="text-gold-soft underline">Source</a></p>
         ))}
       </div>
       <p className="mt-4 border-l-2 border-gold/50 pl-4 text-xs leading-5 text-muted">

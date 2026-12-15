@@ -99,7 +99,7 @@ export function Pager({ page, onPage, hasMore, total }: { page: number; onPage: 
       <button aria-label="Previous page" disabled={page <= 1} onClick={() => onPage(page - 1)} className="rounded-[10px] p-2 transition enabled:hover:text-gold disabled:opacity-30">
         <LuChevronLeft size={18} />
       </button>
-      <span>Page {page}{total ? ` · ${total.toLocaleString()} results` : ""}</span>
+      <div>Page {page}{total ? ` · ${total.toLocaleString()} results` : ""}</div>
       <button aria-label="Next page" disabled={!hasMore} onClick={() => onPage(page + 1)} className="rounded-[10px] p-2 transition enabled:hover:text-gold disabled:opacity-30">
         <LuChevronRight size={18} />
       </button>
