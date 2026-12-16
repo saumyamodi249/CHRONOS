@@ -37,6 +37,7 @@ export default function Router() {
           <Route path="archive" element={<ArchivePage />} />
           <Route path="stories" element={<StoriesPage />} />
           <Route path="stories/:slug" element={<StoryPage />} />
+          <Route path="stories/:slug/:title" element={<ArticlePage />} />
           <Route path="collections" element={<CollectionsPage />} />
           <Route path="article/:title" element={<ArticlePage />} />
           <Route path="artifact/:id" element={<ArtifactPage />} />
