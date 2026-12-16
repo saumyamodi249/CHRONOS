@@ -6,9 +6,14 @@ import { ItemGrid } from "../../components/cards/ItemCard";
 import { useWikiSummary, useWikiExtract, useMetSearch, useLocSearch } from "../../services/queries";
 import { wikiSummaryToItem } from "../../services/adapters/articleAdapter";
 import { cacheItems } from "../../lib/itemCache";
+import { getStory } from "../../data/stories";
 
 export default function ArticlePage() {
-  const { title = "" } = useParams();
+  const { title: rawTitle = "", slug } = useParams();
+  const storyMatch = slug
+    ? getStory(slug)?.chapters.find((c) => c.wiki.replace(/ /g, "-") === rawTitle)?.wiki
+    : undefined;
+  const title = storyMatch ?? (slug ? rawTitle.replace(/-/g, " ") : rawTitle);
   const summary = useWikiSummary(title);
   const extract = useWikiExtract(title);
   const met = useMetSearch({ q: title, perPage: 4 });

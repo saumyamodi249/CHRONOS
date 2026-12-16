@@ -6,7 +6,7 @@ import { SafeImage, Spinner } from "../../components/common/ui";
 import SaveButton from "../../components/common/SaveButton";
 import { wikiSummaryToItem } from "../../services/adapters/articleAdapter";
 
-function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
+function Chapter({ ch, index, storySlug }: { ch: StoryChapter; index: number; storySlug: string }) {
   const { data, isLoading, error } = useWikiSummary(ch.wiki);
   const flip = index % 2 === 1;
   return (
@@ -21,7 +21,7 @@ function Chapter({ ch, index }: { ch: StoryChapter; index: number }) {
           <>
             <p className="mt-3 font-serif text-base leading-relaxed text-[var(--theme-ink-soft)] md:mt-4 md:text-lg xl:mt-5 xl:text-xl">{data.extract}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-xs md:mt-6 md:gap-4">
-              <Link to={`/article/${encodeURIComponent(ch.wiki)}`} className="rounded-[10px] border border-[var(--theme-gold)]/50 px-4 py-2.5 text-[var(--theme-gold-soft)] hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">Read the article</Link>
+              <Link to={`/stories/${storySlug}/${encodeURIComponent(ch.wiki.replace(/ /g, "-"))}`} className="rounded-[10px] border border-[var(--theme-gold)]/50 px-4 py-2.5 text-[var(--theme-gold-soft)] hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">Read the article</Link>
               <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)]">Wikipedia <LuExternalLink size={12} /></a>
               <SaveButton item={wikiSummaryToItem(data)} />
             </div>
@@ -51,7 +51,7 @@ export default function StoryPage() {
         </div>
       </div>
       <div>
-        {story.chapters.map((c, i) => <Chapter key={c.wiki} ch={c} index={i} />)}
+        {story.chapters.map((c, i) => <Chapter key={c.wiki} ch={c} index={i} storySlug={story.slug} />)}
       </div>
     </div>
   );
