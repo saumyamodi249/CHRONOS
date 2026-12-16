@@ -42,7 +42,7 @@ export default function ArticlePage() {
           <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-xs hover:border-gold">Read on Wikipedia <LuExternalLink size={13} /></a>
           {s.coordinates && (
             <Link
-              to={`/world?lat=${s.coordinates.lat}&lon=${s.coordinates.lon}&name=${encodeURIComponent(s.title)}`}
+              to={`/world-through-time?lat=${s.coordinates.lat}&lon=${s.coordinates.lon}&name=${encodeURIComponent(s.title)}`}
               className="px-2 py-3 text-xs text-gold-soft hover:underline"
             >
               Open the World map
