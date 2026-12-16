@@ -48,12 +48,12 @@ export default function ArchivePage() {
         </div>
         <form onSubmit={submit} className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto]">
           <div className="relative md:col-span-2 lg:col-span-1">
-            <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive, e.g. Taj Mahal" aria-label="Search the archive" className="h-12 w-full rounded-[10px] border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
+            <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--theme-faint)]" />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search the archive, e.g. Taj Mahal" aria-label="Search the archive" className="h-12 w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] pl-11 pr-4 text-sm outline-none focus:border-[var(--theme-gold)]/60" />
           </div>
-          <input value={fromIn} onChange={(e) => setFromIn(e.target.value)} inputMode="numeric" placeholder="From year, e.g. 1850" aria-label="From year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <input value={toIn} onChange={(e) => setToIn(e.target.value)} inputMode="numeric" placeholder="To year, e.g. 1950" aria-label="To year" className="h-12 rounded-[10px] border border-white/12 bg-white/[0.03] px-4 text-sm outline-none focus:border-gold/60" />
-          <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[#101012] hover:bg-gold-soft md:col-span-2 lg:col-span-1">Search</button>
+          <input value={fromIn} onChange={(e) => setFromIn(e.target.value)} inputMode="numeric" placeholder="From year, e.g. 1850" aria-label="From year" className="h-12 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-4 text-sm outline-none focus:border-[var(--theme-gold)]/60" />
+          <input value={toIn} onChange={(e) => setToIn(e.target.value)} inputMode="numeric" placeholder="To year, e.g. 1950" aria-label="To year" className="h-12 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-4 text-sm outline-none focus:border-[var(--theme-gold)]/60" />
+          <button className="h-12 rounded-[10px] bg-[var(--theme-gold)] px-8 text-xs font-semibold text-[var(--theme-on-gold)] hover:bg-[var(--theme-gold-soft)] md:col-span-2 lg:col-span-1">Search</button>
         </form>
       </PageHeader>
 

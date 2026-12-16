@@ -20,8 +20,8 @@ function Block({ title, subtitle, q, limit }: { title: string; subtitle: string;
   return (
     <section className="mt-10 md:mt-12 lg:mt-14">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 md:mb-5">
-        <h2 className="font-serif text-xl text-ink md:text-2xl lg:text-3xl">{title}</h2>
-        <p className="text-[11px] text-faint md:text-xs">{subtitle}{q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}</p>
+        <h2 className="font-serif text-xl text-[var(--theme-ink)] md:text-2xl lg:text-3xl">{title}</h2>
+        <p className="text-[11px] text-[var(--theme-faint)] md:text-xs">{subtitle}{q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}</p>
       </div>
       {q.isLoading ? <CardSkeletons count={4} /> : q.error ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
@@ -93,23 +93,23 @@ export default function DiscoverPage() {
     <>
       <PageHeader eyebrow="Discover" title="Choose a place. Choose a time." description="Explore history through four collections, uncovering the people, places, events, and cultural treasures that shaped our world.">
         <form onSubmit={submit} className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3 lg:grid-cols-5">
-          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Serach a place, e.g. Ahmedabad" aria-label="Place" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
-          <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
+          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Serach a place, e.g. Ahmedabad" aria-label="Place" className="h-10 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-3 text-xs outline-none focus:border-[var(--theme-gold)]/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
+          <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-10 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-3 text-xs outline-none focus:border-[var(--theme-gold)]/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
           <SelectMenu
             value={periodP}
             onChange={(v) => update({ period: v })}
             ariaLabel="Period"
-            className="h-10 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-xs focus:border-gold/60 md:h-11 md:text-sm lg:h-12"
+            className="h-10 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-card-bg)] px-3 text-xs focus:border-[var(--theme-gold)]/60 md:h-11 md:text-sm lg:h-12"
             options={[{ value: "", label: "Any time" }, ...PERIODS.map((p) => ({ value: p.id, label: p.label }))]}
           />
           <SelectMenu
             value={topicP}
             onChange={(v) => update({ topic: v })}
             ariaLabel="Topic"
-            className="h-10 rounded-[10px] border border-white/12 bg-[#0f1013] px-3 text-xs focus:border-gold/60 md:h-11 md:text-sm lg:h-12"
+            className="h-10 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-card-bg)] px-3 text-xs focus:border-[var(--theme-gold)]/60 md:h-11 md:text-sm lg:h-12"
             options={[{ value: "", label: "Any topic" }, ...TOPICS.map((t) => ({ value: t.id, label: t.label }))]}
           />
-          <button className="h-10 rounded-[10px] bg-gold px-6 text-xs font-semibold text-[#101012] transition hover:bg-gold-soft md:col-span-2 md:h-11 lg:col-span-1 lg:h-12 lg:px-8">Discover</button>
+          <button className="h-10 rounded-[10px] bg-[var(--theme-gold)] px-6 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)] md:col-span-2 md:h-11 lg:col-span-1 lg:h-12 lg:px-8">Discover</button>
         </form>
       </PageHeader>
 
@@ -118,10 +118,10 @@ export default function DiscoverPage() {
           <div className="mt-8 md:mt-10 lg:mt-12"><EmptyState title="Pick a place to begin" hint="Try “Ahmedabad” with the 15th century and Architecture, or “Egypt” in the Ancient World." /></div>
         ) : (
           <>
-            <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-gold/20 bg-gold/[0.04] p-3 text-[11px] leading-5 text-muted md:mt-8 md:gap-3 md:p-4 md:text-xs">
-              <LuInfo size={16} className="mt-0.5 shrink-0 text-gold" />
+            <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-[var(--theme-gold)]/20 bg-[var(--theme-gold)]/[0.04] p-3 text-[11px] leading-5 text-[var(--theme-muted)] md:mt-8 md:gap-3 md:p-4 md:text-xs">
+              <LuInfo size={16} className="mt-0.5 shrink-0 text-[var(--theme-gold)]" />
               <p>
-                Showing results for <div className="inline text-ink">“{base}”</div> · {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
+                Showing results for <div className="inline text-[var(--theme-ink)]">“{base}”</div> · {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
                 {" "}Explore historical records, museum collections, and related articles. Period filters apply to dated museum and archive objects, while articles are matched by topic relevance.
               </p>
             </div>

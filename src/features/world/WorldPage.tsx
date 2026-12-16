@@ -135,7 +135,7 @@ export default function WorldPage() {
     markers.current = items.map((item) => {
       const el = document.createElement("button");
       el.setAttribute("aria-label", item.title);
-      el.style.cssText = "width:14px;height:14px;border-radius:50%;background:#b99a65;border:2px solid #08090b;box-shadow:0 0 0 3px rgba(185,154,101,.35);cursor:pointer;padding:0";
+      el.style.cssText = "width:14px;height:14px;border-radius:50%;background:var(--theme-gold);border:2px solid var(--theme-bg);box-shadow:0 0 0 3px rgba(185,154,101,.35);cursor:pointer;padding:0";
       const popup = new maplibregl.Popup({ offset: 14, closeButton: false }).setText(item.title);
       el.addEventListener("click", () => {
         setActiveId(item.id);
@@ -233,13 +233,13 @@ export default function WorldPage() {
       <PageHeader eyebrow="World Through Time" title="Places, and what happened there." description="Search a city or country to explore all Wikipedia landmarks and historic sites across the entire area at once.">
         <form onSubmit={submit} className="flex flex-col gap-3 md:max-w-2xl md:flex-row">
           <div className="relative flex-1">
-            <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full rounded-[10px] border border-white/12 bg-white/[0.03] pl-11 pr-4 text-sm outline-none focus:border-gold/60" />
+            <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--theme-faint)]" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a city or country, e.g. Rome" aria-label="Search places" className="h-12 w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] pl-11 pr-4 text-sm outline-none focus:border-[var(--theme-gold)]/60" />
           </div>
-          <button className="h-12 rounded-[10px] bg-gold px-7 text-xs font-semibold text-[#101012] hover:bg-gold-soft">Go</button>
+          <button className="h-12 rounded-[10px] bg-[var(--theme-gold)] px-7 text-xs font-semibold text-[var(--theme-on-gold)] hover:bg-[var(--theme-gold-soft)]">Go</button>
         </form>
         {geoLoading && <Spinner label="Finding place" />}
-        {geoError && <p className="mt-3 text-sm text-red-300/80">{geoError}</p>}
+        {geoError && <p className="mt-3 text-sm text-[var(--theme-danger-text)]">{geoError}</p>}
         {choices.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             {choices.map((c) => (
@@ -247,8 +247,8 @@ export default function WorldPage() {
                 key={c.place_id}
                 onClick={() => choose(c)}
                 className={`rounded-[10px] border px-3.5 py-1.5 transition ${selectedPlaceId === c.place_id
-                  ? "border-gold bg-gold/15 text-gold-soft"
-                  : "border-white/10 text-muted hover:border-gold hover:text-ink"
+                  ? "border-[var(--theme-gold)] bg-[var(--theme-gold)]/15 text-[var(--theme-gold-soft)]"
+                  : "border-[var(--theme-border)] text-[var(--theme-muted)] hover:border-[var(--theme-gold)] hover:text-[var(--theme-ink)]"
                   }`}
               >
                 {formatPlaceLabel(c)}
@@ -260,27 +260,27 @@ export default function WorldPage() {
 
       <div className="grid gap-6 pt-6 md:gap-8 md:pt-8 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative">
-          <div ref={mapEl} className="h-[260px] overflow-hidden rounded-xl border border-white/[0.08] md:h-[340px] lg:h-[400px]" />
-          <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-[10px] border border-gold/40 bg-bg/90 px-4 py-2 text-xs text-gold-soft backdrop-blur hover:bg-gold hover:text-bg">
+          <div ref={mapEl} className="h-[260px] overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] md:h-[340px] lg:h-[400px]" />
+          <button onClick={searchHere} className="absolute left-4 top-4 flex items-center gap-2 rounded-[10px] border border-[var(--theme-gold)]/40 bg-[var(--theme-bg)]/90 px-4 py-2 text-xs text-[var(--theme-gold-soft)] backdrop-blur hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">
             <LuLocateFixed size={14} /> Search this area
           </button>
-          <div className="absolute bottom-4 left-4 flex overflow-hidden rounded-[10px] border border-white/15 bg-bg/90 text-xs backdrop-blur">
-            <button onClick={() => setMapMode("satellite")} className={`rounded-[10px] px-3.5 py-1.5 transition ${mapMode === "satellite" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
+          <div className="absolute bottom-4 left-4 flex overflow-hidden rounded-[10px] border border-[var(--theme-border-strong)] bg-[var(--theme-bg)]/90 text-xs backdrop-blur">
+            <button onClick={() => setMapMode("satellite")} className={`rounded-[10px] px-3.5 py-1.5 transition ${mapMode === "satellite" ? "bg-[var(--theme-gold)] font-semibold text-[var(--theme-bg)]" : "text-[var(--theme-muted)] hover:text-[var(--theme-ink)]"}`}>
               Satellite
             </button>
-            <button onClick={() => setMapMode("map")} className={`rounded-[10px] px-3.5 py-1.5 transition ${mapMode === "map" ? "bg-gold font-semibold text-bg" : "text-muted hover:text-ink"}`}>
+            <button onClick={() => setMapMode("map")} className={`rounded-[10px] px-3.5 py-1.5 transition ${mapMode === "map" ? "bg-[var(--theme-gold)] font-semibold text-[var(--theme-bg)]" : "text-[var(--theme-muted)] hover:text-[var(--theme-ink)]"}`}>
               Map
             </button>
           </div>
           <div className="group absolute bottom-4 right-4">
             <button
               type="button"
-              className="flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-bg/90 px-3 py-1.5 text-[11px] text-muted backdrop-blur transition hover:border-gold/40 hover:text-ink focus:text-ink"
+              className="flex items-center gap-1.5 rounded-[10px] border border-[var(--theme-border-strong)] bg-[var(--theme-bg)]/90 px-3 py-1.5 text-[11px] text-[var(--theme-muted)] backdrop-blur transition hover:border-[var(--theme-gold)]/40 hover:text-[var(--theme-ink)] focus:text-[var(--theme-ink)]"
             >
               <div>Sources &amp; Attributions</div>
               <LuInfo size={13} />
             </button>
-            <div className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 w-64 max-w-[calc(100vw-4rem)] rounded-lg border border-gold/30 bg-[#151619]/95 p-3 text-[11px] leading-5 text-muted opacity-0 shadow-xl backdrop-blur transition group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 md:w-80">
+            <div className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 w-64 max-w-[calc(100vw-4rem)] rounded-lg border border-[var(--theme-gold)]/30 bg-[var(--theme-surface-bg)]/95 p-3 text-[11px] leading-5 text-[var(--theme-muted)] opacity-0 shadow-xl backdrop-blur transition group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 md:w-80">
               Articles sourced from Wikipedia. Place information provided by OpenStreetMap. Satellite images © Esri. Map data © OpenStreetMap contributors.
             </div>
           </div>
@@ -288,9 +288,9 @@ export default function WorldPage() {
 
         <div className="flex max-h-[340px] flex-col md:max-h-[400px] lg:max-h-[400px]">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="font-serif text-2xl text-ink">Near {center.name}</p>
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
-              <input type="checkbox" checked={historicOnly} onChange={(e) => setHistoricOnly(e.target.checked)} className="accent-[#b99a65]" /> Historic sites only
+            <p className="font-serif text-2xl text-[var(--theme-ink)]">Near {center.name}</p>
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--theme-muted)]">
+              <input type="checkbox" checked={historicOnly} onChange={(e) => setHistoricOnly(e.target.checked)} className="accent-[var(--theme-gold)]" /> Historic sites only
             </label>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto pr-1">
@@ -299,13 +299,13 @@ export default function WorldPage() {
             ) : items.length === 0 ? (
               <EmptyState title="No sites found here" hint="Turn off “Historic sites only”, pan the map, and press “Search this area”." />
             ) : items.map((item) => (
-              <div id={`place-${item.id}`} key={item.id} className={`relative flex gap-4 rounded-lg border p-3 transition ${activeId === item.id ? "border-gold/60 bg-gold/[0.05]" : "border-white/[0.07] bg-card"}`}>
+              <div id={`place-${item.id}`} key={item.id} className={`relative flex gap-4 rounded-lg border p-3 transition ${activeId === item.id ? "border-[var(--theme-gold)]/60 bg-[var(--theme-gold)]/[0.05]" : "border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)]"}`}>
                 <button onClick={() => { setActiveId(item.id); fly(item.coords!.lat, item.coords!.lon); }} className="shrink-0">
                   <SafeImage src={item.imageUrl} alt={item.title} className="h-20 w-24 rounded object-cover" />
                 </button>
                 <div className="min-w-0 flex-1 pr-8">
-                  <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-ink hover:text-gold-soft">{item.title}</Link>
-                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">{item.description || `Historic site near ${center.name} · Wikipedia`}</p>
+                  <Link to={linkFor(item)} className="font-serif text-lg leading-tight text-[var(--theme-ink)] hover:text-[var(--theme-gold-soft)]">{item.title}</Link>
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--theme-muted)]">{item.description || `Historic site near ${center.name} · Wikipedia`}</p>
                 </div>
                 <div className="absolute right-2 top-2"><SaveButton item={item} /></div>
               </div>

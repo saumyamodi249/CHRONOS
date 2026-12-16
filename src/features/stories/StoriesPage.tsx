@@ -10,7 +10,7 @@ export default function StoriesPage() {
         {STORIES.map((s) => (
           <div key={s.slug}>
             <WikiImageCard title={s.cover} label={s.title} blurb={s.deck} to={`/stories/${s.slug}`} height="h-[400px]" />
-            <p className="label mt-3 text-gold">{s.category} · {s.chapters.length} chapters</p>
+            <p className="label mt-3 text-[var(--theme-gold)]">{s.category} · {s.chapters.length} chapters</p>
           </div>
         ))}
       </div>
