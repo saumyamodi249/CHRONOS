@@ -1,24 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #08090b;
-  --color-surface: #151619;
-  --color-card: #111216;
-  --color-gold: #b99a65;
-  --color-gold-soft: #d2b98e;
-  --color-ink: #e9e2d5;
-  --color-muted: #8f8a80;
-  --color-faint: #5f5b54;
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface-bg);
+  --color-card: var(--theme-card-bg);
+  --color-gold: var(--theme-gold);
+  --color-gold-soft: var(--theme-gold-soft);
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-faint: var(--theme-faint);
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
   color-scheme: dark;
+
+  /* Core surfaces & overlays */
+  --theme-bg: #08090b;
+  --theme-card-bg: #111216;
+  --theme-surface-bg: #151619;
+  --theme-input-fill: rgba(255, 255, 255, 0.035);
+  --theme-hover-fill: rgba(255, 255, 255, 0.05);
+  --theme-bar-bg: rgba(0, 0, 0, 0.6);
+  --theme-scrim-mid: rgba(0, 0, 0, 0.4);
+  --theme-scrim-top: rgba(0, 0, 0, 0.1);
+
+  /* Borders */
+  --theme-border-subtle: rgba(255, 255, 255, 0.07);
+  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Accents & indicators */
+  --theme-gold: #b99a65;
+  --theme-gold-soft: #d2b98e;
+  --theme-gold-muted: #6f6247;
+  --theme-dot-muted: rgba(255, 255, 255, 0.25);
+  --theme-dot-hover: rgba(255, 255, 255, 0.5);
+
+  /* Text & controls */
+  --theme-ink: #e9e2d5;
+  --theme-ink-soft: #c9c2b4;
+  --theme-muted: #8f8a80;
+  --theme-faint: #5f5b54;
+  --theme-on-gold: #101012;
+  --theme-overlay-text: rgba(255, 255, 255, 0.85);
+  --theme-overlay-underline: rgba(255, 255, 255, 0.4);
+  --theme-divider: rgba(255, 255, 255, 0.2);
+  --theme-map-ctrl-border: #2a2b30;
+
+  /* Status */
+  --theme-danger-bg: rgba(248, 113, 113, 0.04);
+  --theme-danger-border: rgba(248, 113, 113, 0.2);
+  --theme-danger-text: rgba(252, 165, 165, 0.85);
 }
 
 html {
-  background: #08090b;
+  background: var(--theme-bg);
   scroll-behavior: smooth;
 }
 
@@ -26,8 +64,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #08090b;
-  color: #e9e2d5;
+  background: var(--theme-bg);
+  color: var(--theme-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -43,8 +81,8 @@ body::after {
 }
 
 ::selection {
-  background: #b99a65;
-  color: #08090b;
+  background: var(--theme-gold);
+  color: var(--theme-bg);
 }
 
 * {
@@ -62,7 +100,7 @@ button {
 
 @layer base {
   :focus-visible {
-    outline: 2px solid #b99a65;
+    outline: 2px solid var(--theme-gold);
     outline-offset: 2px;
   }
 }
@@ -92,8 +130,8 @@ button {
 }
 
 .maplibregl-map .maplibregl-popup-content {
-  background: #151619 !important;
-  color: #e9e2d5 !important;
+  background: var(--theme-surface-bg) !important;
+  color: var(--theme-ink) !important;
   border: 1px solid rgba(185, 154, 101, .45) !important;
   border-radius: 8px !important;
   padding: 8px 12px !important;
@@ -103,27 +141,27 @@ button {
 }
 
 .maplibregl-map .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
-  border-top-color: #151619 !important;
+  border-top-color: var(--theme-surface-bg) !important;
 }
 
 .maplibregl-map .maplibregl-popup-anchor-top .maplibregl-popup-tip {
-  border-bottom-color: #151619 !important;
+  border-bottom-color: var(--theme-surface-bg) !important;
 }
 
 .maplibregl-map .maplibregl-popup-anchor-left .maplibregl-popup-tip {
-  border-right-color: #151619 !important;
+  border-right-color: var(--theme-surface-bg) !important;
 }
 
 .maplibregl-map .maplibregl-popup-anchor-right .maplibregl-popup-tip {
-  border-left-color: #151619 !important;
+  border-left-color: var(--theme-surface-bg) !important;
 }
 
 .maplibregl-ctrl-group {
-  background: #151619 !important;
+  background: var(--theme-surface-bg) !important;
 }
 
 .maplibregl-ctrl-group button+button {
-  border-top: 1px solid #2a2b30 !important;
+  border-top: 1px solid var(--theme-map-ctrl-border) !important;
 }
 
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon {

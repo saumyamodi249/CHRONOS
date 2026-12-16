@@ -26,41 +26,41 @@ export default function ArticlePage() {
 
   return (
     <article>
-      <div className="relative h-[320px] overflow-hidden border-b border-white/[0.07] md:h-[480px] lg:h-[580px]">
+      <div className="relative h-[320px] overflow-hidden border-b border-[var(--theme-border-subtle)] md:h-[480px] lg:h-[580px]">
         <SafeImage src={hero} alt={s.title} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg)] via-[var(--theme-bg)]/55 to-[var(--theme-bg)]/10" />
         <div className="absolute inset-x-0 bottom-0 flex max-w-[1100px] flex-col justify-end px-4 pb-6 md:px-10 md:pb-10">
-          <p className="label mb-2 text-gold md:mb-3">Article · Wikipedia</p>
-          <h1 className="font-serif text-4xl font-medium leading-[1.02] text-ink md:text-6xl lg:text-7xl">{s.title}</h1>
-          {s.description && <p className="mt-2 text-sm text-[#c3bdb2] md:mt-3 md:text-base">{s.description}</p>}
+          <p className="label mb-2 text-[var(--theme-gold)] md:mb-3">Article · Wikipedia</p>
+          <h1 className="font-serif text-4xl font-medium leading-[1.02] text-[var(--theme-ink)] md:text-6xl lg:text-7xl">{s.title}</h1>
+          {s.description && <p className="mt-2 text-sm text-[var(--theme-ink-soft)] md:mt-3 md:text-base">{s.description}</p>}
         </div>
       </div>
 
       <div className="pt-10">
         <div className="mb-10 flex flex-wrap items-center gap-4">
           <SaveButton item={item} variant="full" />
-          <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-xs hover:border-gold">Read on Wikipedia <LuExternalLink size={13} /></a>
+          <a href={s.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs hover:border-[var(--theme-gold)]">Read on Wikipedia <LuExternalLink size={13} /></a>
           {s.coordinates && (
             <Link
               to={`/world-through-time?lat=${s.coordinates.lat}&lon=${s.coordinates.lon}&name=${encodeURIComponent(s.title)}`}
-              className="px-2 py-3 text-xs text-gold-soft hover:underline"
+              className="px-2 py-3 text-xs text-[var(--theme-gold-soft)] hover:underline"
             >
               Open the World map
             </Link>
           )}
         </div>
 
-        <p className="font-serif text-xl leading-relaxed text-ink md:text-2xl lg:text-[28px]">{s.extract}</p>
+        <p className="font-serif text-xl leading-relaxed text-[var(--theme-ink)] md:text-2xl lg:text-[28px]">{s.extract}</p>
 
-        <div className="mt-6 space-y-5 font-serif text-[17px] leading-[1.75] text-[#c9c2b4] md:mt-8 md:space-y-6 md:text-[19px] md:leading-[1.8]">
+        <div className="mt-6 space-y-5 font-serif text-[17px] leading-[1.75] text-[var(--theme-ink-soft)] md:mt-8 md:space-y-6 md:text-[19px] md:leading-[1.8]">
           {extract.isLoading ? <Spinner label="Loading full text" /> : body.slice(1).map((p, i) => (
-            /^[A-Z][^.!?]{0,60}$/.test(p) ? <h3 key={i} className="pt-4 font-serif text-3xl text-ink">{p}</h3> : <p key={i}>{p}</p>
+            /^[A-Z][^.!?]{0,60}$/.test(p) ? <h3 key={i} className="pt-4 font-serif text-3xl text-[var(--theme-ink)]">{p}</h3> : <p key={i}>{p}</p>
           ))}
         </div>
 
         <div className="mt-20">
           <SectionHeading eyebrow="Related in the archive" title="Records that mention this topic" description="Historical artworks, photographs, and records connected to this topic across museum and archive collections." />
-          {related.length ? <ItemGrid items={related} /> : met.isLoading || loc.isLoading ? <Spinner /> : <p className="text-sm text-muted">No related archive items found.</p>}
+          {related.length ? <ItemGrid items={related} /> : met.isLoading || loc.isLoading ? <Spinner /> : <p className="text-sm text-[var(--theme-muted)]">No related archive items found.</p>}
         </div>
       </div>
     </article>

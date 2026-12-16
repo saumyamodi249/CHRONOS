@@ -8,9 +8,9 @@ import { paramToId } from "../../utils/text";
 function Row({ k, v }: { k: string; v?: string }) {
   if (!v) return null;
   return (
-    <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/[0.06] py-3 text-sm">
-      <dt className="label text-faint">{k}</dt>
-      <dd className="text-[#cfc8ba]">{v}</dd>
+    <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-[var(--theme-border-subtle)] py-3 text-sm">
+      <dt className="label text-[var(--theme-faint)]">{k}</dt>
+      <dd className="text-[var(--theme-ink-soft)]">{v}</dd>
     </div>
   );
 }
@@ -34,15 +34,15 @@ export default function ArtifactPage() {
 
   return (
     <div className="grid gap-6 pt-6 md:gap-8 md:pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10 lg:pt-10">
-      <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0e11]">
+      <div className="overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)]">
         <SafeImage src={item.fullImageUrl ?? item.imageUrl} alt={item.title} className="max-h-[55vh] w-full object-contain md:max-h-[68vh] lg:max-h-[78vh]" />
       </div>
       <div>
-        <p className="label text-gold">{typeLabel} · {item.source}</p>
-        <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink md:text-4xl lg:text-5xl">{item.title}</h1>
-        {item.description && <p className="mt-5 text-sm leading-7 text-[#b4aea3]">{item.description}</p>}
+        <p className="label text-[var(--theme-gold)]">{typeLabel} · {item.source}</p>
+        <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-[var(--theme-ink)] md:text-4xl lg:text-5xl">{item.title}</h1>
+        {item.description && <p className="mt-5 text-sm leading-7 text-[var(--theme-ink-soft)]">{item.description}</p>}
 
-        <dl className="mt-8 border-t border-white/[0.06]">
+        <dl className="mt-8 border-t border-[var(--theme-border-subtle)]">
           <Row k={dateLabel} v={item.date} />
           <Row k="Creator" v={item.creator} />
           <Row k="Place" v={item.location} />
@@ -52,12 +52,12 @@ export default function ArtifactPage() {
         </dl>
 
         {item.dateKind === "created" && (
-          <p className="mt-5 text-xs leading-5 text-faint">This is when the object or image was made, not necessarily when the event it shows took place.</p>
+          <p className="mt-5 text-xs leading-5 text-[var(--theme-faint)]">This is when the object or image was made, not necessarily when the event it shows took place.</p>
         )}
 
         <div className="mt-8 flex flex-wrap gap-4">
           <SaveButton item={item} variant="full" />
-          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-white/20 px-5 py-3 text-xs hover:border-gold">
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs hover:border-[var(--theme-gold)]">
             View at source <LuExternalLink size={13} />
           </a>
         </div>

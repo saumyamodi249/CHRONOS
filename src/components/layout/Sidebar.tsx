@@ -17,7 +17,7 @@ const nav = [
 
 export function Logo({ size = "text-3xl" }: { size?: string }) {
   return (
-    <Link to="/journey" className={`font-serif ${size} font-semibold tracking-[0.14em] text-ink`}>
+    <Link to="/journey" className={`font-serif ${size} font-semibold tracking-[0.14em] text-[var(--theme-ink)]`}>
       CHRONOS
     </Link>
   );
@@ -47,7 +47,7 @@ export default function Sidebar() {
   const linkClass = (to: string) => ({ isActive }: { isActive: boolean }) => {
     const active = isActive || (fallbackSection !== undefined && fallbackSection === to);
     return `flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] transition ${
-      active ? "bg-gold/10 text-gold-soft" : "text-[#8b8983] hover:bg-white/[0.04] hover:text-ink"
+      active ? "bg-[var(--theme-gold)]/10 text-[var(--theme-gold-soft)]" : "text-[var(--theme-muted)] hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
     }`;
   };
 
@@ -55,18 +55,18 @@ export default function Sidebar() {
     <>
       <AnimatePresence>
         {menuOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 bg-black/70 lg:hidden" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 bg-[var(--theme-bar-bg)] lg:hidden" />
         )}
       </AnimatePresence>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[236px] flex-col border-r border-white/[0.07] bg-[#0b0c0f] px-5 py-7 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[236px] flex-col border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="mb-10 flex items-center justify-between">
           <Logo />
-          <button onClick={() => setMenuOpen(false)} className="text-muted lg:hidden" aria-label="Close menu">
+          <button onClick={() => setMenuOpen(false)} className="text-[var(--theme-muted)] lg:hidden" aria-label="Close menu">
             <LuX size={20} />
           </button>
         </div>
@@ -85,11 +85,11 @@ export default function Sidebar() {
         <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={linkClass("/collections")}>
           <LuBookmark size={17} strokeWidth={1.6} />
           My Collection
-          {count > 0 && <div className="ml-auto rounded-full bg-gold/20 px-2 py-0.5 text-[10px] text-gold-soft">{count}</div>}
+          {count > 0 && <div className="ml-auto rounded-full bg-[var(--theme-gold)]/20 px-2 py-0.5 text-[10px] text-[var(--theme-gold-soft)]">{count}</div>}
         </NavLink>
 
         <div className="mt-auto">
-          <p className="font-serif text-xl leading-snug text-ink">Travel beyond the present.</p>
+          <p className="font-serif text-xl leading-snug text-[var(--theme-ink)]">Travel beyond the present.</p>
         </div>
       </aside>
     </>

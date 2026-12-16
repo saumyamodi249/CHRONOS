@@ -21,33 +21,33 @@ function Detail({ ev }: { ev: TimelineEvent }) {
   const { data, isLoading, error } = useWikiSummary(ev.wiki);
   const img = data?.originalimage?.source ?? data?.thumbnail?.source;
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-white/[0.08] bg-card p-5 md:gap-8 md:p-8 xl:flex-row-reverse xl:items-stretch xl:gap-12">
-      <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-lg border border-white/[0.07] bg-[#0d0e11] sm:h-64 md:h-[300px] xl:h-auto xl:min-h-[260px] xl:w-[44%] xl:max-w-[520px]">
+    <div className="flex flex-col gap-6 rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] p-5 md:gap-8 md:p-8 xl:flex-row-reverse xl:items-stretch xl:gap-12">
+      <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-lg border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] sm:h-64 md:h-[300px] xl:h-auto xl:min-h-[260px] xl:w-[44%] xl:max-w-[520px]">
         <SafeImage src={img} alt={ev.title} className="h-full w-full object-cover xl:absolute xl:inset-0" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3 [&>*]:leading-none">
-            <div className="label text-gold">{ev.subject}</div>
-            <div className="text-xs text-white/20">·</div>
-            <div className="label text-gold">{ev.region}</div>
-            <div className="text-xs text-white/20">·</div>
-            <div className="font-serif text-lg leading-none -translate-y-[3px] text-gold-soft">
+            <div className="label text-[var(--theme-gold)]">{ev.subject}</div>
+            <div className="text-xs text-[var(--theme-divider)]">·</div>
+            <div className="label text-[var(--theme-gold)]">{ev.region}</div>
+            <div className="text-xs text-[var(--theme-divider)]">·</div>
+            <div className="font-serif text-lg leading-none -translate-y-[3px] text-[var(--theme-gold-soft)]">
               {ev.approx ? "c. " : ""}{formatYear(ev.year)}
             </div>
-            {ev.approx && <div className="text-[11px] text-faint">(estimated)</div>}
+            {ev.approx && <div className="text-[11px] text-[var(--theme-faint)]">(estimated)</div>}
           </div>
-          <h3 className="mt-1.5 font-serif text-2xl leading-tight text-ink md:mt-2 md:text-3xl xl:text-4xl">{ev.title}</h3>
+          <h3 className="mt-1.5 font-serif text-2xl leading-tight text-[var(--theme-ink)] md:mt-2 md:text-3xl xl:text-4xl">{ev.title}</h3>
           {isLoading ? <Spinner /> : error ? (
-            <p className="mt-4 text-sm text-muted">Could not load the Wikipedia summary right now.</p>
+            <p className="mt-4 text-sm text-[var(--theme-muted)]">Could not load the Wikipedia summary right now.</p>
           ) : (
-            <p className="mt-3 font-serif text-base leading-relaxed text-[#c9c2b4] md:mt-4 md:text-lg xl:mt-5 xl:text-xl">{truncate(data?.extract, 520)}</p>
+            <p className="mt-3 font-serif text-base leading-relaxed text-[var(--theme-ink-soft)] md:mt-4 md:text-lg xl:mt-5 xl:text-xl">{truncate(data?.extract, 520)}</p>
           )}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-5 text-xs">
-          <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft transition hover:bg-gold hover:text-bg">Read more</Link>
-          <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-white/15 px-4 py-2.5 text-ink transition hover:border-gold">Find archive items</Link>
-          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-muted hover:text-gold-soft md:ml-auto">Source: Wikipedia <LuExternalLink size={12} /></a>}
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--theme-border-subtle)] pt-5 text-xs">
+          <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-[var(--theme-gold)]/50 px-4 py-2.5 text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">Read more</Link>
+          <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-[var(--theme-border-strong)] px-4 py-2.5 text-[var(--theme-ink)] transition hover:border-[var(--theme-gold)]">Find archive items</Link>
+          {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)] md:ml-auto">Source: Wikipedia <LuExternalLink size={12} /></a>}
         </div>
       </div>
     </div>
@@ -142,14 +142,14 @@ export default function TimelinePage() {
       <div className="pt-8">
         <div className="mb-5 flex flex-col gap-3">
           <div className="flex items-start gap-3">
-            <div className="label w-16 shrink-0 pt-2 text-faint md:pt-2.5">Regions</div>
+            <div className="label w-16 shrink-0 pt-2 text-[var(--theme-faint)] md:pt-2.5">Regions</div>
             <div className="flex flex-wrap items-center gap-2">
               <Chip active={!region} onClick={() => set({ timelineRegion: "" })}>All</Chip>
               {REGIONS.map((r) => <Chip key={r} active={region === r} onClick={() => set({ timelineRegion: region === r ? "" : r })}>{r}</Chip>)}
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <div className="label w-16 shrink-0 pt-2 text-faint md:pt-2.5">Subject</div>
+            <div className="label w-16 shrink-0 pt-2 text-[var(--theme-faint)] md:pt-2.5">Subject</div>
             <div className="flex flex-wrap items-center gap-2">
               <Chip active={!subject} onClick={() => set({ timelineSubject: "" })}>All</Chip>
               {SUBJECTS.map((s) => <Chip key={s} active={subject === s} onClick={() => set({ timelineSubject: subject === s ? "" : s })}>{s}</Chip>)}
@@ -157,14 +157,14 @@ export default function TimelinePage() {
           </div>
         </div>
 
-        <div ref={wrapRef} className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0f13]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3 text-xs text-muted">
+        <div ref={wrapRef} className="relative overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--theme-border-subtle)] px-4 py-3 text-xs text-[var(--theme-muted)]">
             <div>{spanLabel} · {placed.filter((p) => p.lane !== null).length} of {filtered.length} events labelled</div>
             <div className="flex items-center gap-1">
-              <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronLeft size={16} /></button>
-              <button aria-label="Later" onClick={() => shift(1)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuChevronRight size={16} /></button>
-              <button aria-label="Zoom out" onClick={() => zoomBy(0.5)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuZoomOut size={16} /></button>
-              <button aria-label="Zoom in" onClick={() => zoomBy(2)} className="rounded-[10px] p-2 hover:bg-white/5 hover:text-gold"><LuZoomIn size={16} /></button>
+              <button aria-label="Earlier" onClick={() => shift(-1)} className="rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold)]"><LuChevronLeft size={16} /></button>
+              <button aria-label="Later" onClick={() => shift(1)} className="rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold)]"><LuChevronRight size={16} /></button>
+              <button aria-label="Zoom out" onClick={() => zoomBy(0.5)} className="rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold)]"><LuZoomOut size={16} /></button>
+              <button aria-label="Zoom in" onClick={() => zoomBy(2)} className="rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold)]"><LuZoomIn size={16} /></button>
             </div>
           </div>
 
@@ -173,34 +173,34 @@ export default function TimelinePage() {
             {ticks.map((tk) => (
               <g key={tk} transform={`translate(${x(tk)},${AXIS_Y})`}>
                 <line y2={8} stroke="rgba(255,255,255,.25)" />
-                <text y={26} textAnchor="middle" fontSize={11} fill="#8f8a80">{formatYear(tk)}</text>
+                <text y={26} textAnchor="middle" fontSize={11} fill="var(--theme-muted)">{formatYear(tk)}</text>
               </g>
             ))}
             {placed.map(({ ev, x: px, lane }) => {
               if (px < -10 || px > width + 10) return null;
               const active = selected?.id === ev.id;
-              if (lane === null) return <circle key={ev.id} cx={px} cy={AXIS_Y} r={3} fill="#6f6247" />;
+              if (lane === null) return <circle key={ev.id} cx={px} cy={AXIS_Y} r={3} fill="var(--theme-gold-muted)" />;
               const y = AXIS_Y - 40 - lane * 56;
               return (
                 <g key={ev.id} role="button" tabIndex={0} aria-label={`${ev.title}, ${formatYear(ev.year)}`} className="cursor-pointer outline-none"
                   onClick={() => set({ timelineSelectedId: ev.id })} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && set({ timelineSelectedId: ev.id })}>
-                  <line x1={px} x2={px} y1={y} y2={AXIS_Y} stroke={active ? "#b99a65" : "rgba(185,154,101,.3)"} />
-                  <circle cx={px} cy={y} r={active ? 7 : 5} fill={active ? "#b99a65" : "#0e0f13"} stroke="#b99a65" strokeWidth={2} />
-                  <text x={px + 11} y={y - 4} fontSize={13} fontFamily="Cormorant Garamond, serif" fontWeight={600} fill={active ? "#e9e2d5" : "#c9c2b4"}>
+                  <line x1={px} x2={px} y1={y} y2={AXIS_Y} stroke={active ? "var(--theme-gold)" : "rgba(185,154,101,.3)"} />
+                  <circle cx={px} cy={y} r={active ? 7 : 5} fill={active ? "var(--theme-gold)" : "var(--theme-card-bg)"} stroke="var(--theme-gold)" strokeWidth={2} />
+                  <text x={px + 11} y={y - 4} fontSize={13} fontFamily="Cormorant Garamond, serif" fontWeight={600} fill={active ? "var(--theme-ink)" : "var(--theme-ink-soft)"}>
                     {truncate(ev.title, 26)}
                   </text>
-                  <text x={px + 11} y={y + 11} fontSize={10} fill="#8f8a80">{ev.approx ? "c. " : ""}{formatYear(ev.year)}</text>
+                  <text x={px + 11} y={y + 11} fontSize={10} fill="var(--theme-muted)">{ev.approx ? "c. " : ""}{formatYear(ev.year)}</text>
                   <rect x={px - 6} y={y - 18} width={190} height={40} fill="transparent" />
                 </g>
               );
             })}
           </svg>
         </div>
-        <p className="mt-3 text-xs text-faint">
+        <p className="mt-3 text-xs text-[var(--theme-faint)]">
         Explore the defining events, revolutions, discoveries, and milestones that have shaped human history across centuries. Select any event to uncover its story and historical significance.
         </p>
 
-        <div className="mt-8">{selected ? <Detail ev={selected} /> : <p className="text-sm text-muted">Select an event on the timeline.</p>}</div>
+        <div className="mt-8">{selected ? <Detail ev={selected} /> : <p className="text-sm text-[var(--theme-muted)]">Select an event on the timeline.</p>}</div>
       </div>
     </>
   );

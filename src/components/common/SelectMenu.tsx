@@ -43,15 +43,15 @@ export default function SelectMenu({
         aria-label={ariaLabel}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full items-center justify-between gap-2 text-left text-sm text-ink outline-none ${className}`}
+        className={`flex w-full items-center justify-between gap-2 text-left text-sm text-[var(--theme-ink)] outline-none ${className}`}
       >
         <div className="truncate">{current?.label}</div>
-        <LuChevronDown size={15} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180 text-gold" : ""}`} />
+        <LuChevronDown size={15} className={`shrink-0 text-[var(--theme-muted)] transition-transform ${open ? "rotate-180 text-[var(--theme-gold)]" : ""}`} />
       </button>
       {open && (
         <div
           role="listbox"
-          className={`absolute left-0 z-50 max-h-64 w-full min-w-[190px] overflow-y-auto rounded-[10px] border border-white/15 bg-[#121318] p-1.5 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          className={`absolute left-0 z-50 max-h-64 w-full min-w-[190px] overflow-y-auto rounded-[10px] border border-[var(--theme-border-strong)] bg-[var(--theme-surface-bg)] p-1.5 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             direction === "up" ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >
@@ -65,11 +65,11 @@ export default function SelectMenu({
                 aria-selected={active}
                 onClick={() => { onChange(o.value); setOpen(false); }}
                 className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-sm transition ${
-                  active ? "bg-gold/15 font-medium text-gold-soft" : "text-ink/85 hover:bg-white/[0.06] hover:text-ink"
+                  active ? "bg-[var(--theme-gold)]/15 font-medium text-[var(--theme-gold-soft)]" : "text-[var(--theme-ink)]/85 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
                 }`}
               >
                 <div className="truncate">{o.label}</div>
-                {active && <LuCheck size={14} className="shrink-0 text-gold" />}
+                {active && <LuCheck size={14} className="shrink-0 text-[var(--theme-gold)]" />}
               </button>
             );
           })}
