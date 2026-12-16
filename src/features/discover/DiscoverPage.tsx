@@ -93,7 +93,7 @@ export default function DiscoverPage() {
     <>
       <PageHeader eyebrow="Discover" title="Choose a place. Choose a time." description="Explore history through four collections, uncovering the people, places, events, and cultural treasures that shaped our world.">
         <form onSubmit={submit} className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3 lg:grid-cols-5">
-          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Place, e.g. Ahmedabad" aria-label="Place" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
+          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Serach a place, e.g. Ahmedabad" aria-label="Place" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
           <input value={free} onChange={(e) => setFree(e.target.value)} placeholder="Keyword (optional)" aria-label="Keyword" className="h-10 rounded-[10px] border border-white/12 bg-white/[0.03] px-3 text-xs outline-none focus:border-gold/60 md:h-11 md:text-sm lg:h-12 lg:px-4" />
           <SelectMenu
             value={periodP}
