@@ -12,7 +12,7 @@ export default function AppLayout() {
       <Sidebar />
       <div className="min-h-screen min-w-0 lg:ml-[236px]">
         <Header />
-        <main className="px-4 md:px-10 lg:px-14"><Outlet /></main>
+        <main className="px-4 pt-4 md:px-10 md:pt-6 lg:px-14 lg:pt-14"><Outlet /></main>
         <footer className="mt-20 border-t border-[var(--theme-border-subtle)] px-4 py-8 md:mt-24 md:px-10 lg:px-14">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <Logo size="text-2xl" />
