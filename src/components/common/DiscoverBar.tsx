@@ -28,7 +28,7 @@ export default function DiscoverBar() {
     <form onSubmit={submit} className="flex w-full max-w-4xl flex-col gap-1 rounded-[10px] border border-[var(--theme-border-strong)] bg-[var(--theme-bar-bg)] p-3 backdrop-blur-md md:flex-row md:items-center md:p-2">
       <label className={`${field} md:flex-[1.6]`}>
         <LuMapPin size={16} className="shrink-0 text-[var(--theme-gold)]" />
-        <input value={local} onChange={(e) => setLocal(e.target.value)} placeholder="Choose a place: Ahmedabad, Rome, Egypt" aria-label="Place" className={input} />
+        <input value={local} onChange={(e) => setLocal(e.target.value)} placeholder="Choose a place: New York" aria-label="Place" className={input} />
       </label>
       <div className={field}>
         <LuHourglass size={16} className="shrink-0 text-[var(--theme-gold)]" />

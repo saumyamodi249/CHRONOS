@@ -60,7 +60,7 @@ export default function Sidebar() {
       </AnimatePresence>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[236px] flex-col border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-full min-[480px]:w-[340px] md:w-[360px] lg:w-[236px] flex-col overflow-y-auto overflow-x-hidden border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -88,8 +88,8 @@ export default function Sidebar() {
           {count > 0 && <div className="ml-auto rounded-full bg-[var(--theme-gold)]/20 px-2 py-0.5 text-[10px] text-[var(--theme-gold-soft)]">{count}</div>}
         </NavLink>
 
-        <div className="mt-auto">
-          <p className="font-serif text-xl leading-snug text-[var(--theme-ink)]">Travel beyond the present.</p>
+        <div className="mt-auto min-w-0 pt-6 text-center lg:-mx-3">
+          <p className="break-words [overflow-wrap:anywhere] font-serif text-[22px] leading-snug text-[var(--theme-ink)] min-[480px]:text-[27px] md:text-[28px] lg:text-[32px]">Travel beyond the present.</p>
         </div>
       </aside>
     </>
