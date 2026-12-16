@@ -14,7 +14,7 @@ export default function SaveButton({ item, variant = "icon" }: { item: Historica
 
   if (variant === "full") {
     return (
-      <button onClick={onClick} className={`flex items-center gap-2 rounded-[10px] border px-5 py-3 text-xs transition ${isSaved ? "border-[var(--theme-gold)] bg-[var(--theme-gold)]/15 text-[var(--theme-gold-soft)]" : "border-[var(--theme-border-strong)] text-[var(--theme-ink)] hover:border-[var(--theme-gold)]"}`}>
+      <button onClick={onClick} className={`flex items-center gap-2 rounded-[10px] border px-5 py-3 text-xs font-medium transition ${isSaved ? "border-[var(--theme-gold)] bg-[var(--theme-gold)]/15 text-[var(--theme-gold-soft)]" : "border-[var(--theme-border-strong)] text-[var(--theme-ink)] hover:border-[var(--theme-gold)]"}`}>
         {isSaved ? <LuBookmarkCheck size={16} /> : <LuBookmark size={16} />}
         {isSaved ? "Saved to My Collection" : "Save to My Collection"}
       </button>

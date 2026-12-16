@@ -47,7 +47,7 @@ export default function Sidebar() {
   const linkClass = (to: string) => ({ isActive }: { isActive: boolean }) => {
     const active = isActive || (fallbackSection !== undefined && fallbackSection === to);
     return `flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] transition ${
-      active ? "bg-[var(--theme-gold)]/10 text-[var(--theme-gold-soft)]" : "text-[var(--theme-muted)] hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
+      active ? "bg-[var(--theme-gold)]/10 font-medium text-[var(--theme-gold-soft)]" : "font-normal text-[var(--theme-muted)] hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
     }`;
   };
 
@@ -85,7 +85,7 @@ export default function Sidebar() {
         <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={linkClass("/collections")}>
           <LuBookmark size={17} strokeWidth={1.6} />
           My Collection
-          {count > 0 && <div className="ml-auto rounded-full bg-[var(--theme-gold)]/20 px-2 py-0.5 text-[10px] text-[var(--theme-gold-soft)]">{count}</div>}
+          {count > 0 && <div className="ml-auto rounded-full bg-[var(--theme-gold)]/20 px-2 py-0.5 text-[10px] font-medium text-[var(--theme-gold-soft)]">{count}</div>}
         </NavLink>
 
         <div className="mt-auto min-w-0 pt-6 text-center lg:-mx-3">

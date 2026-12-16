@@ -21,9 +21,9 @@ export default function ItemCard({ item, aspect = "aspect-[16/10]", subgrid = fa
         <div className={`relative overflow-hidden ${aspect}`}>
           <SafeImage src={item.imageUrl} alt={item.title} className="h-full w-full object-cover object-[center_20%] transition duration-700 group-hover:scale-105" />
         </div>
-        <p className="label px-3.5 pt-3 text-[9px] text-[var(--theme-gold)] md:px-4 md:pt-4">{dateBadge(item)}</p>
-        <h3 className="line-clamp-2 px-3.5 pt-1.5 font-serif text-lg leading-snug text-[var(--theme-ink)] md:px-4 md:pt-2 md:text-[19px] lg:text-[20px]">{item.title}</h3>
-        <p className="mb-3.5 line-clamp-4 px-3.5 pt-1.5 text-[11px] leading-5 text-[var(--theme-muted)] md:mb-4 md:px-4 md:pt-2 md:text-xs">{item.description ?? ""}</p>
+        <p className="label px-3.5 pt-3 text-[var(--theme-gold)] md:px-4 md:pt-4">{dateBadge(item)}</p>
+        <h3 className="line-clamp-2 px-3.5 pt-1.5 font-serif text-lg font-medium leading-snug text-[var(--theme-ink)] md:px-4 md:pt-2 md:text-xl">{item.title}</h3>
+        <p className="mb-3.5 line-clamp-4 px-3.5 pt-1.5 text-xs leading-5 text-[var(--theme-muted)] md:mb-4 md:px-4 md:pt-2">{item.description ?? ""}</p>
       </Link>
       <div className="absolute right-3 top-3">
         <SaveButton item={item} />

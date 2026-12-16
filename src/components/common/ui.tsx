@@ -82,7 +82,7 @@ export function EmptyState({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="flex flex-col items-center rounded-lg border border-dashed border-[var(--theme-border)] px-6 py-14 text-center">
       <LuSearchX size={26} className="mb-4 text-[var(--theme-gold)]" strokeWidth={1.4} />
-      <p className="font-serif text-2xl text-[var(--theme-ink)]">{title}</p>
+      <p className="font-serif text-2xl font-medium text-[var(--theme-ink)]">{title}</p>
       {hint && <p className="mt-2 max-w-md text-sm text-[var(--theme-muted)]">{hint}</p>}
     </div>
   );
@@ -93,10 +93,10 @@ export function ErrorState({ title = "This source could not be reached", error, 
   return (
     <div className="flex flex-col items-center rounded-lg border border-[var(--theme-danger-border)] bg-[var(--theme-danger-bg)] px-6 py-12 text-center" role="alert">
       <LuTriangleAlert size={24} className="mb-3 text-[var(--theme-danger-text)]" strokeWidth={1.5} />
-      <p className="font-serif text-2xl text-[var(--theme-ink)]">{title}</p>
+      <p className="font-serif text-2xl font-medium text-[var(--theme-ink)]">{title}</p>
       {msg && <p className="mt-2 max-w-md text-xs text-[var(--theme-muted)]">{msg}</p>}
       {onRetry && (
-        <button onClick={onRetry} className="mt-5 rounded-[10px] border border-[var(--theme-gold)]/50 px-5 py-2.5 text-xs text-[var(--theme-gold)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">
+        <button onClick={onRetry} className="mt-5 rounded-[10px] border border-[var(--theme-gold)]/50 px-5 py-2.5 text-xs font-medium text-[var(--theme-gold)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">
           Try again
         </button>
       )}
@@ -123,7 +123,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 whitespace-nowrap rounded-[10px] border px-3 py-1.5 text-[11px] transition md:px-4 md:py-2 md:text-xs ${active ? "border-[var(--theme-gold)] bg-[var(--theme-gold)]/15 text-[var(--theme-gold-soft)]" : "border-[var(--theme-border)] text-[var(--theme-muted)] hover:border-[var(--theme-gold)]/50 hover:text-[var(--theme-ink)]"
+      className={`shrink-0 whitespace-nowrap rounded-[10px] border px-3.5 py-1.5 text-xs font-medium transition md:px-4 md:py-2 ${active ? "border-[var(--theme-gold)] bg-[var(--theme-gold)]/15 text-[var(--theme-gold-soft)]" : "border-[var(--theme-border)] text-[var(--theme-muted)] hover:border-[var(--theme-gold)]/50 hover:text-[var(--theme-ink)]"
         }`}
     >
       {children}

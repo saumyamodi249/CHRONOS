@@ -32,19 +32,19 @@ function Detail({ ev }: { ev: TimelineEvent }) {
             <div className="text-xs text-[var(--theme-divider)]">·</div>
             <div className="label text-[var(--theme-gold)]">{ev.region}</div>
             <div className="text-xs text-[var(--theme-divider)]">·</div>
-            <div className="font-serif text-lg leading-none -translate-y-[3px] text-[var(--theme-gold-soft)]">
+            <div className="font-serif text-lg font-medium leading-none -translate-y-[3px] text-[var(--theme-gold-soft)]">
               {ev.approx ? "c. " : ""}{formatYear(ev.year)}
             </div>
-            {ev.approx && <div className="text-[11px] text-[var(--theme-faint)]">(estimated)</div>}
+            {ev.approx && <div className="text-xs text-[var(--theme-faint)]">(estimated)</div>}
           </div>
-          <h3 className="mt-1.5 font-serif text-2xl leading-tight text-[var(--theme-ink)] md:mt-2 md:text-3xl xl:text-4xl">{ev.title}</h3>
+          <h3 className="mt-1.5 font-serif text-2xl font-medium leading-tight text-[var(--theme-ink)] md:mt-2 md:text-3xl lg:text-4xl">{ev.title}</h3>
           {isLoading ? <Spinner /> : error ? (
             <p className="mt-4 text-sm text-[var(--theme-muted)]">Could not load the Wikipedia summary right now.</p>
           ) : (
-            <p className="mt-3 font-serif text-base leading-relaxed text-[var(--theme-ink-soft)] md:mt-4 md:text-lg xl:mt-5 xl:text-xl">{truncate(data?.extract, 520)}</p>
+            <p className="mt-3 font-serif text-base leading-relaxed text-[var(--theme-ink-soft)] md:mt-4 md:text-lg lg:mt-5 lg:text-xl">{truncate(data?.extract, 520)}</p>
           )}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--theme-border-subtle)] pt-5 text-xs">
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--theme-border-subtle)] pt-5 text-xs font-medium">
           <Link to={`/article/${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-[var(--theme-gold)]/50 px-4 py-2.5 text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">Read more</Link>
           <Link to={`/discover?q=${encodeURIComponent(ev.wiki)}`} className="rounded-[10px] border border-[var(--theme-border-strong)] px-4 py-2.5 text-[var(--theme-ink)] transition hover:border-[var(--theme-gold)]">Find archive items</Link>
           {data && <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)] md:ml-auto">Source: Wikipedia <LuExternalLink size={12} /></a>}

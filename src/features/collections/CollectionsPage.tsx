@@ -70,7 +70,7 @@ export default function CollectionsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Chip active={tab === "saved"} onClick={() => set({ collectionsTab: "saved" })}>Saved items ({saved.length})</Chip>
           <Chip active={tab === "timeline"} onClick={() => set({ collectionsTab: "timeline" })}>Personal timeline</Chip>
-          <button onClick={exportJson} className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-4 py-2 text-xs text-[var(--theme-muted)] hover:border-[var(--theme-gold)] hover:text-[var(--theme-ink)] md:ml-auto"><LuDownload size={14} /> Export JSON</button>
+          <button onClick={exportJson} className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-4 py-2 text-xs font-medium text-[var(--theme-muted)] hover:border-[var(--theme-gold)] hover:text-[var(--theme-ink)] md:ml-auto"><LuDownload size={14} /> Export JSON</button>
         </div>
       </PageHeader>
 
@@ -128,9 +128,9 @@ export default function CollectionsPage() {
                   {timeline.map((t) => (
                     <li key={t.key} className="relative pb-9">
                       <div className="absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-[var(--theme-gold)]" />
-                      <p className="font-serif text-3xl text-[var(--theme-gold)]/90">{formatYear(t.year)}</p>
+                      <p className="font-serif text-3xl font-medium text-[var(--theme-gold)]/90">{formatYear(t.year)}</p>
                       <div className="flex items-start gap-3">
-                        {t.to ? <Link to={t.to} className="font-serif text-2xl text-[var(--theme-ink)] hover:text-[var(--theme-gold-soft)]">{t.title}</Link> : <p className="font-serif text-2xl text-[var(--theme-ink)]">{t.title}</p>}
+                        {t.to ? <Link to={t.to} className="font-serif text-2xl font-medium text-[var(--theme-ink)] hover:text-[var(--theme-gold-soft)]">{t.title}</Link> : <p className="font-serif text-2xl font-medium text-[var(--theme-ink)]">{t.title}</p>}
                         {t.mine && <button aria-label="Delete event" onClick={() => void db.events.delete((t as { id: number }).id)} className="mt-1.5 text-[var(--theme-faint)] hover:text-[var(--theme-danger-text)]"><LuTrash2 size={14} /></button>}
                       </div>
                       {t.note && <p className="mt-1 text-xs text-[var(--theme-muted)]">{t.note}</p>}
@@ -140,7 +140,7 @@ export default function CollectionsPage() {
               )}
             </div>
             <form onSubmit={addEvent} className="h-fit space-y-3 rounded-lg border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] p-5">
-              <p className="font-serif text-2xl">Add your own event</p>
+              <p className="font-serif text-2xl font-medium">Add your own event</p>
               <input value={evTitle} onChange={(e) => setEvTitle(e.target.value)} placeholder="What happened?" aria-label="Event title" className="h-11 w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-3 text-sm outline-none focus:border-[var(--theme-gold)]/60" />
               <input value={evYear} onChange={(e) => setEvYear(e.target.value)} placeholder="Year (negative for BCE)" inputMode="numeric" aria-label="Year" className="h-11 w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-3 text-sm outline-none focus:border-[var(--theme-gold)]/60" />
               <textarea value={evNote} onChange={(e) => setEvNote(e.target.value)} placeholder="Note or source (optional)" aria-label="Note" rows={3} className="w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-3 py-2 text-sm outline-none focus:border-[var(--theme-gold)]/60" />

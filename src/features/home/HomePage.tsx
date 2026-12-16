@@ -90,7 +90,7 @@ function Today() {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4 md:gap-5 lg:grid-cols-4">
           {(data ?? []).slice(0, 8).map((item) => (
             <div key={item.id + item.year} className="flex flex-col">
-              <p className="mb-2 font-serif text-2xl text-[var(--theme-gold)]/80 md:mb-3 md:text-3xl lg:text-4xl">{item.year !== undefined ? formatYear(item.year) : ""}</p>
+              <p className="mb-2 font-serif text-2xl font-medium text-[var(--theme-gold)]/80 md:mb-3 md:text-3xl lg:text-4xl">{item.year !== undefined ? formatYear(item.year) : ""}</p>
               <ItemCard item={item} aspect="aspect-[16/10]" />
             </div>
           ))}
@@ -129,7 +129,7 @@ function Civilizations() {
 function StoriesTeaser() {
   return (
     <section className="pt-10 md:pt-14 lg:pt-16">
-      <SectionHeading eyebrow="Stories" title="History, retold." action={<Link to="/stories" className="flex items-center gap-1 text-sm text-[var(--theme-gold-soft)] hover:underline">All stories <LuChevronRight size={15} /></Link>} />
+      <SectionHeading eyebrow="Stories" title="History, retold." action={<Link to="/stories" className="flex items-center gap-1 text-sm font-medium text-[var(--theme-gold-soft)] hover:underline">All stories <LuChevronRight size={15} /></Link>} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {STORIES.slice(0, 3).map((s) => (
           <WikiImageCard key={s.slug} title={s.cover} label={s.title} blurb={s.deck} to={`/stories/${s.slug}`} height="h-[360px]" />
@@ -150,9 +150,9 @@ export default function HomePage() {
       <section className="pt-10 md:pt-14 lg:pt-16">
         <div className="gold-line mb-12 lg:mb-14" />
         <div className="flex flex-col items-center text-center">
-          <h2 className="font-serif text-4xl text-[var(--theme-ink)] md:text-6xl lg:text-7xl">The past is always present.</h2>
+          <h2 className="font-serif text-4xl font-medium text-[var(--theme-ink)] md:text-6xl lg:text-7xl">The past is always present.</h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-[var(--theme-muted)]">Start with a place you know and see how far back it goes.</p>
-          <Link to="/discover" className="mt-8 flex items-center gap-3 rounded-[10px] border border-[var(--theme-gold)]/50 px-7 py-4 text-xs text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">
+          <Link to="/discover" className="mt-8 flex items-center gap-3 rounded-[10px] border border-[var(--theme-gold)]/50 px-7 py-4 text-xs font-medium text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">
             Open Discover <LuArrowRight size={14} />
           </Link>
         </div>
