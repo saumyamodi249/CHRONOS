@@ -10,7 +10,6 @@ const WorldPage = lazy(() => import("../features/world/WorldPage"));
 const ArchivePage = lazy(() => import("../features/archive/ArchivePage"));
 const StoriesPage = lazy(() => import("../features/stories/StoriesPage"));
 const StoryPage = lazy(() => import("../features/stories/StoryPage"));
-const ThenNowPage = lazy(() => import("../features/thenNow/ThenNowPage"));
 const CollectionsPage = lazy(() => import("../features/collections/CollectionsPage"));
 const ArticlePage = lazy(() => import("../features/article/ArticlePage"));
 const ArtifactPage = lazy(() => import("../features/article/ArtifactPage"));
@@ -37,7 +36,6 @@ export default function Router() {
           <Route path="archive" element={<ArchivePage />} />
           <Route path="stories" element={<StoriesPage />} />
           <Route path="stories/:slug" element={<StoryPage />} />
-          <Route path="then-and-now" element={<ThenNowPage />} />
           <Route path="collections" element={<CollectionsPage />} />
           <Route path="article/:title" element={<ArticlePage />} />
           <Route path="artifact/:id" element={<ArtifactPage />} />

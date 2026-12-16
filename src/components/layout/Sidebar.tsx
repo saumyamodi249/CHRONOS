@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuColumns2, LuBookmark, LuTelescope, LuX } from "react-icons/lu";
+import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuBookmark, LuTelescope, LuX } from "react-icons/lu";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../lib/db";
 import { useUIStore } from "../../store/useUIStore";
@@ -13,7 +13,6 @@ const nav = [
   { to: "/world", label: "World Through Time", icon: LuGlobe },
   { to: "/archive", label: "Archive", icon: LuLibrary },
   { to: "/stories", label: "Stories", icon: LuBookOpen },
-  { to: "/then-and-now", label: "Then & Now", icon: LuColumns2 },
 ];
 
 export function Logo({ size = "text-3xl" }: { size?: string }) {

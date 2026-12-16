@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { GeoPlace } from "../services/api/nominatim";
-import type { HistoricalItem } from "../types";
 
 export interface WorldCenter {
   lat: number;
@@ -20,9 +19,6 @@ interface ExplorerState {
   archiveFrom: string;
   archiveTo: string;
   archivePage: number;
-  thenNowPlace: string;
-  thenNowThen?: HistoricalItem;
-  thenNowNow?: HistoricalItem;
   timelineRegion: string;
   timelineSubject: string;
   timelineSelectedId: string | null;
@@ -50,9 +46,6 @@ export const useExplorerStore = create<ExplorerState>()(
       archiveFrom: "",
       archiveTo: "",
       archivePage: 1,
-      thenNowPlace: "Ahmedabad",
-      thenNowThen: undefined,
-      thenNowNow: undefined,
       timelineRegion: "",
       timelineSubject: "",
       timelineSelectedId: "jama",
