@@ -39,7 +39,7 @@ function Hero() {
   const img = data?.originalimage?.source ?? data?.thumbnail?.source;
 
   return (
-    <section className="pt-4 md:pt-8 lg:pt-9">
+    <section>
       <div className="relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-surface-bg)] md:min-h-[560px] lg:min-h-[620px]">
         <AnimatePresence>
           <motion.div key={HERO[i]} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
