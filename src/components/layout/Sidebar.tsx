@@ -55,12 +55,12 @@ export default function Sidebar() {
     <>
       <AnimatePresence>
         {menuOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 bg-[var(--theme-bar-bg)] lg:hidden" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 touch-none overscroll-contain bg-[var(--theme-bar-bg)] lg:hidden" />
         )}
       </AnimatePresence>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-full min-[480px]:w-[340px] md:w-[360px] lg:w-[236px] flex-col overflow-y-auto overflow-x-hidden border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-full min-[480px]:w-[340px] md:w-[360px] flex-col overflow-y-auto overflow-x-hidden overscroll-contain border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:static lg:inset-auto lg:h-full lg:w-[236px] lg:shrink-0 lg:translate-x-0 lg:transition-none ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

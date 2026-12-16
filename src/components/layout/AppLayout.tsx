@@ -1,16 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Sidebar, { Logo } from "./Sidebar";
 import Header from "./Header";
 
 export default function AppLayout() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [pathname]);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--theme-bg)] text-[var(--theme-ink)]">
+    <div className="flex h-screen overflow-hidden bg-[var(--theme-bg)] text-[var(--theme-ink)]">
       <Sidebar />
-      <div className="min-h-screen min-w-0 lg:ml-[236px]">
+      <div ref={scrollRef} className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
         <Header />
         <main className="px-4 pt-4 md:px-10 md:pt-6 lg:px-14 lg:pt-14"><Outlet /></main>
         <footer className="mt-20 border-t border-[var(--theme-border-subtle)] px-4 py-8 md:mt-24 md:px-10 lg:px-14">
