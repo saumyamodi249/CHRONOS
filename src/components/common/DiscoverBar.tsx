@@ -7,7 +7,7 @@ import { useExplorerStore } from "../../store/useExplorerStore";
 import SelectMenu from "./SelectMenu";
 
 const field = "flex w-full min-w-0 items-center gap-2 border-b border-[var(--theme-border-strong)] py-2 md:w-auto md:flex-1 md:border-b-0 md:border-r md:px-3 md:last:border-r-0 lg:gap-3 lg:px-5";
-const input = "w-full min-w-0 bg-transparent text-xs text-[var(--theme-ink)] outline-none placeholder:text-[var(--theme-faint)] lg:text-sm";
+const input = "w-full min-w-0 bg-transparent text-sm text-[var(--theme-ink)] outline-none placeholder:text-[var(--theme-faint)]";
 
 export default function DiscoverBar() {
   const navigate = useNavigate();
@@ -37,7 +37,6 @@ export default function DiscoverBar() {
           onChange={(v) => set({ periodId: v })}
           ariaLabel="Period"
           direction="up"
-          className="text-xs lg:text-sm"
           options={[{ value: "", label: "Any time" }, ...PERIODS.map((p) => ({ value: p.id, label: p.label }))]}
         />
       </div>
@@ -48,7 +47,6 @@ export default function DiscoverBar() {
           onChange={(v) => set({ topicId: v })}
           ariaLabel="Topic"
           direction="up"
-          className="text-xs lg:text-sm"
           options={[{ value: "", label: "Any topic" }, ...TOPICS.map((t) => ({ value: t.id, label: t.label }))]}
         />
       </div>

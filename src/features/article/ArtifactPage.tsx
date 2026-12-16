@@ -57,7 +57,7 @@ export default function ArtifactPage() {
 
         <div className="mt-8 flex flex-wrap gap-4">
           <SaveButton item={item} variant="full" />
-          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs hover:border-[var(--theme-gold)]">
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs font-medium hover:border-[var(--theme-gold)]">
             View at source <LuExternalLink size={13} />
           </a>
         </div>
