@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes, Link } from "react-router-dom";
+import { Route, Routes, Link, Navigate } from "react-router-dom";
 import AppLayout from "../components/layout/AppLayout";
 import { Spinner } from "../components/common/ui";
 
@@ -19,7 +19,7 @@ function NotFound() {
     <div className="px-5 pt-28 text-center">
       <p className="font-serif text-6xl">Lost in time</p>
       <p className="mt-3 text-sm text-muted">That page doesn't exist.</p>
-      <Link to="/" className="mt-6 inline-block text-gold-soft underline">Return to the beginning</Link>
+      <Link to="/journey" className="mt-6 inline-block text-gold-soft underline">Return to the beginning</Link>
     </div>
   );
 }
@@ -29,10 +29,11 @@ export default function Router() {
     <Suspense fallback={<div className="px-9 pt-16"><Spinner /></div>}>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route index element={<HomePage />} />
+          <Route index element={<Navigate to="/journey" replace />} />
+          <Route path="journey" element={<HomePage />} />
           <Route path="discover" element={<DiscoverPage />} />
           <Route path="timeline" element={<TimelinePage />} />
-          <Route path="world" element={<WorldPage />} />
+          <Route path="world-through-time" element={<WorldPage />} />
           <Route path="archive" element={<ArchivePage />} />
           <Route path="stories" element={<StoriesPage />} />
           <Route path="stories/:slug" element={<StoryPage />} />

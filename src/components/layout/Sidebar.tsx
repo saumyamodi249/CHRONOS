@@ -7,17 +7,17 @@ import { db } from "../../lib/db";
 import { useUIStore } from "../../store/useUIStore";
 
 const nav = [
-  { to: "/", label: "The Journey", icon: LuCompass, end: true },
+  { to: "/journey", label: "The Journey", icon: LuCompass },
   { to: "/discover", label: "Discover", icon: LuTelescope },
   { to: "/timeline", label: "Timeline", icon: LuClock3 },
-  { to: "/world", label: "World Through Time", icon: LuGlobe },
+  { to: "/world-through-time", label: "World Through Time", icon: LuGlobe },
   { to: "/archive", label: "Archive", icon: LuLibrary },
   { to: "/stories", label: "Stories", icon: LuBookOpen },
 ];
 
 export function Logo({ size = "text-3xl" }: { size?: string }) {
   return (
-    <Link to="/" className={`font-serif ${size} font-semibold tracking-[0.14em] text-ink`}>
+    <Link to="/journey" className={`font-serif ${size} font-semibold tracking-[0.14em] text-ink`}>
       CHRONOS
     </Link>
   );
@@ -72,8 +72,8 @@ export default function Sidebar() {
         </div>
 
         <nav className="space-y-1" onClick={() => setMenuOpen(false)}>
-          {nav.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} className={linkClass(to)}>
+          {nav.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className={linkClass(to)}>
               <Icon size={17} strokeWidth={1.6} />
               {label}
             </NavLink>
