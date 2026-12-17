@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuBookmark, LuTelescope, LuX } from "react-icons/lu";
+import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuBookmark, LuTelescope, LuCrown, LuX } from "react-icons/lu";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../lib/db";
 import { useUIStore } from "../../store/useUIStore";
@@ -12,12 +12,13 @@ const nav = [
   { to: "/timeline", label: "Timeline", icon: LuClock3 },
   { to: "/world-through-time", label: "World Through Time", icon: LuGlobe },
   { to: "/archive", label: "Archive", icon: LuLibrary },
+  { to: "/empires-and-kingdoms", label: "Empires & Kingdoms", icon: LuCrown },
   { to: "/stories", label: "Stories", icon: LuBookOpen },
 ];
 
 export function Logo({ size = "text-3xl" }: { size?: string }) {
   return (
-    <Link to="/journey" className={`font-serif ${size} font-semibold tracking-[0.14em] text-[var(--theme-ink)]`}>
+    <Link to="/journey" className={`font-serif ${size} font-semibold tracking-widest text-[var(--theme-ink)]`}>
       CHRONOS
     </Link>
   );
@@ -46,7 +47,7 @@ export default function Sidebar() {
 
   const linkClass = (to: string) => ({ isActive }: { isActive: boolean }) => {
     const active = isActive || (fallbackSection !== undefined && fallbackSection === to);
-    return `flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] transition ${
+    return `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition ${
       active ? "bg-[var(--theme-gold)]/10 font-medium text-[var(--theme-gold-soft)]" : "font-normal text-[var(--theme-muted)] hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
     }`;
   };
@@ -60,7 +61,7 @@ export default function Sidebar() {
       </AnimatePresence>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-full min-[480px]:w-[340px] md:w-[360px] flex-col overflow-y-auto overflow-x-hidden overscroll-contain border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:static lg:inset-auto lg:h-full lg:w-[236px] lg:shrink-0 lg:translate-x-0 lg:transition-none ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-full sm:w-80 md:w-96 flex-col overflow-y-auto overflow-x-hidden overscroll-contain border-r border-[var(--theme-border-subtle)] bg-[var(--theme-bg)] px-5 py-7 transition-transform duration-300 lg:static lg:inset-auto lg:h-full lg:w-60 lg:shrink-0 lg:translate-x-0 lg:transition-none ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -85,11 +86,11 @@ export default function Sidebar() {
         <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={linkClass("/collections")}>
           <LuBookmark size={17} strokeWidth={1.6} />
           My Collection
-          {count > 0 && <div className="ml-auto rounded-full bg-[var(--theme-gold)]/20 px-2 py-0.5 text-[10px] font-medium text-[var(--theme-gold-soft)]">{count}</div>}
+          {count > 0 && <div className="ml-auto rounded-full bg-[var(--theme-gold)]/20 px-2 py-0.5 text-xs font-medium text-[var(--theme-gold-soft)]">{count}</div>}
         </NavLink>
 
         <div className="mt-auto min-w-0 pt-6 text-center lg:-mx-3">
-          <p className="break-words [overflow-wrap:anywhere] font-serif text-[22px] leading-snug text-[var(--theme-ink)] min-[480px]:text-[27px] md:text-[28px] lg:text-[32px]">Travel beyond the present.</p>
+          <p className="break-words font-serif text-xl leading-snug text-[var(--theme-ink)] sm:text-2xl md:text-3xl">Travel beyond the present.</p>
         </div>
       </aside>
     </>
