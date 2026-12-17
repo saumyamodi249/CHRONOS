@@ -1,13 +1,13 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes, Link, Navigate } from "react-router-dom";
 import AppLayout from "../components/layout/AppLayout";
-import { Spinner } from "../components/common/ui";
 
-const HomePage = lazy(() => import("../features/home/HomePage"));
+const HomeSection = lazy(() => import("../features/journey/HomeSection"));
 const DiscoverPage = lazy(() => import("../features/discover/DiscoverPage"));
 const TimelinePage = lazy(() => import("../features/timeline/TimelinePage"));
 const WorldPage = lazy(() => import("../features/world/WorldPage"));
 const ArchivePage = lazy(() => import("../features/archive/ArchivePage"));
+const EmpiresPage = lazy(() => import("../features/empires/EmpiresPage"));
 const StoriesPage = lazy(() => import("../features/stories/StoriesPage"));
 const StoryPage = lazy(() => import("../features/stories/StoryPage"));
 const CollectionsPage = lazy(() => import("../features/collections/CollectionsPage"));
@@ -26,15 +26,16 @@ function NotFound() {
 
 export default function Router() {
   return (
-    <Suspense fallback={<div className="px-9 pt-16"><Spinner /></div>}>
+    <Suspense fallback={null}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/journey" replace />} />
-          <Route path="journey" element={<HomePage />} />
+          <Route path="journey" element={<HomeSection />} />
           <Route path="discover" element={<DiscoverPage />} />
           <Route path="timeline" element={<TimelinePage />} />
           <Route path="world-through-time" element={<WorldPage />} />
           <Route path="archive" element={<ArchivePage />} />
+          <Route path="empires-and-kingdoms" element={<EmpiresPage />} />
           <Route path="stories" element={<StoriesPage />} />
           <Route path="stories/:slug" element={<StoryPage />} />
           <Route path="stories/:slug/:title" element={<ArticlePage />} />
