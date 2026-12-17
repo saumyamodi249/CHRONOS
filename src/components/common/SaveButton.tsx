@@ -1,9 +1,9 @@
 import { LuBookmark, LuBookmarkCheck } from "react-icons/lu";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, toggleSaved } from "../../lib/db";
-import type { HistoricalItem } from "../../types";
+import type { SaveButtonProps } from "../../types/common";
 
-export default function SaveButton({ item, variant = "icon" }: { item: HistoricalItem; variant?: "icon" | "full" }) {
+export default function SaveButton({ item, variant = "icon" }: SaveButtonProps) {
   const saved = useLiveQuery(() => db.saved.get(item.id), [item.id]);
   const isSaved = !!saved;
   const onClick = (e: React.MouseEvent) => {
