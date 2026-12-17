@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LuCheck, LuChevronDown } from "react-icons/lu";
+import type { SelectMenuProps } from "../../types/common";
 
 export default function SelectMenu({
   value,
@@ -8,14 +9,7 @@ export default function SelectMenu({
   ariaLabel,
   className = "",
   direction = "down",
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-  ariaLabel: string;
-  className?: string;
-  direction?: "up" | "down";
-}) {
+}: SelectMenuProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const current = options.find((o) => o.value === value) ?? options[0];
