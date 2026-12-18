@@ -28,6 +28,7 @@ export interface SafeImageProps {
   fallbackSrc?: string;
   alt: string;
   className?: string;
+  eager?: boolean;
 }
 
 export interface SaveButtonProps {
@@ -54,6 +55,7 @@ export interface SelectMenuProps {
   ariaLabel: string;
   className?: string;
   direction?: "up" | "down";
+  icon?: ReactNode;
 }
 
 export interface SpinnerProps {
