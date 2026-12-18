@@ -1,12 +1,4 @@
-export interface StoryChapter { heading: string; wiki: string }
-export interface Story {
-  slug: string;
-  title: string;
-  category: string;
-  deck: string;
-  cover: string; // Wikipedia article whose lead image is used
-  chapters: StoryChapter[];
-}
+import type { Story } from "../types/stories";
 
 /** Story framing is editorial; every chapter's text and image is fetched live from Wikipedia. */
 export const STORIES: Story[] = [

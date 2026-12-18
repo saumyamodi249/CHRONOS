@@ -1,15 +1,11 @@
-export type Region = "Africa" | "Asia" | "Europe" | "Americas" | "Middle East" | "Global";
-export type Subject = "Politics" | "War" | "Religion" | "Science" | "Architecture" | "Culture" | "Exploration" | "Society";
+import type { Region, Subject, TimelineEvent } from "../types/timeline";
+import { ERA_PERIODS } from "./discover";
+import { TIMELINE_MAX, TIMELINE_MIN } from "../utils/timeline";
 
-export interface TimelineEvent {
-  id: string;
-  year: number; // negative = BCE
-  approx?: boolean; // true when the commonly cited year is traditional or estimated
-  title: string;
-  region: Region;
-  subject: Subject;
-  wiki: string; // Wikipedia article used as the source for details
-}
+export const TIMELINE_ERAS = [
+  ...ERA_PERIODS,
+  { id: "whole", label: "Whole timeline", from: TIMELINE_MIN, to: TIMELINE_MAX },
+];
 
 export const REGIONS: Region[] = ["Africa", "Asia", "Europe", "Americas", "Middle East", "Global"];
 export const SUBJECTS: Subject[] = ["Politics", "War", "Religion", "Science", "Architecture", "Culture", "Exploration", "Society"];
