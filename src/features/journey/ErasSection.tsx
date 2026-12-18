@@ -1,15 +1,8 @@
-import { SectionHeading } from "../../components/common/ui";
+import SectionHeading from "../../components/common/SectionHeading";
 import WikiImageCard from "../../components/cards/WikiImageCard";
-import { ERA_PERIODS } from "../../data/periods";
+import { ERA_PERIODS } from "../../data/discover";
+import { ERA_BLURBS, ERA_IMAGES } from "../../data/journey";
 import { formatYear } from "../../utils/year";
-
-const ERA_IMAGES: Record<string, string> = {
-  ancient: "Great Pyramid of Giza", medieval: "Alhambra", renaissance: "Florence Cathedral", modern: "Eiffel Tower",
-};
-const ERA_BLURBS: Record<string, string> = {
-  ancient: "The birth of cities, writing and empires.", medieval: "Kingdoms, trade routes and cathedrals.",
-  renaissance: "A rebirth of art and learning.", modern: "A world remade by revolution and industry.",
-};
 
 export default function ErasSection() {
   return (
