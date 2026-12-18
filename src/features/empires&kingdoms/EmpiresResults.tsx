@@ -1,5 +1,6 @@
 import WikiImageCard from "../../components/cards/WikiImageCard";
 import { useEmpiresContext } from "../../hooks/empires";
+import { titleToSlug } from "../../utils/text";
 
 export default function EmpiresResults() {
   const { shown } = useEmpiresContext();
@@ -10,7 +11,7 @@ export default function EmpiresResults() {
         <div key={e.title}>
           <WikiImageCard
             title={e.title}
-            to={`/empires-and-kingdoms/article/${encodeURIComponent(e.title)}`}
+            to={`/empires-and-kingdoms/article/${titleToSlug(e.title)}`}
             height="h-[320px]"
           />
           <p className="label mt-3 text-[var(--theme-gold)]">
