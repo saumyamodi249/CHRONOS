@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import { LuChevronRight } from "react-icons/lu";
-import { SectionHeading } from "../../components/common/ui";
+import SectionHeading from "../../components/common/SectionHeading";
 import WikiImageCard from "../../components/cards/WikiImageCard";
-
-const CIVILIZATIONS = ["Ancient Egypt", "Roman Empire", "Mughal Empire", "Maya civilization", "Han dynasty", "Ottoman Empire"];
+import { CIVILIZATIONS } from "../../data/journey";
 
 export default function CivilizationsSection() {
   return (
@@ -19,7 +18,7 @@ export default function CivilizationsSection() {
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {CIVILIZATIONS.map((c) => (
-          <WikiImageCard key={c} title={c} to={`/article/${encodeURIComponent(c)}`} height="h-[280px]" />
+          <WikiImageCard key={c} title={c} to={`/journey/empires-and-kingdoms/${encodeURIComponent(c)}`} height="h-[280px]" />
         ))}
       </div>
     </section>

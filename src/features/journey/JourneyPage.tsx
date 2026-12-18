@@ -3,9 +3,9 @@ import TodaySection from "./TodaySection";
 import ErasSection from "./ErasSection";
 import CivilizationsSection from "./CivilizationsSection";
 import StoriesSection from "./StoriesSection";
-import JourneyBottomCta from "./JourneyBottomCta";
+import JourneyBottomCta from "./JourneyBottom";
 
-export default function HomeSection() {
+export default function JourneyPage() {
   return (
     <>
       <Homepage />
