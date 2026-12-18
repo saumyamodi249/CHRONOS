@@ -1,12 +1,12 @@
 import { LuInfo } from "react-icons/lu";
 import EmptyState from "../../components/common/EmptyState";
-import { useDiscoverResults } from "../../hooks/discover";
+import { useDiscoverContext } from "../../hooks/discover";
 import { formatYear } from "../../utils/year";
 import DiscoverButton from "./DiscoverButton";
 import DiscoverySection from "./DiscoverySection";
 
 export default function DiscoverResults() {
-  const { period, base, hasQuery, tab, setTab, show, wiki, loc, met, eu } = useDiscoverResults();
+  const { period, base, hasQuery, tab, setTab, show, wiki, loc, met, eu } = useDiscoverContext();
 
   if (!hasQuery) {
     return (
