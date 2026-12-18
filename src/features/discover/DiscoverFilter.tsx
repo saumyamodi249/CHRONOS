@@ -1,11 +1,11 @@
 import SelectMenu from "../../components/common/SelectMenu";
 import { PERIODS, TOPICS } from "../../data/discover";
-import { useDiscoverFilters } from "../../hooks/discover";
+import { useDiscoverContext } from "../../hooks/discover";
 
 const field = "h-10 rounded-[10px] border border-[var(--theme-border)] px-3 text-sm outline-none focus:border-[var(--theme-gold)]/60 md:h-11 lg:h-12";
 
 export default function DiscoverFilter() {
-  const { place, setPlace, free, setFree, periodId, topicId, update, submit } = useDiscoverFilters();
+  const { place, setPlace, free, setFree, periodId, topicId, update, submit } = useDiscoverContext();
 
   return (
     <form onSubmit={submit} className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3 lg:grid-cols-5">
