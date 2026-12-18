@@ -1,11 +1,14 @@
 import { useParams } from "react-router-dom";
 import { LuExternalLink } from "react-icons/lu";
-import { SafeImage, Spinner, ErrorState } from "../../components/common/ui";
+import SafeImage from "../../components/common/SafeImage";
+import Spinner from "../../components/common/Spinner";
+import ErrorState from "../../components/common/ErrorState";
 import SaveButton from "../../components/common/SaveButton";
 import { useItem } from "../../services/queries";
 import { paramToId } from "../../utils/text";
+import type { ArtifactRowProps } from "../../types/article";
 
-function Row({ k, v }: { k: string; v?: string }) {
+function Row({ k, v }: ArtifactRowProps) {
   if (!v) return null;
   return (
     <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-[var(--theme-border-subtle)] py-3 text-sm">
@@ -20,7 +23,7 @@ export default function ArtifactPage() {
   const id = paramToId(param);
   const { data: item, isLoading, error, refetch } = useItem(id);
 
-  if (isLoading) return <div className="px-9 pt-16"><Spinner label="Opening record" /></div>;
+  if (isLoading) return <div className="flex min-h-[60vh] items-center justify-center"><Spinner /></div>;
   if (error || !item) {
     return (
       <div className="mx-auto max-w-2xl px-5 pt-20">

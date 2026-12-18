@@ -1,6 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { LuExternalLink } from "react-icons/lu";
-import { SafeImage, Spinner, ErrorState, SectionHeading } from "../../components/common/ui";
+import SafeImage from "../../components/common/SafeImage";
+import Spinner from "../../components/common/Spinner";
+import ErrorState from "../../components/common/ErrorState";
+import SectionHeading from "../../components/common/SectionHeading";
 import SaveButton from "../../components/common/SaveButton";
 import { ItemGrid } from "../../components/cards/ItemCard";
 import { useWikiSummary, useWikiExtract, useMetSearch, useLocSearch } from "../../services/queries";
@@ -19,7 +22,7 @@ export default function ArticlePage() {
   const met = useMetSearch({ q: title, perPage: 4 });
   const loc = useLocSearch({ q: title, perPage: 4 });
 
-  if (summary.isLoading) return <div className="px-9 pt-16"><Spinner label="Opening article" /></div>;
+  if (summary.isLoading) return <div className="flex min-h-[60vh] items-center justify-center"><Spinner /></div>;
   if (summary.error || !summary.data) {
     return <div className="mx-auto max-w-2xl px-5 pt-20"><ErrorState title="Article not found" error={summary.error} onRetry={() => summary.refetch()} /></div>;
   }
