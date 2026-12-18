@@ -14,7 +14,7 @@ export default function TimelineDetail() {
   return (
     <div className="mt-8 flex flex-col gap-6 rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] p-5 md:gap-8 md:p-8 xl:flex-row-reverse xl:items-stretch xl:gap-12">
       <div className="relative h-56 w-full shrink-0 overflow-hidden rounded-lg border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] sm:h-64 md:h-[300px] xl:h-auto xl:min-h-[260px] xl:w-[44%] xl:max-w-[520px]">
-        <SafeImage src={detail.imageUrl} alt={detail.title} className="h-full w-full object-cover xl:absolute xl:inset-0" />
+        <SafeImage src={detail.imageUrl} alt={detail.title} eager className="h-full w-full object-cover xl:absolute xl:inset-0" />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between">
