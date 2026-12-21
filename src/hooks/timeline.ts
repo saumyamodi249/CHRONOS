@@ -1,7 +1,7 @@
 import { EVENTS, REGIONS, SUBJECTS, TIMELINE_ERAS } from "../data/timeline";
 import { useWikiSummary } from "../services/queries";
 import { useExplorerStore } from "../store/useExplorerStore";
-import { truncate } from "../utils/text";
+import { titleToSlug, truncate } from "../utils/text";
 import { formatYear } from "../utils/year";
 
 // Era tabs state & click handler
@@ -52,7 +52,7 @@ export function useTimelineDetail() {
     imageUrl: data?.thumbnail?.source ?? data?.originalimage?.source,
     summary: truncate(data?.extract, 520),
     wikiPageUrl: data?.content_urls.desktop.page,
-    articlePath: `/timeline/article/${encodeURIComponent(ev.wiki)}`,
+    articlePath: `/timeline/article/${titleToSlug(ev.wiki)}`,
     discoverPath: `/discover?q=${encodeURIComponent(ev.wiki)}`,
     isLoading,
     error,
