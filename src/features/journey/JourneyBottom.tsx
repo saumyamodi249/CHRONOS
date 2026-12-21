@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight } from "react-icons/lu";
+import { LiaLongArrowAltRightSolid } from "react-icons/lia";
 
 export default function JourneyBottomCta() {
   return (
@@ -9,7 +9,7 @@ export default function JourneyBottomCta() {
         <h2 className="font-serif text-4xl font-medium text-[var(--theme-ink)] md:text-6xl lg:text-7xl">The past is always present.</h2>
         <p className="mt-5 max-w-md text-sm leading-7 text-[var(--theme-muted)]">Start with a place you know and see how far back it goes.</p>
         <Link to="/discover" className="mt-8 flex items-center gap-3 rounded-[10px] border border-[var(--theme-gold)]/50 px-7 py-4 text-xs font-medium text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]">
-          Open Discover <LuArrowRight size={14} />
+          Open Discover <LiaLongArrowAltRightSolid size={18} />
         </Link>
       </div>
     </section>

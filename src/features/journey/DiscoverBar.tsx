@@ -1,4 +1,5 @@
-import { LuMapPin, LuHourglass, LuLandmark, LuArrowRight } from "react-icons/lu";
+import { LuMapPin, LuHourglass, LuLandmark } from "react-icons/lu";
+import { LiaLongArrowAltRightSolid } from "react-icons/lia";
 import { PERIODS, TOPICS } from "../../data/discover";
 import SelectMenu from "../../components/common/SelectMenu";
 import { useDiscoverBar } from "../../hooks/journey";
@@ -37,7 +38,7 @@ export default function DiscoverBar() {
       </div>
       <button type="submit" className="group mt-2 flex w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[var(--theme-gold)] px-5 py-2.5 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)] md:mt-0 md:w-auto md:px-3.5 md:py-2 lg:px-7 lg:py-3.5">
         Discover
-        <LuArrowRight size={14} className="transition group-hover:translate-x-1" />
+        <LiaLongArrowAltRightSolid size={18} className="transition group-hover:translate-x-1" />
       </button>
     </form>
   );

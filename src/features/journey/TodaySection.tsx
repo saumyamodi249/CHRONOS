@@ -6,6 +6,7 @@ import ErrorState from "../../components/common/ErrorState";
 import ItemCard from "../../components/cards/ItemCard";
 import { useOnThisDay } from "../../services/queries";
 import { formatYear } from "../../utils/year";
+import { titleToSlug } from "../../utils/text";
 
 export default function TodaySection() {
   const { data, isLoading, error, refetch } = useOnThisDay();
@@ -30,7 +31,7 @@ export default function TodaySection() {
               <ItemCard
                 item={item}
                 aspect="aspect-[16/10]"
-                to={`/journey/today/${encodeURIComponent(item.id.replace(/^wiki:/, ""))}`}
+                to={`/journey/today/${titleToSlug(item.id.replace(/^wiki:/, ""))}`}
               />
             </div>
           ))}
