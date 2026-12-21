@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { LiaLongArrowAltRightSolid } from "react-icons/lia";
 
-export default function JourneyBottomCta() {
+export default function JourneyBottom() {
   return (
     <section className="pt-10 md:pt-14 lg:pt-16">
       <div className="gold-line mb-12 lg:mb-14" />
