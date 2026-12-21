@@ -4,7 +4,7 @@ import ErrorState from "../../components/common/ErrorState";
 import { ItemGrid } from "../../components/cards/ItemCard";
 import { useArchiveContext } from "../../hooks/archive";
 import { EUROPEANA_KEY } from "../../services/api/europeana";
-import ArchivePager from "./ArchivePagination";
+import ArchivePagination from "./ArchivePagination";
 
 export default function ArchiveResults() {
   const { source, page, setPage, active } = useArchiveContext();
@@ -34,7 +34,7 @@ export default function ArchiveResults() {
       ) : (
         <>
           <ItemGrid items={active.data!.items} />
-          <ArchivePager page={page} onPage={setPage} hasMore={active.data!.hasMore} total={active.data!.total} />
+          <ArchivePagination page={page} onPage={setPage} hasMore={active.data!.hasMore} total={active.data!.total} />
         </>
       )}
     </div>
