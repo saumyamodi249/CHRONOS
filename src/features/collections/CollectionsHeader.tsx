@@ -7,6 +7,7 @@ export default function CollectionsHeader({ children }: { children?: ReactNode }
       eyebrow="My Collection"
       title="Your discoveries."
       description="Everything here is stored in this browser only (IndexedDB). It will not sync to other devices, so export a backup if it matters to you."
+      noDivider
     >
       {children}
     </PageHeader>

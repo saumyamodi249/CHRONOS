@@ -1,13 +1,13 @@
 import { CollectionsProvider } from "../../hooks/collections";
+import CollectionTab from "./CollectionTab";
 import CollectionsHeader from "./CollectionsHeader";
-import CollectionsFilter from "./CollectionsFilter";
 import CollectionsResults from "./CollectionsResults";
 
 export default function CollectionsPage() {
   return (
     <CollectionsProvider>
       <CollectionsHeader>
-        <CollectionsFilter />
+        <CollectionTab />
       </CollectionsHeader>
       <CollectionsResults />
     </CollectionsProvider>
