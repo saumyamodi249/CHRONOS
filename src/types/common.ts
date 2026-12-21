@@ -21,6 +21,7 @@ export interface PageHeaderProps {
   title: string;
   description?: string;
   children?: ReactNode;
+  noDivider?: boolean;
 }
 
 export interface SafeImageProps {
@@ -66,4 +67,5 @@ export interface TabsProps {
   active?: boolean;
   onClick?: () => void;
   children: ReactNode;
+  className?: string;
 }
