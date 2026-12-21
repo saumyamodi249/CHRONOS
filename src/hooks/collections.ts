@@ -1,16 +1,29 @@
-import { createContext, createElement, useCallback, useContext, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, toggleSaved } from "../lib/db";
-import { linkFor } from "../components/cards/ItemCard";
-import { parseYear } from "../utils/year";
+import { formatYear, parseYear } from "../utils/year";
 import { useExplorerStore } from "../store/useExplorerStore";
 import type { HistoricalItem } from "../types";
-import type { CollectionsSort, PersonalTimelineEntry } from "../types/collections";
+import type { CollectionsFilter, CollectionsSort, CollectionsSortOption, CollectionsTab } from "../types/collections";
+
+export const COLLECTION_SORT_OPTIONS: CollectionsSortOption[] = [
+  { value: "recent", label: "Recently Saved" },
+  { value: "oldest", label: "Oldest First" },
+  { value: "newest", label: "Newest First" },
+  { value: "title", label: "Title A–Z" },
+  { value: "title-desc", label: "Title Z–A" },
+];
+
+export function toFolderSlug(name: string) {
+  return encodeURIComponent(name.trim().toLowerCase().replace(/\s+/g, "-"));
+}
+
+const normalizeName = (s: string) => s.trim().replace(/\s+/g, " ");
 
 function useCollectionsState() {
   const saved = useLiveQuery(() => db.saved.orderBy("savedAt").reverse().toArray(), [], []);
   const collections = useLiveQuery(() => db.collections.orderBy("createdAt").toArray(), [], []);
-  const events = useLiveQuery(() => db.events.orderBy("year").toArray(), [], []);
   const { collectionsTab: tab, collectionsFilter: filter, collectionsSort: sortBy, set } = useExplorerStore();
 
   const [name, setName] = useState("");
@@ -18,14 +31,11 @@ function useCollectionsState() {
   const [collectionSearch, setCollectionSearch] = useState("");
   const [manageOpen, setManageOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerSelected, setPickerSelected] = useState<string[]>([]);
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [quickName, setQuickName] = useState("");
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
-
-  const [evTitle, setEvTitle] = useState("");
-  const [evYear, setEvYear] = useState("");
-  const [evNote, setEvNote] = useState("");
-  const [evError, setEvError] = useState<string | null>(null);
-  const [highlightedEventId, setHighlightedEventId] = useState<number | null>(null);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -55,6 +65,16 @@ function useCollectionsState() {
     (c) => !saved.some((r) => r.collectionIds.includes(c.id!))
   );
 
+  const cq = collectionSearch.trim().toLowerCase();
+  const filteredCollections = cq ? collections.filter((c) => c.name.toLowerCase().includes(cq)) : collections;
+  const visibleCollections = [...filteredCollections].sort((a, b) => {
+    if (sortBy === "title") return a.name.localeCompare(b.name);
+    if (sortBy === "title-desc") return b.name.localeCompare(a.name);
+    if (sortBy === "oldest") return a.createdAt - b.createdAt;
+    return b.createdAt - a.createdAt;
+  });
+  const showAllCard = !cq || "all saved".includes(cq);
+
   const setMembership = async (id: string, collectionId: number, on: boolean) => {
     await db.saved.where("id").equals(id).modify((r) => {
       const s = new Set(r.collectionIds);
@@ -62,6 +82,10 @@ function useCollectionsState() {
       else s.delete(collectionId);
       r.collectionIds = [...s];
     });
+  };
+
+  const setAllMemberships = async (id: string, collectionIds: number[]) => {
+    await db.saved.where("id").equals(id).modify({ collectionIds });
   };
 
   const addItemsToCollection = async (collectionId: number, itemIds: string[]) => {
@@ -76,8 +100,6 @@ function useCollectionsState() {
     });
     showToast(`Added ${itemIds.length} ${itemIds.length === 1 ? "item" : "items"} to collection`);
   };
-
-  const normalizeName = (s: string) => s.trim().replace(/\s+/g, " ");
 
   const createCollection = async (rawName: string): Promise<{ ok: boolean; id?: number; error?: string }> => {
     const trimmed = normalizeName(rawName);
@@ -162,82 +184,69 @@ function useCollectionsState() {
     return true;
   };
 
+  const handleQuickAssign = async (itemId: string, e: FormEvent) => {
+    e.preventDefault();
+    if (!quickName.trim()) return;
+    const ok = await quickAddCollection(itemId, quickName);
+    if (ok) setQuickName("");
+  };
+
   const toggleBookmarkItem = async (item: HistoricalItem) => {
     const savedNow = await toggleSaved(item);
     showToast(savedNow ? `Saved "${item.title}"` : `Removed "${item.title}"`);
   };
 
-  const addEvent = async (e: FormEvent) => {
-    e.preventDefault();
-    const trimmedTitle = evTitle.trim();
-    const trimmedYear = evYear.trim();
-    const y = Number(trimmedYear);
-    if (!trimmedTitle) {
-      setEvError("Please enter what happened.");
-      return;
-    }
-    if (!trimmedYear || !Number.isInteger(y)) {
-      setEvError("Please enter a valid whole year (use negative numbers for BCE, e.g. -44).");
-      return;
-    }
-    setEvError(null);
-    const id = await db.events.add({
-      title: trimmedTitle,
-      year: y,
-      note: evNote.trim() || undefined,
-      createdAt: Date.now(),
-    });
-    setEvTitle("");
-    setEvYear("");
-    setEvNote("");
-    if (typeof id === "number") {
-      setHighlightedEventId(id);
-      window.setTimeout(() => setHighlightedEventId((cur) => (cur === id ? null : cur)), 2500);
-    }
-    showToast(`Added "${trimmedTitle}" to timeline`);
+  // Picker modal helpers
+  const togglePickerItem = (id: string) => {
+    setPickerSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const removeEvent = async (id: number) => {
-    await db.events.delete(id);
-    showToast("Removed event from timeline");
+  const closePicker = useCallback(() => {
+    setPickerSelected([]);
+    setPickerOpen(false);
+  }, []);
+
+  const applyPickerItems = async (collectionId: number) => {
+    if (pickerSelected.length > 0) {
+      await addItemsToCollection(collectionId, pickerSelected);
+    }
+    closePicker();
   };
 
-  // Personal timeline: saved items with a real year (not undated topics) plus user-added events.
-  const timeline: PersonalTimelineEntry[] = [
-    ...saved
-      .filter((r) => r.item.year !== undefined && r.item.dateKind !== "topic")
-      .map((r) => ({
-        key: r.id,
-        year: r.item.year!,
-        title: r.item.title,
-        note: `${r.item.source}${r.item.date ? ` · ${r.item.date}` : ""}`,
-        to: linkFor(r.item, "/collections"),
-        mine: false,
-      })),
-    ...events.map((e) => ({
-      key: `e${e.id}`,
-      year: e.year,
-      title: e.title,
-      note: e.note,
-      mine: true,
-      id: e.id,
-    })),
-  ].sort((a, b) => a.year - b.year);
+  // Escape-key handlers for modals
+  useEffect(() => {
+    if (!pickerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePicker();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [pickerOpen, closePicker]);
+
+  useEffect(() => {
+    if (activeCardId === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveCardId(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [activeCardId]);
 
   return {
     saved,
     collections,
     emptyCollections,
+    visibleCollections,
+    showAllCard,
     shown,
-    timeline,
     tab,
     filter,
     sortBy,
     setSortBy: (collectionsSort: CollectionsSort) => set({ collectionsSort }),
     collectionSearch,
     setCollectionSearch,
-    setTab: (collectionsTab: "saved" | "timeline") => set({ collectionsTab }),
-    setFilter: (collectionsFilter: number | "all") => set({ collectionsFilter }),
+    setTab: (collectionsTab: CollectionsTab) => set({ collectionsTab }),
+    setFilter: (collectionsFilter: CollectionsFilter) => set({ collectionsFilter }),
     name,
     setName: (val: string) => {
       setName(val);
@@ -248,22 +257,23 @@ function useCollectionsState() {
     setManageOpen,
     pickerOpen,
     setPickerOpen,
+    pickerSelected,
+    setPickerSelected,
+    togglePickerItem,
+    closePicker,
+    applyPickerItems,
+    activeCardId,
+    openCardModal: (id: string) => {
+      setQuickName("");
+      setActiveCardId(id);
+    },
+    closeCardModal: () => setActiveCardId(null),
+    quickName,
+    setQuickName,
+    handleQuickAssign,
     toast,
-    evTitle,
-    setEvTitle: (val: string) => {
-      setEvTitle(val);
-      if (evError) setEvError(null);
-    },
-    evYear,
-    setEvYear: (val: string) => {
-      setEvYear(val);
-      if (evError) setEvError(null);
-    },
-    evNote,
-    setEvNote,
-    evError,
-    highlightedEventId,
     setMembership,
+    setAllMemberships,
     addItemsToCollection,
     createCollection,
     renameCollection,
@@ -273,8 +283,6 @@ function useCollectionsState() {
     addCollection,
     quickAddCollection,
     toggleBookmarkItem,
-    addEvent,
-    removeEvent,
   };
 }
 
@@ -290,4 +298,281 @@ export function useCollections() {
   const ctx = useContext(CollectionsContext);
   if (!ctx) throw new Error("useCollections must be used inside CollectionsProvider");
   return ctx;
+}
+
+/** Syncs the active collections tab with `/collections` and `/collections/personal-timeline`. */
+export function useCollectionsFilterRoute() {
+  const { saved, tab, setTab, collectionSearch, setCollectionSearch } = useCollections();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname === "/collections/personal-timeline") {
+      if (tab !== "timeline") setTab("timeline");
+    } else if (location.pathname === "/collections") {
+      if (tab !== "saved") setTab("saved");
+    }
+  }, [location.pathname, tab, setTab]);
+
+  const selectTab = (id: CollectionsTab) => {
+    setTab(id);
+    navigate(id === "timeline" ? "/collections/personal-timeline" : "/collections");
+  };
+
+  return { savedCount: saved.length, tab, selectTab, collectionSearch, setCollectionSearch };
+}
+
+/** Resolves the active folder route (`/collections/:folder`) and its items. */
+export function useCollectionFolder() {
+  const { folder } = useParams<{ folder: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { saved, shown, collections, toast, setPickerOpen } = useCollections();
+  const fromCollections = Boolean((location.state as { fromCollections?: boolean } | null)?.fromCollections);
+
+  const isAll = folder === "all-saved";
+  const decoded = folder ? decodeURIComponent(folder).toLowerCase() : "";
+  const activeCollection = isAll
+    ? undefined
+    : collections.find(
+        (c) =>
+          c.name.trim().toLowerCase().replace(/\s+/g, "-") === decoded ||
+          c.name.trim().toLowerCase() === decoded
+      );
+
+  const folderItems = isAll
+    ? shown
+    : activeCollection
+      ? shown.filter((r) => r.collectionIds.includes(activeCollection.id!))
+      : [];
+
+  const title = isAll ? "All Saved" : activeCollection?.name ?? "Collection";
+
+  const handleBack = (e: React.MouseEvent) => {
+    if (fromCollections) {
+      e.preventDefault();
+      navigate(-1);
+    }
+  };
+
+  return { isAll, activeCollection, folderItems, title, savedCount: saved.length, toast, setPickerOpen, handleBack };
+}
+
+/** Manages state and bulk/row actions for ManageCollectionsModal. */
+export function useManageCollectionsModal() {
+  const {
+    manageOpen,
+    setManageOpen,
+    collections,
+    emptyCollections,
+    saved,
+    createCollection,
+    renameCollection,
+    removeCollection,
+    removeCollections,
+    clearEmptyCollections,
+  } = useCollections();
+
+  const [newName, setNewName] = useState("");
+  const [newError, setNewError] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [draft, setDraft] = useState("");
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+
+  const toggleSelectId = (id: number) => {
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const allSelected = collections.length > 0 && selectedIds.length === collections.length;
+  const toggleSelectAll = () => {
+    setSelectedIds(allSelected ? [] : collections.map((c) => c.id!));
+  };
+
+  const toggleSelectMode = () => {
+    setEditingId(null);
+    setConfirmDeleteId(null);
+    setSelectMode((prev) => !prev);
+    setSelectedIds([]);
+  };
+
+  const handleCreate = async (e: FormEvent) => {
+    e.preventDefault();
+    const res = await createCollection(newName);
+    if (!res.ok) {
+      setNewError(res.error ?? "Could not create collection");
+      return;
+    }
+    setNewError(null);
+    setNewName("");
+  };
+
+  const handleRowRename = async (e: FormEvent, id: number) => {
+    e.preventDefault();
+    if (draft.trim()) {
+      await renameCollection(id, draft.trim());
+    }
+    setEditingId(null);
+  };
+
+  const handleSaveAndClose = async () => {
+    if (editingId !== null && draft.trim()) {
+      await renameCollection(editingId, draft.trim());
+    }
+    setEditingId(null);
+    setConfirmDeleteId(null);
+    setNewError(null);
+    setSelectMode(false);
+    setSelectedIds([]);
+    setManageOpen(false);
+  };
+
+  const handleDiscard = useCallback(() => {
+    setEditingId(null);
+    setConfirmDeleteId(null);
+    setNewError(null);
+    setSelectMode(false);
+    setSelectedIds([]);
+    setManageOpen(false);
+  }, [setManageOpen]);
+
+  const deleteSelected = async () => {
+    await removeCollections(selectedIds);
+    setSelectedIds([]);
+    setSelectMode(false);
+  };
+
+  useEffect(() => {
+    if (!manageOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (editingId !== null) setEditingId(null);
+        else if (confirmDeleteId !== null) setConfirmDeleteId(null);
+        else if (selectMode) {
+          setSelectMode(false);
+          setSelectedIds([]);
+        } else handleDiscard();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [manageOpen, editingId, confirmDeleteId, selectMode, handleDiscard]);
+
+  return {
+    manageOpen,
+    collections,
+    emptyCollections,
+    saved,
+    newName,
+    setNewName: (val: string) => {
+      setNewName(val);
+      if (newError) setNewError(null);
+    },
+    newError,
+    editingId,
+    setEditingId,
+    draft,
+    setDraft,
+    confirmDeleteId,
+    setConfirmDeleteId,
+    selectMode,
+    selectedIds,
+    allSelected,
+    toggleSelectId,
+    toggleSelectAll,
+    toggleSelectMode,
+    handleCreate,
+    handleRowRename,
+    handleSaveAndClose,
+    handleDiscard,
+    deleteSelected,
+    removeCollection,
+    clearEmptyCollections,
+  };
+}
+
+/** Manages state and actions for AddSavedItemsModal. */
+export function useAddSavedItemsModal(collectionId: number) {
+  const { pickerOpen, saved, pickerSelected, setPickerSelected, togglePickerItem, closePicker, applyPickerItems } = useCollections();
+  const available = saved.filter((r) => !r.collectionIds.includes(collectionId));
+
+  return {
+    pickerOpen,
+    available,
+    pickerSelected,
+    togglePickerItem,
+    selectAll: () => setPickerSelected(available.map((r) => r.id)),
+    clearAll: () => setPickerSelected([]),
+    closePicker,
+    applyPickerItems: () => applyPickerItems(collectionId),
+  };
+}
+
+/** Manages card-level state, modal assignment, and routing for CollectionsBentoCard. */
+export function useCollectionsBentoCard(record: import("../lib/db").SavedRecord) {
+  const { item } = record;
+  const { folder } = useParams<{ folder?: string }>();
+  const basePath = folder ? `/collections/${encodeURIComponent(folder)}` : "/collections";
+  const {
+    saved,
+    collections,
+    activeCardId,
+    openCardModal,
+    closeCardModal,
+    quickName,
+    setQuickName,
+    handleQuickAssign,
+    setMembership,
+    setAllMemberships,
+    toggleBookmarkItem,
+  } = useCollections();
+
+  const modalOpen = activeCardId === record.id;
+  const assigned = collections.filter((c) => record.collectionIds.includes(c.id!));
+  const resolvedYear = item.year ?? parseYear(item.description);
+  const eraLabel = item.date ?? (resolvedYear !== undefined ? formatYear(resolvedYear) : undefined);
+
+  return {
+    item,
+    basePath,
+    saved,
+    collections,
+    modalOpen,
+    assigned,
+    eraLabel,
+    openModal: () => openCardModal(record.id),
+    closeModal: closeCardModal,
+    quickName,
+    setQuickName,
+    handleQuickAssign: (e: FormEvent) => handleQuickAssign(record.id, e),
+    setMembership: (collectionId: number, on: boolean) => setMembership(record.id, collectionId, on),
+    selectAll: () => setAllMemberships(record.id, collections.map((c) => c.id!)),
+    clearAll: () => setAllMemberships(record.id, []),
+    toggleBookmarkItem,
+  };
+}
+
+/** Manages folder grid, sorting, creation, and navigation for CollectionsSaved. */
+export function useCollectionsSaved() {
+  const navigate = useNavigate();
+  const c = useCollections();
+
+  return {
+    saved: c.saved,
+    collections: c.collections,
+    visibleCollections: c.visibleCollections,
+    showAllCard: c.showAllCard,
+    shown: c.shown,
+    sortBy: c.sortBy,
+    setSortBy: c.setSortBy,
+    name: c.name,
+    setName: c.setName,
+    nameError: c.nameError,
+    addCollection: c.addCollection,
+    openManage: () => c.setManageOpen(true),
+    collectionSearch: c.collectionSearch,
+    openAllSaved: () => navigate("/collections/all-saved", { state: { fromCollections: true } }),
+    openCollection: (name: string) => navigate(`/collections/${toFolderSlug(name)}`, { state: { fromCollections: true } }),
+  };
 }
