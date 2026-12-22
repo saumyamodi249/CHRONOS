@@ -50,7 +50,8 @@ export async function fetchMet(o: { q: string; page?: number; from?: number; to?
     .map((r) => metToItem(r.value))
     .filter((i) => i.imageUrl);
   cacheItems(items);
-  return { items, total: ids.length, hasMore: page * perPage < ids.length };
+  const hasMore = page * perPage < ids.length;
+  return { items, total: hasMore ? ids.length : page === 1 ? items.length : undefined, hasMore };
 }
 
 export async function fetchEuropeana(o: { q: string; page?: number; from?: number; to?: number; perPage?: number }): Promise<SourceResult> {
@@ -64,7 +65,7 @@ export async function fetchCommons(q: string, limit = 24, from?: number, to?: nu
   const hasRange = from !== undefined || to !== undefined;
   const pageSize = hasRange ? 50 : limit;
   const offset = (page - 1) * pageSize;
-  const { files, hasMore } = await searchCommons(q, pageSize, offset);
+  const { files, hasMore, total } = await searchCommons(q, pageSize, offset);
   const items = filterByYear(cacheItems(files.map(commonsToItem).filter(nonNull)), from, to);
-  return { items, total: items.length, hasMore };
+  return { items, total: hasRange || (!hasMore && page === 1) ? items.length : (total ?? items.length), hasMore };
 }

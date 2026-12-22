@@ -23,7 +23,7 @@ export const useOnThisDay = () => {
     queryKey: ["on-this-day", month, day],
     queryFn: async () => {
       const events = await getOnThisDay(month, day);
-      const items = events.filter((e) => e.pages?.length).map(onThisDayToItem);
+      const items = events.filter((e) => e.pages?.length).map((e) => onThisDayToItem(e, month, day));
       const withImages = items.filter((i) => Boolean(i.imageUrl));
       return cacheItems(withImages.length >= 8 ? withImages : items);
     },
@@ -72,15 +72,20 @@ export const useGeoArticles = (center: { lat: number; lon: number } | null, radi
     queryKey: ["geo", center?.lat, center?.lon, radius],
     queryFn: async () => {
       const { lat, lon } = center!;
-      const d = 0.09; // ~10 km offset to cover the full city/district radius in one view
-      const pts = [
-        [lat, lon],
-        [lat + d, lon],
-        [lat - d, lon],
-        [lat, lon + d],
-        [lat, lon - d],
+      const d1 = 0.18; // ~20 km offset (N/S/E/W)
+      const d2 = 0.36; // ~40 km offset (NE/NW/SE/SW) covering a 50 km radius
+      const pts: [number, number, number][] = [
+        [lat, lon, 25],
+        [lat + d1, lon, 15],
+        [lat - d1, lon, 15],
+        [lat, lon + d1, 15],
+        [lat, lon - d1, 15],
+        [lat + d2, lon + d2, 12],
+        [lat + d2, lon - d2, 12],
+        [lat - d2, lon + d2, 12],
+        [lat - d2, lon - d2, 12],
       ];
-      const settled = await Promise.allSettled(pts.map(([la, lo]) => geoSearchWikipedia(la, lo, radius)));
+      const settled = await Promise.allSettled(pts.map(([la, lo, lim]) => geoSearchWikipedia(la, lo, radius, lim)));
       const seen = new Set<string>();
       const all = [];
       for (const r of settled) {
@@ -97,6 +102,7 @@ export const useGeoArticles = (center: { lat: number; lon: number } | null, radi
     },
     enabled: !!center,
     staleTime: DAY,
+    retry: 1,
   });
 
 export const useItem = (id?: string) =>

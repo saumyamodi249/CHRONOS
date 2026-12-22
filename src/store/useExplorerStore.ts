@@ -3,7 +3,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { GeoPlace } from "../services/api/nominatim";
 import type { ArchiveSource } from "../types/archive";
 import type { DiscoverTab } from "../types/discover";
-import type { CollectionsFilter, CollectionsSort, CollectionsTab } from "../types/collections";
+import type { CollectionsTab } from "../types/collections";
+import type { CollectionsFilter, CollectionsSort } from "../types/collectionsSaved";
 import type { MapMode, WorldCenter } from "../types/world-through-time";
 
 interface ExplorerState {
@@ -42,7 +43,7 @@ export const useExplorerStore = create<ExplorerState>()(
       periodId: "",
       topicId: "",
       discoverTab: "all",
-      archiveSource: "loc",
+      archiveSource: "all",
       archiveQ: "Taj Mahal",
       archiveFrom: "",
       archiveTo: "",

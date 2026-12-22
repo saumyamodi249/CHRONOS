@@ -38,10 +38,19 @@ export function wikiSummaryToItem(s: WikiSummary): HistoricalItem {
 }
 
 /** Wikipedia "On this day" entries are real dated events, so they get dateKind "event". */
-export function onThisDayToItem(e: OnThisDayEvent): HistoricalItem {
+export function onThisDayToItem(e: OnThisDayEvent, month?: number, day?: number): HistoricalItem {
   const page = e.pages?.[0];
   const imgPage = e.pages?.find((p) => p.thumbnail?.source);
   const title = page?.normalizedtitle ?? page?.title ?? e.text;
+  const dayMonth =
+    month && day
+      ? new Date(Date.UTC(2000, month - 1, day)).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          timeZone: "UTC",
+        })
+      : undefined;
+  const yearLabel = e.year < 0 ? `${-e.year} BCE` : String(e.year);
   return {
     id: `wiki:${page?.title ?? e.text}`,
     title: e.text,
@@ -51,7 +60,7 @@ export function onThisDayToItem(e: OnThisDayEvent): HistoricalItem {
     source: "Wikipedia · On this day",
     sourceId: "wikipedia",
     sourceUrl: page?.content_urls?.desktop.page ?? wikiUrl(title),
-    date: e.year < 0 ? `${-e.year} BCE` : String(e.year),
+    date: dayMonth ? `${dayMonth} ${yearLabel}` : yearLabel,
     year: e.year,
     dateKind: "event",
     license: WIKI_LICENSE,

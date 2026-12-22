@@ -6,6 +6,7 @@ export interface SavedRecord {
   item: HistoricalItem;
   savedAt: number;
   collectionIds: number[];
+  savedFrom?: string;
 }
 export interface CollectionRecord {
   id?: number;
@@ -38,12 +39,12 @@ class ChronosDB extends Dexie {
 
 export const db = new ChronosDB();
 
-export async function toggleSaved(item: HistoricalItem): Promise<boolean> {
+export async function toggleSaved(item: HistoricalItem, savedFrom?: string): Promise<boolean> {
   const existing = await db.saved.get(item.id);
   if (existing) {
     await db.saved.delete(item.id);
     return false;
   }
-  await db.saved.put({ id: item.id, item, savedAt: Date.now(), collectionIds: [] });
+  await db.saved.put({ id: item.id, item, savedAt: Date.now(), collectionIds: [], savedFrom });
   return true;
 }
