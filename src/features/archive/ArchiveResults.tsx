@@ -7,7 +7,18 @@ import { EUROPEANA_KEY } from "../../services/api/europeana";
 import ArchivePagination from "./ArchivePagination";
 
 export default function ArchiveResults() {
-  const { source, page, setPage, active } = useArchiveContext();
+  const { source, q, page, totalPages, setPage, active } = useArchiveContext();
+
+  if (!q.trim()) {
+    return (
+      <div className="pt-8">
+        <EmptyState
+          title="Search the archive"
+          hint="Try a place, monument, or subject like “Taj Mahal” or “Rome”."
+        />
+      </div>
+    );
+  }
 
   if (source === "europeana" && !EUROPEANA_KEY) {
     return (
@@ -27,14 +38,25 @@ export default function ArchiveResults() {
       ) : active.error ? (
         <ErrorState error={active.error} onRetry={() => active.refetch()} />
       ) : (active.data?.items.length ?? 0) === 0 ? (
-        <EmptyState
-          title="No records with images found"
-          hint="Try a simpler word, remove the year range, or switch source."
-        />
+        <>
+          <EmptyState
+            title="No records with images found"
+            hint="Try a simpler word, remove the year range, or switch source."
+          />
+          {page > 1 && (
+            <ArchivePagination page={page} totalPages={totalPages} onPage={setPage} hasMore={false} />
+          )}
+        </>
       ) : (
         <>
           <ItemGrid items={active.data!.items} />
-          <ArchivePagination page={page} onPage={setPage} hasMore={active.data!.hasMore} total={active.data!.total} />
+          <ArchivePagination
+            page={page}
+            totalPages={totalPages}
+            onPage={setPage}
+            hasMore={active.data!.hasMore}
+            total={!active.data!.hasMore && page === 1 ? active.data!.items.length : active.data!.total}
+          />
         </>
       )}
     </div>
