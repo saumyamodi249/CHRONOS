@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { LiaLongArrowAltLeftSolid } from "react-icons/lia";
-import { useCollectionFolder } from "../../../../hooks/collections";
+import { useCollectionFolder } from "../../../../hooks/collectionsSaved";
 
 export default function CardDetailHeader() {
   const f = useCollectionFolder();

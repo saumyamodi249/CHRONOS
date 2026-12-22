@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { LuBookmark, LuPlus } from "react-icons/lu";
 import SafeImage from "../../../../components/common/SafeImage";
 import { linkFor } from "../../../../components/cards/ItemCard";
-import { useCollectionsBentoCard } from "../../../../hooks/collections";
-import type { CollectionsBentoCardProps } from "../../../../types/collections";
+import { useCollectionsBentoCard } from "../../../../hooks/collectionsSaved";
+import type { CollectionsBentoCardProps } from "../../../../types/collectionsSaved";
 import PlusCollection from "./PlusCollection";
 
 export default function CardDetail({ record }: CollectionsBentoCardProps) {
@@ -30,7 +30,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
         {/* Top Floating Controls */}
         <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-10 flex items-start justify-between gap-2">
           {b.eraLabel ? (
-            <div className="pointer-events-auto font-serif text-2xl font-semibold tabular-nums text-[var(--theme-gold-soft)] drop-shadow">
+            <div className="pointer-events-auto font-serif text-xl font-semibold leading-tight tabular-nums text-[var(--theme-gold-soft)] drop-shadow sm:text-2xl">
               {b.eraLabel}
             </div>
           ) : (
@@ -42,10 +42,14 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              void b.toggleBookmarkItem(item);
+              void b.removeCard();
             }}
-            aria-label={`Remove ${item.title} from saved items`}
-            title="Remove from saved"
+            aria-label={
+              b.activeCollection
+                ? `Remove ${item.title} from ${b.activeCollection.name}`
+                : `Remove ${item.title} from saved items`
+            }
+            title={b.activeCollection ? `Remove from ${b.activeCollection.name}` : "Remove from saved"}
             className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-[var(--theme-gold)]/45 bg-[var(--theme-bar-bg)] text-[var(--theme-gold)] backdrop-blur-md transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-on-gold)]"
           >
             <LuBookmark size={14} className="fill-current" />
@@ -60,7 +64,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
             className="pointer-events-auto block"
           >
             <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--theme-gold)]">
-              {item.type}
+              {b.originLabel} · {b.badgeLabel}
             </div>
             <h3 className="mt-1 line-clamp-2 font-serif text-2xl font-medium leading-tight text-[var(--theme-ink)] transition group-hover:text-[var(--theme-gold-soft)]">
               {item.title}

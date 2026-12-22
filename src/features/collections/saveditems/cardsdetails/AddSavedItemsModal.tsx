@@ -1,7 +1,8 @@
+import { createPortal } from "react-dom";
 import { LuCheck, LuPlus, LuX } from "react-icons/lu";
 import SafeImage from "../../../../components/common/SafeImage";
-import { useAddSavedItemsModal } from "../../../../hooks/collections";
-import type { AddSavedItemsModalProps } from "../../../../types/collections";
+import { useAddSavedItemsModal } from "../../../../hooks/collectionsSaved";
+import type { AddSavedItemsModalProps } from "../../../../types/collectionsSaved";
 import ClearAll from "./ClearAll";
 import SelectAll from "./SelectAll";
 
@@ -10,7 +11,7 @@ export default function AddSavedItemsModal({ collectionId, collectionName }: Add
 
   if (!p.pickerOpen) return null;
 
-  return (
+  return createPortal(
     <div
       onClick={p.closePicker}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--theme-bar-bg)] p-4 backdrop-blur-sm"
@@ -110,6 +111,7 @@ export default function AddSavedItemsModal({ collectionId, collectionName }: Add
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

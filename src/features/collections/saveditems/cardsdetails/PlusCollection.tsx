@@ -1,7 +1,9 @@
 import { createPortal } from "react-dom";
 import { LuCheck, LuX } from "react-icons/lu";
-import { useCollectionsBentoCard } from "../../../../hooks/collections";
-import type { CollectionsBentoCardProps } from "../../../../types/collections";
+import { useCollectionsBentoCard } from "../../../../hooks/collectionsSaved";
+import type { CollectionsBentoCardProps } from "../../../../types/collectionsSaved";
+import ClearAll from "./ClearAll";
+import SelectAll from "./SelectAll";
 
 export default function PlusCollection({ record }: CollectionsBentoCardProps) {
   const b = useCollectionsBentoCard(record);
@@ -41,22 +43,8 @@ export default function PlusCollection({ record }: CollectionsBentoCardProps) {
 
         {b.collections.length > 0 && (
           <div className="flex items-center justify-between border-b border-[var(--theme-border-subtle)] bg-[var(--theme-bg)]/40 px-5 py-2">
-            <button
-              type="button"
-              disabled={b.assigned.length === b.collections.length}
-              onClick={() => void b.selectAll()}
-              className="text-xs font-medium text-[var(--theme-gold-soft)] transition hover:text-[var(--theme-gold)] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              Select all
-            </button>
-            <button
-              type="button"
-              disabled={b.assigned.length === 0}
-              onClick={() => void b.clearAll()}
-              className="text-xs font-medium text-[var(--theme-muted)] transition hover:text-[var(--theme-danger-text)] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              Clear all
-            </button>
+            <SelectAll disabled={b.assigned.length === b.collections.length} onClick={() => void b.selectAll()} />
+            <ClearAll disabled={b.assigned.length === 0} onClick={() => void b.clearAll()} />
           </div>
         )}
 

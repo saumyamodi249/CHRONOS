@@ -1,6 +1,6 @@
 import { LuPlus } from "react-icons/lu";
 import EmptyState from "../../../../components/common/EmptyState";
-import { useCollectionFolder } from "../../../../hooks/collections";
+import { useCollectionFolder } from "../../../../hooks/collectionsSaved";
 import AddSavedItemsModal from "./AddSavedItemsModal";
 import CardDetail from "./CardDetail";
 
