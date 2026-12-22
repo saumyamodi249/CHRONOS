@@ -35,7 +35,7 @@ export default function TimelineToolbar() {
               className={`flex items-center justify-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition ${
                 active
                   ? "border-[#C8A96E]/55 bg-[rgba(200,169,110,0.13)] text-[#D8B979] shadow-[0_0_20px_rgba(200,169,110,0.16)]"
-                  : "border-transparent text-[var(--theme-muted)] hover:bg-white/[0.03] hover:text-[var(--theme-ink)]"
+                  : "border-transparent text-muted hover:bg-white/[0.03] hover:text-ink"
               }`}
             >
               <Icon size={16} className="shrink-0" />

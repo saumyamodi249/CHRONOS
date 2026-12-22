@@ -27,7 +27,7 @@ export default function Card({ children }: { children: ReactNode }) {
             {entry.badge}
           </div>
 
-          <div className="text-xs tabular-nums text-[var(--theme-muted)]">
+          <div className="text-xs tabular-nums text-muted">
             {t.selectedIndex + 1} / {t.entries.length}
           </div>
         </div>

@@ -12,11 +12,11 @@ export default function CardDetail() {
       <div className="shrink-0 font-serif text-3xl font-semibold tabular-nums text-[#D8B979] sm:text-4xl">
         {formatTimelineYear(entry.year)}
       </div>
-      <h3 className="mt-2 shrink-0 font-serif text-2xl font-medium leading-snug text-[var(--theme-ink)] sm:text-3xl">
+      <h3 className="mt-2 shrink-0 font-serif text-2xl font-medium leading-snug text-ink sm:text-3xl">
         {entry.title}
       </h3>
       {entry.note && (
-        <p className="mt-3 min-h-0 flex-1 max-w-3xl overflow-y-auto pr-1 text-sm leading-relaxed text-[var(--theme-muted)]">
+        <p className="mt-3 min-h-0 flex-1 max-w-3xl overflow-y-auto pr-1 text-sm leading-relaxed text-muted">
           {entry.note}
         </p>
       )}

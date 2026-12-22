@@ -2,7 +2,7 @@ import SelectMenu from "../../components/common/SelectMenu";
 import { PERIODS, TOPICS } from "../../data/discover";
 import { useDiscoverContext } from "../../hooks/discover";
 
-const field = "h-10 rounded-[10px] border border-[var(--theme-border)] px-3 text-sm outline-none focus:border-[var(--theme-gold)]/60 md:h-11 lg:h-12";
+const field = "h-10 rounded-[10px] border border-[var(--theme-border)] px-3 text-sm outline-none focus:border-gold/60 md:h-11 lg:h-12";
 
 export default function DiscoverFilter() {
   const { place, setPlace, free, setFree, periodId, topicId, update, submit } = useDiscoverContext();
@@ -27,17 +27,17 @@ export default function DiscoverFilter() {
         value={periodId}
         onChange={(v) => update({ period: v })}
         ariaLabel="Period"
-        className={`${field} bg-[var(--theme-card-bg)]`}
+        className={`${field} bg-card`}
         options={[{ value: "", label: "Any time" }, ...PERIODS.map((p) => ({ value: p.id, label: p.label }))]}
       />
       <SelectMenu
         value={topicId}
         onChange={(v) => update({ topic: v })}
         ariaLabel="Topic"
-        className={`${field} bg-[var(--theme-card-bg)]`}
+        className={`${field} bg-card`}
         options={[{ value: "", label: "Any topic" }, ...TOPICS.map((t) => ({ value: t.id, label: t.label }))]}
       />
-      <button className="h-10 rounded-[10px] bg-[var(--theme-gold)] px-6 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)] md:col-span-2 md:h-11 lg:col-span-1 lg:h-12 lg:px-8">
+      <button className="h-10 rounded-[10px] bg-gold px-6 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-gold-soft md:col-span-2 md:h-11 lg:col-span-1 lg:h-12 lg:px-8">
         Discover
       </button>
     </form>

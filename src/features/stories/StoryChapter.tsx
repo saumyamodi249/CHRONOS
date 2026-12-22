@@ -24,14 +24,14 @@ export default function StoryChapter({ ch, index }: { ch: StoryChapterType; inde
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="label text-[var(--theme-gold)]">Chapter {index + 1}</p>
-        <h2 className="mt-1.5 font-serif text-2xl font-medium text-[var(--theme-ink)] md:mt-2 md:text-3xl lg:text-4xl">
+        <p className="label text-gold">Chapter {index + 1}</p>
+        <h2 className="mt-1.5 font-serif text-2xl font-medium text-ink md:mt-2 md:text-3xl lg:text-4xl">
           {ch.heading}
         </h2>
         {isLoading ? (
           <Spinner />
         ) : error || !data ? (
-          <p className="mt-4 text-sm text-[var(--theme-muted)]">This chapter could not be loaded.</p>
+          <p className="mt-4 text-sm text-muted">This chapter could not be loaded.</p>
         ) : (
           <>
             <p className="mt-3 font-serif text-base leading-relaxed text-[var(--theme-ink-soft)] md:mt-4 md:text-lg lg:mt-5 lg:text-xl">
@@ -40,7 +40,7 @@ export default function StoryChapter({ ch, index }: { ch: StoryChapterType; inde
             <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium md:mt-6 md:gap-4">
               <Link
                 to={articlePath}
-                className="rounded-[10px] border border-[var(--theme-gold)]/50 px-4 py-2.5 text-[var(--theme-gold-soft)] hover:bg-[var(--theme-gold)] hover:text-[var(--theme-bg)]"
+                className="rounded-[10px] border border-gold/50 px-4 py-2.5 text-gold-soft hover:bg-gold hover:text-bg"
               >
                 Read the article
               </Link>
@@ -49,7 +49,7 @@ export default function StoryChapter({ ch, index }: { ch: StoryChapterType; inde
                 target="_blank"
                 rel="noopener noreferrer"
                 referrerPolicy="no-referrer"
-                className="flex items-center gap-1 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)]"
+                className="flex items-center gap-1 text-muted hover:text-gold-soft"
               >
                 Wikipedia <LuExternalLink size={12} />
               </a>

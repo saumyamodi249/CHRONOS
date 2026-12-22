@@ -2,7 +2,7 @@ import { LuChevronLeft, LuChevronRight, LuZoomIn, LuZoomOut } from "react-icons/
 import { TIMELINE_AXIS_Y, TIMELINE_HEIGHT } from "../../utils/timeline";
 import { useTimelineChart } from "../../hooks/timelinechart";
 
-const iconBtn = "rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold)]";
+const iconBtn = "rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-gold";
 
 export default function TimelineChart() {
   const { canvasRef, totalCount, labelledCount, spanLabel, ticks, pins, selectEvent, shift, startHoldShift, stopHoldShift, zoomBy } =
@@ -20,9 +20,9 @@ export default function TimelineChart() {
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--theme-border-subtle)] px-4 py-3 text-xs text-[var(--theme-muted)]">
-          <div>{spanLabel} · {labelledCount} of {totalCount} events labelled</div>
+      <div className="relative overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--theme-border-subtle)] px-4 py-3 text-xs text-muted">
+          <div>{spanLabel} Â· {labelledCount} of {totalCount} events labelled</div>
           <div className="flex items-center gap-1">
             {shiftControls.map(({ label, Icon, dir }) => (
               <button
@@ -59,12 +59,12 @@ export default function TimelineChart() {
           role="group"
           aria-label="Interactive timeline of historical events"
         >
-          <div className="absolute inset-x-0 h-px bg-[var(--theme-gold)]/45" style={{ top: TIMELINE_AXIS_Y }} />
+          <div className="absolute inset-x-0 h-px bg-gold/45" style={{ top: TIMELINE_AXIS_Y }} />
 
           {ticks.map((t) => (
             <div key={t.year} className="pointer-events-none absolute" style={{ left: t.x, top: TIMELINE_AXIS_Y }}>
               <div className="h-2 w-px bg-white/25" />
-              <div className="mt-1.5 -translate-x-1/2 whitespace-nowrap text-[11px] text-[var(--theme-muted)]">{t.label}</div>
+              <div className="mt-1.5 -translate-x-1/2 whitespace-nowrap text-[11px] text-muted">{t.label}</div>
             </div>
           ))}
 
@@ -79,9 +79,9 @@ export default function TimelineChart() {
               );
             }
 
-            const dotClass = pin.active ? "h-3.5 w-3.5 bg-[var(--theme-gold)]" : "h-2.5 w-2.5 bg-[var(--theme-card-bg)]";
-            const stemClass = pin.active ? "bg-[var(--theme-gold)]" : "bg-[var(--theme-gold)]/30";
-            const titleClass = pin.active ? "text-[var(--theme-ink)]" : "text-[var(--theme-ink-soft)]";
+            const dotClass = pin.active ? "h-3.5 w-3.5 bg-gold" : "h-2.5 w-2.5 bg-card";
+            const stemClass = pin.active ? "bg-gold" : "bg-gold/30";
+            const titleClass = pin.active ? "text-ink" : "text-[var(--theme-ink-soft)]";
 
             return (
               <button
@@ -93,10 +93,10 @@ export default function TimelineChart() {
                 style={{ left: pin.x, top: pin.y }}
               >
                 <div className={`absolute left-0 top-0 w-px ${stemClass}`} style={{ height: TIMELINE_AXIS_Y - pin.y }} />
-                <div className={`absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--theme-gold)] ${dotClass}`} />
+                <div className={`absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold ${dotClass}`} />
                 <div className="-mt-3.5 pl-3">
                   <p className={`whitespace-nowrap font-serif text-[13px] font-semibold leading-tight ${titleClass}`}>{pin.title}</p>
-                  <p className="whitespace-nowrap text-[10px] leading-tight text-[var(--theme-muted)]">{pin.yearText}</p>
+                  <p className="whitespace-nowrap text-[10px] leading-tight text-muted">{pin.yearText}</p>
                 </div>
               </button>
             );
@@ -104,7 +104,7 @@ export default function TimelineChart() {
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-[var(--theme-faint)]">
+      <p className="mt-3 text-xs text-faint">
         Explore the defining events, revolutions, discoveries, and milestones that have shaped human history across centuries. Select any event to uncover its story and historical significance.
       </p>
     </>

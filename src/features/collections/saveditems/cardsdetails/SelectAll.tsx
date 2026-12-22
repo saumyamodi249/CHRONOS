@@ -4,7 +4,7 @@ export default function SelectAll({ disabled, onClick }: { disabled: boolean; on
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="text-xs font-medium text-[var(--theme-gold-soft)] transition hover:text-[var(--theme-gold)] disabled:cursor-not-allowed disabled:opacity-40"
+      className="text-xs font-medium text-gold-soft transition hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
     >
       Select all
     </button>

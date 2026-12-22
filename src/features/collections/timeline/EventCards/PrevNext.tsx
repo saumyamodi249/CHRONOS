@@ -9,7 +9,7 @@ export default function PrevNext() {
       <button
         type="button"
         onClick={() => t.stepDeck(-1)}
-        className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0C0C0F] px-3.5 text-xs font-medium text-[var(--theme-ink)] transition hover:border-[#C8A96E]/45 hover:text-[#D8B979]"
+        className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0C0C0F] px-3.5 text-xs font-medium text-ink transition hover:border-[#C8A96E]/45 hover:text-[#D8B979]"
       >
         <LuArrowLeft size={14} />
         <div>Earlier</div>

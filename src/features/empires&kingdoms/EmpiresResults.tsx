@@ -14,8 +14,8 @@ export default function EmpiresResults() {
             to={`/empires-and-kingdoms/article/${titleToSlug(e.title)}`}
             height="h-[320px]"
           />
-          <p className="label mt-3 text-[var(--theme-gold)]">
-            {e.region} · {e.span}
+          <p className="label mt-3 text-gold">
+            {e.region} Â· {e.span}
           </p>
         </div>
       ))}

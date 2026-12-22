@@ -19,11 +19,11 @@ export default function TimelineCardDetail() {
         </div>
       </div>
 
-      <h3 className="mt-4 shrink-0 font-serif text-2xl font-medium leading-snug text-[var(--theme-ink)] sm:text-3xl">
+      <h3 className="mt-4 shrink-0 font-serif text-2xl font-medium leading-snug text-ink sm:text-3xl">
         {selected.title}
       </h3>
       {selected.note && (
-        <p className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1 text-sm leading-relaxed text-[var(--theme-muted)]">
+        <p className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1 text-sm leading-relaxed text-muted">
           {selected.note}
         </p>
       )}

@@ -17,7 +17,7 @@ export default function SafeImage({ src, fallbackSrc, alt, className = "", eager
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center border border-[var(--theme-border-subtle)] bg-[var(--theme-surface-bg)] text-[var(--theme-gold)]/35 ${className}`}
+        className={`flex items-center justify-center border border-[var(--theme-border-subtle)] bg-surface text-gold/35 ${className}`}
       >
         <LuLandmark size={20} strokeWidth={1.4} />
       </div>

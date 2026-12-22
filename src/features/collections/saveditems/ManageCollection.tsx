@@ -12,9 +12,9 @@ export default function ManageCollection() {
       <button
         type="button"
         onClick={() => setManageOpen(true)}
-        className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-card-bg)] px-3 text-xs font-medium text-[var(--theme-ink)] transition hover:border-[var(--theme-gold)]/45 hover:text-[var(--theme-gold-soft)] lg:px-4"
+        className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[10px] border border-[var(--theme-border)] bg-card px-3 text-xs font-medium text-ink transition hover:border-gold/45 hover:text-gold-soft lg:px-4"
       >
-        <LuSlidersHorizontal size={13} className="text-[var(--theme-gold)]" />
+        <LuSlidersHorizontal size={13} className="text-gold" />
         <div>Manage</div>
       </button>
 
@@ -25,13 +25,13 @@ export default function ManageCollection() {
               role="dialog"
               aria-modal="true"
               aria-label="Manage collections"
-              className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--theme-border-strong)] bg-[var(--theme-card-bg)] shadow-2xl"
+              className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--theme-border-strong)] bg-card shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-[var(--theme-border-subtle)] px-5 py-4">
                 <div className="flex items-center gap-2.5">
-                  <h2 className="font-serif text-xl font-medium text-[var(--theme-ink)]">Manage collections</h2>
-                  <div className="rounded-full border border-[var(--theme-gold)]/30 bg-[var(--theme-gold)]/10 px-2 py-0.5 text-[11px] font-medium tabular-nums text-[var(--theme-gold-soft)]">
+                  <h2 className="font-serif text-xl font-medium text-ink">Manage collections</h2>
+                  <div className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[11px] font-medium tabular-nums text-gold-soft">
                     {m.collections.length}
                   </div>
                 </div>
@@ -42,8 +42,8 @@ export default function ManageCollection() {
                       onClick={m.toggleSelectMode}
                       className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                         m.selectMode
-                          ? "border-[var(--theme-gold)] bg-[var(--theme-gold)]/15 text-[var(--theme-gold-soft)]"
-                          : "border-[var(--theme-border)] text-[var(--theme-muted)] hover:border-[var(--theme-gold)]/50 hover:text-[var(--theme-ink)]"
+                          ? "border-gold bg-gold/15 text-gold-soft"
+                          : "border-[var(--theme-border)] text-muted hover:border-gold/50 hover:text-ink"
                       }`}
                     >
                       {m.selectMode ? "Cancel" : "Select"}
@@ -53,7 +53,7 @@ export default function ManageCollection() {
                     type="button"
                     onClick={m.handleDiscard}
                     aria-label="Close modal"
-                    className="rounded-lg p-1.5 text-[var(--theme-muted)] transition hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
+                    className="rounded-lg p-1.5 text-muted transition hover:bg-[var(--theme-hover-fill)] hover:text-ink"
                   >
                     <LuX size={16} />
                   </button>
@@ -62,17 +62,17 @@ export default function ManageCollection() {
 
               {/* Top Bar: Creator Bar or Select-All Bar (same height so modal never resizes) */}
               {m.selectMode && m.collections.length > 0 ? (
-                <div className="border-b border-[var(--theme-border-subtle)] bg-[var(--theme-bg)]/40 px-5 py-3.5">
+                <div className="border-b border-[var(--theme-border-subtle)] bg-bg/40 px-5 py-3.5">
                   <div className="flex h-9 items-center justify-between">
                     <button
                       type="button"
                       onClick={m.toggleSelectAll}
-                      className="flex items-center gap-2.5 text-xs font-medium text-[var(--theme-ink)] transition hover:text-[var(--theme-gold-soft)]"
+                      className="flex items-center gap-2.5 text-xs font-medium text-ink transition hover:text-gold-soft"
                     >
                       <div
                         className={`flex h-4 w-4 items-center justify-center rounded-[4px] border transition ${
                           m.allSelected
-                            ? "border-[var(--theme-gold)] bg-[var(--theme-gold)] text-[var(--theme-on-gold)]"
+                            ? "border-gold bg-gold text-[var(--theme-on-gold)]"
                             : "border-[var(--theme-border-strong)] bg-transparent"
                         }`}
                       >
@@ -80,7 +80,7 @@ export default function ManageCollection() {
                       </div>
                       <div>{m.allSelected ? "Deselect all" : "Select all"}</div>
                     </button>
-                    <div className="text-[11px] tabular-nums text-[var(--theme-muted)]">
+                    <div className="text-[11px] tabular-nums text-muted">
                       {m.selectedIds.length} selected
                     </div>
                   </div>
@@ -93,11 +93,11 @@ export default function ManageCollection() {
                       onChange={(e) => m.setNewName(e.target.value)}
                       placeholder="New collection name..."
                       aria-label="New collection name"
-                      className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-bg)] px-3 text-xs text-[var(--theme-ink)] placeholder:text-[var(--theme-muted)] outline-none focus:border-[var(--theme-gold)]/60"
+                      className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--theme-border)] bg-bg px-3 text-xs text-ink placeholder:text-muted outline-none focus:border-gold/60"
                     />
                     <button
                       type="submit"
-                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--theme-gold)] px-3 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)]"
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-gold px-3 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-gold-soft"
                     >
                       <LuFolderPlus size={13} />
                       <div>Add</div>
@@ -110,7 +110,7 @@ export default function ManageCollection() {
               {/* Collection List */}
               <div className="max-h-72 space-y-2 overflow-y-auto px-5 py-3.5">
                 {m.collections.length === 0 ? (
-                  <div className="py-6 text-center text-xs text-[var(--theme-muted)]">
+                  <div className="py-6 text-center text-xs text-muted">
                     No collections yet. Create one above.
                   </div>
                 ) : (
@@ -128,22 +128,22 @@ export default function ManageCollection() {
                           onClick={() => m.toggleSelectId(c.id!)}
                           className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition ${
                             isSelected
-                              ? "border-[var(--theme-gold)]/55 bg-[var(--theme-gold)]/10"
-                              : "border-[var(--theme-border-subtle)] bg-[var(--theme-surface-bg)] hover:border-[var(--theme-border)]"
+                              ? "border-gold/55 bg-gold/10"
+                              : "border-[var(--theme-border-subtle)] bg-surface hover:border-[var(--theme-border)]"
                           }`}
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-2.5">
                             <div
                               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition ${
                                 isSelected
-                                  ? "border-[var(--theme-gold)] bg-[var(--theme-gold)] text-[var(--theme-on-gold)]"
+                                  ? "border-gold bg-gold text-[var(--theme-on-gold)]"
                                   : "border-[var(--theme-border-strong)] bg-transparent"
                               }`}
                             >
                               {isSelected && <LuCheck size={11} strokeWidth={3} />}
                             </div>
-                            <div className="truncate text-xs font-medium text-[var(--theme-ink)]">{c.name}</div>
-                            <div className="rounded-full bg-[var(--theme-hover-fill)] px-2 py-0.5 text-[11px] tabular-nums text-[var(--theme-muted)]">
+                            <div className="truncate text-xs font-medium text-ink">{c.name}</div>
+                            <div className="rounded-full bg-[var(--theme-hover-fill)] px-2 py-0.5 text-[11px] tabular-nums text-muted">
                               {count}
                             </div>
                           </div>
@@ -158,7 +158,7 @@ export default function ManageCollection() {
                           className="flex items-center justify-between gap-3 rounded-xl border border-[var(--theme-danger-border)] bg-[var(--theme-danger-bg)] px-3.5 py-2.5"
                         >
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-xs font-semibold text-[var(--theme-ink)]">Delete &ldquo;{c.name}&rdquo;?</div>
+                            <div className="truncate text-xs font-semibold text-ink">Delete &ldquo;{c.name}&rdquo;?</div>
                             <div className="mt-0.5 text-[11px] text-[var(--theme-danger-text)]">Saved items stay safe in All.</div>
                           </div>
                           <div className="flex shrink-0 items-center gap-1.5">
@@ -175,7 +175,7 @@ export default function ManageCollection() {
                             <button
                               type="button"
                               onClick={() => m.setConfirmDeleteId(null)}
-                              className="rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface-bg)] px-3 py-1.5 text-xs font-medium text-[var(--theme-ink-soft)] transition hover:text-[var(--theme-ink)]"
+                              className="rounded-lg border border-[var(--theme-border)] bg-surface px-3 py-1.5 text-xs font-medium text-[var(--theme-ink-soft)] transition hover:text-ink"
                             >
                               Cancel
                             </button>
@@ -189,7 +189,7 @@ export default function ManageCollection() {
                         <form
                           key={c.id}
                           onSubmit={(e) => void m.handleRowRename(e, c.id!)}
-                          className="flex items-center gap-2 rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-surface-bg)] p-2"
+                          className="flex items-center gap-2 rounded-xl border border-[var(--theme-border-subtle)] bg-surface p-2"
                         >
                           <input
                             value={m.draft}
@@ -202,18 +202,18 @@ export default function ManageCollection() {
                             }}
                             autoFocus
                             aria-label={`Rename ${c.name}`}
-                            className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--theme-gold)]/55 bg-[var(--theme-bg)] px-3 text-xs text-[var(--theme-ink)] outline-none"
+                            className="h-9 min-w-0 flex-1 rounded-lg border border-gold/55 bg-bg px-3 text-xs text-ink outline-none"
                           />
                           <button
                             type="submit"
-                            className="h-9 shrink-0 rounded-lg bg-[var(--theme-gold)] px-3.5 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)]"
+                            className="h-9 shrink-0 rounded-lg bg-gold px-3.5 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-gold-soft"
                           >
                             Save
                           </button>
                           <button
                             type="button"
                             onClick={() => m.setEditingId(null)}
-                            className="h-9 shrink-0 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-card-bg)] px-3 text-xs font-medium text-[var(--theme-ink-soft)] transition hover:text-[var(--theme-ink)]"
+                            className="h-9 shrink-0 rounded-lg border border-[var(--theme-border)] bg-card px-3 text-xs font-medium text-[var(--theme-ink-soft)] transition hover:text-ink"
                           >
                             Cancel
                           </button>
@@ -224,11 +224,11 @@ export default function ManageCollection() {
                     return (
                       <div
                         key={c.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-surface-bg)] px-3.5 py-2.5"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[var(--theme-border-subtle)] bg-surface px-3.5 py-2.5"
                       >
                         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                          <div className="truncate text-xs font-medium text-[var(--theme-ink)]">{c.name}</div>
-                          <div className="rounded-full bg-[var(--theme-hover-fill)] px-2 py-0.5 text-[11px] tabular-nums text-[var(--theme-muted)]">
+                          <div className="truncate text-xs font-medium text-ink">{c.name}</div>
+                          <div className="rounded-full bg-[var(--theme-hover-fill)] px-2 py-0.5 text-[11px] tabular-nums text-muted">
                             {count}
                           </div>
                         </div>
@@ -241,7 +241,7 @@ export default function ManageCollection() {
                               m.setEditingId(c.id!);
                               m.setDraft(c.name);
                             }}
-                            className="rounded-lg p-1.5 text-[var(--theme-muted)] transition hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold-soft)]"
+                            className="rounded-lg p-1.5 text-muted transition hover:bg-[var(--theme-hover-fill)] hover:text-gold-soft"
                           >
                             <LuPencil size={13} />
                           </button>
@@ -252,7 +252,7 @@ export default function ManageCollection() {
                               m.setEditingId(null);
                               m.setConfirmDeleteId(c.id!);
                             }}
-                            className="rounded-lg p-1.5 text-[var(--theme-muted)] transition hover:bg-[var(--theme-danger-bg)] hover:text-[var(--theme-danger-text)]"
+                            className="rounded-lg p-1.5 text-muted transition hover:bg-[var(--theme-danger-bg)] hover:text-[var(--theme-danger-text)]"
                           >
                             <LuTrash2 size={13} />
                           </button>
@@ -264,7 +264,7 @@ export default function ManageCollection() {
               </div>
 
               {/* Functional Footer */}
-              <div className="flex items-center justify-between gap-3 border-t border-[var(--theme-border-subtle)] bg-[var(--theme-bg)]/60 px-5 py-3.5">
+              <div className="flex items-center justify-between gap-3 border-t border-[var(--theme-border-subtle)] bg-bg/60 px-5 py-3.5">
                 {m.selectMode && m.selectedIds.length > 0 ? (
                   <button
                     type="button"
@@ -279,7 +279,7 @@ export default function ManageCollection() {
                     type="button"
                     disabled={m.emptyCollections.length === 0}
                     onClick={() => void m.clearEmptyCollections()}
-                    className="inline-flex h-9 items-center rounded-lg border border-[var(--theme-border)] px-3 text-xs font-medium text-[var(--theme-muted)] transition hover:border-[var(--theme-danger-border)] hover:bg-[var(--theme-danger-bg)] hover:text-[var(--theme-danger-text)] disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex h-9 items-center rounded-lg border border-[var(--theme-border)] px-3 text-xs font-medium text-muted transition hover:border-[var(--theme-danger-border)] hover:bg-[var(--theme-danger-bg)] hover:text-[var(--theme-danger-text)] disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     Clear empty ({m.emptyCollections.length})
                   </button>
@@ -288,7 +288,7 @@ export default function ManageCollection() {
                 <button
                   type="button"
                   onClick={() => void m.handleSaveAndClose()}
-                  className="inline-flex h-9 items-center rounded-lg bg-[var(--theme-gold)] px-4 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)]"
+                  className="inline-flex h-9 items-center rounded-lg bg-gold px-4 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-gold-soft"
                 >
                   Save &amp; Close
                 </button>

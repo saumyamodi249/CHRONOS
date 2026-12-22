@@ -2,7 +2,7 @@ import type { CardSkeletonsProps } from "../../types/common";
 
 function SkeletonCard() {
   return (
-    <div className="animate-pulse overflow-hidden rounded-lg border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)]">
+    <div className="animate-pulse overflow-hidden rounded-lg border border-[var(--theme-border-subtle)] bg-card">
       <div className="h-44 bg-[var(--theme-hover-fill)]" />
       <div className="space-y-3 p-4">
         <div className="h-3 w-1/3 rounded bg-[var(--theme-hover-fill)]" />

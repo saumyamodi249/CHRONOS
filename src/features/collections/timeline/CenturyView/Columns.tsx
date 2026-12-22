@@ -19,7 +19,7 @@ export default function Columns() {
           >
             <div
               className={`text-[11px] font-medium tabular-nums ${
-                active ? "text-[#D8B979]" : "text-[var(--theme-muted)]"
+                active ? "text-[#D8B979]" : "text-muted"
               }`}
             >
               {count}
@@ -36,7 +36,7 @@ export default function Columns() {
             </div>
             <div
               className={`whitespace-nowrap text-[10px] tabular-nums ${
-                active ? "font-semibold text-[#D8B979]" : "text-[var(--theme-muted)]"
+                active ? "font-semibold text-[#D8B979]" : "text-muted"
               }`}
             >
               {b.label}

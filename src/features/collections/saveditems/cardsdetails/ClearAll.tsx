@@ -4,7 +4,7 @@ export default function ClearAll({ disabled, onClick }: { disabled: boolean; onC
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="text-xs font-medium text-[var(--theme-muted)] transition hover:text-[var(--theme-danger-text)] disabled:cursor-not-allowed disabled:opacity-40"
+      className="text-xs font-medium text-muted transition hover:text-[var(--theme-danger-text)] disabled:cursor-not-allowed disabled:opacity-40"
     >
       Clear all
     </button>

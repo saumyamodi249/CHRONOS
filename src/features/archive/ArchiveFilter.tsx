@@ -3,7 +3,7 @@ import Tabs from "../../components/common/Tabs";
 import { useArchiveContext } from "../../hooks/archive";
 
 const yearInput =
-  "h-12 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-4 text-sm outline-none focus:border-[var(--theme-gold)]/60 lg:w-44";
+  "h-12 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] px-4 text-sm outline-none focus:border-gold/60 lg:w-44";
 
 export default function ArchiveFilter() {
   const { sources, source, setSource, input, setInput, fromIn, setFromIn, toIn, setToIn, submit } =
@@ -20,13 +20,13 @@ export default function ArchiveFilter() {
       </div>
       <form onSubmit={submit} className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:flex">
         <div className="relative md:col-span-2 lg:flex-1">
-          <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--theme-faint)]" />
+          <LuSearch size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Search the archive, e.g. Taj Mahal"
             aria-label="Search the archive"
-            className="h-12 w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] pl-11 pr-4 text-sm outline-none focus:border-[var(--theme-gold)]/60"
+            className="h-12 w-full rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] pl-11 pr-4 text-sm outline-none focus:border-gold/60"
           />
         </div>
         <input
@@ -45,7 +45,7 @@ export default function ArchiveFilter() {
           aria-label="To year"
           className={yearInput}
         />
-        <button className="h-12 rounded-[10px] bg-[var(--theme-gold)] px-8 text-xs font-semibold text-[var(--theme-on-gold)] hover:bg-[var(--theme-gold-soft)] md:col-span-2 lg:w-auto">
+        <button className="h-12 rounded-[10px] bg-gold px-8 text-xs font-semibold text-[var(--theme-on-gold)] hover:bg-gold-soft md:col-span-2 lg:w-auto">
           Search
         </button>
       </form>

@@ -21,14 +21,14 @@ export default function CollectionsAll3() {
       </div>
 
       {s.saved.length === 0 && s.collections.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] px-6 py-12 text-center">
+        <div className="rounded-2xl border border-[var(--theme-border-subtle)] bg-card px-6 py-12 text-center">
           <EmptyState
             title="No saved items yet"
             hint="Use the bookmark on any card to save it here, then group it into collections."
           />
         </div>
       ) : !s.showAllCard && s.visibleCollections.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] px-6 py-12 text-center">
+        <div className="rounded-2xl border border-[var(--theme-border-subtle)] bg-card px-6 py-12 text-center">
           <EmptyState
             title={`No collections matching "${s.collectionSearch.trim()}"`}
             hint="Try a different search term or clear the collection search."

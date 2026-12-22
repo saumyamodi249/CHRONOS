@@ -57,7 +57,6 @@
 
 html {
   background: var(--theme-bg);
-  scroll-behavior: smooth;
 }
 
 body {
@@ -105,10 +104,6 @@ button {
   }
 }
 
-.font-serif {
-  font-family: var(--font-serif);
-}
-
 .label {
   font-size: 10px;
   font-weight: 600;
@@ -118,7 +113,7 @@ button {
 
 .gold-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(185, 154, 101, .6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(138, 114, 72, 0.75), transparent);
 }
 
 .hero-shade {
@@ -166,6 +161,13 @@ button {
 
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
   filter: invert(1);
+}
+
+button,
+[role="button"],
+[role="tab"] {
+  caret-color: transparent;
+  user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

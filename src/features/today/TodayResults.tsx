@@ -17,7 +17,7 @@ export default function TodayResults() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
           {(data ?? []).map((item) => (
             <div key={item.id + item.year} className="flex flex-col">
-              <div className="mb-2 font-serif text-2xl font-medium text-[var(--theme-gold)]/80 md:mb-3 md:text-3xl lg:text-4xl">
+              <div className="mb-2 font-serif text-2xl font-medium text-gold/80 md:mb-3 md:text-3xl lg:text-4xl">
                 {item.year !== undefined ? formatYear(item.year) : ""}
               </div>
               <ItemCard item={item} aspect="aspect-[16/10]" />

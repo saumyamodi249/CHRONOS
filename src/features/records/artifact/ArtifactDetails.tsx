@@ -7,15 +7,15 @@ export default function ArtifactDetails() {
 
   return (
     <div>
-      <p className="label text-[var(--theme-gold)]">{typeLabel} · {item.source}</p>
-      <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-[var(--theme-ink)] md:text-4xl lg:text-5xl">{item.title}</h1>
+      <p className="label text-gold">{typeLabel} Â· {item.source}</p>
+      <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink md:text-4xl lg:text-5xl">{item.title}</h1>
       {item.description && <p className="mt-5 text-sm leading-7 text-[var(--theme-ink-soft)]">{item.description}</p>}
 
       <dl className="mt-8 border-t border-[var(--theme-border-subtle)]">
         {rows.map(({ keys, values }) =>
           values ? (
             <div key={keys} className="grid grid-cols-[110px_1fr] gap-4 border-b border-[var(--theme-border-subtle)] py-3 text-sm">
-              <dt className="label text-[var(--theme-faint)]">{keys}</dt>
+              <dt className="label text-faint">{keys}</dt>
               <dd className="text-[var(--theme-ink-soft)]">{values}</dd>
             </div>
           ) : null
@@ -23,7 +23,7 @@ export default function ArtifactDetails() {
       </dl>
 
       {item.dateKind === "created" && (
-        <p className="mt-5 text-xs leading-5 text-[var(--theme-faint)]">
+        <p className="mt-5 text-xs leading-5 text-faint">
           This is when the object or image was made, not necessarily when the event it shows took place.
         </p>
       )}
@@ -34,7 +34,7 @@ export default function ArtifactDetails() {
           href={item.sourceUrl}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs font-medium hover:border-[var(--theme-gold)]"
+          className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs font-medium hover:border-gold"
         >
           View at source <LuExternalLink size={13} />
         </a>

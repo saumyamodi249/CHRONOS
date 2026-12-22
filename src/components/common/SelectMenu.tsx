@@ -75,19 +75,19 @@ export default function SelectMenu({
         aria-label={ariaLabel}
         aria-expanded={open}
         onClick={toggle}
-        className={`flex w-full items-center justify-between gap-2 text-left text-sm text-[var(--theme-ink)] outline-none ${className}`}
+        className={`flex w-full items-center justify-between gap-2 text-left text-sm text-ink outline-none ${className}`}
       >
         <div className="flex min-w-0 items-center gap-2 lg:gap-3">
           {icon}
           <div className="truncate">{current?.label}</div>
         </div>
-        <LuChevronDown size={15} className={`shrink-0 text-[var(--theme-muted)] transition-transform ${open ? "rotate-180 text-[var(--theme-gold)]" : ""}`} />
+        <LuChevronDown size={15} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180 text-gold" : ""}`} />
       </button>
       {open && (
         <div
           ref={listRef}
           role="listbox"
-          className={`absolute left-0 z-50 max-h-52 w-full overflow-y-auto rounded-[10px] border border-[var(--theme-border-strong)] bg-[var(--theme-surface-bg)] p-1 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:max-h-64 lg:p-1.5 ${
+          className={`absolute left-0 z-50 max-h-52 w-full overflow-y-auto rounded-[10px] border border-[var(--theme-border-strong)] bg-surface p-1 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:max-h-64 lg:p-1.5 ${
             openUp ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >
@@ -101,11 +101,11 @@ export default function SelectMenu({
                 aria-selected={active}
                 onClick={() => { onChange(o.value); setOpen(false); }}
                 className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-2 py-1.5 text-left text-xs transition lg:px-3 lg:py-2 lg:text-sm ${
-                  active ? "bg-[var(--theme-gold)]/15 font-medium text-[var(--theme-gold-soft)]" : "text-[var(--theme-ink)]/85 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-ink)]"
+                  active ? "bg-gold/15 font-medium text-gold-soft" : "text-ink/85 hover:bg-[var(--theme-hover-fill)] hover:text-ink"
                 }`}
               >
                 <div className="truncate">{o.label}</div>
-                {active && <LuCheck size={14} className="shrink-0 text-[var(--theme-gold)]" />}
+                {active && <LuCheck size={14} className="shrink-0 text-gold" />}
               </button>
             );
           })}

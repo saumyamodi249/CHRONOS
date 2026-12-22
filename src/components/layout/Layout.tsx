@@ -8,7 +8,7 @@ export default function Layout() {
   const { scrollRef, onScroll } = useScrollRestore();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--theme-bg)] text-[var(--theme-ink)]">
+    <div className="flex h-screen overflow-hidden bg-bg text-ink">
       <Sidebar />
       <div
         ref={scrollRef}

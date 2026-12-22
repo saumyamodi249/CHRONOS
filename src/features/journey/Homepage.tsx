@@ -9,7 +9,7 @@ export default function Homepage() {
 
   return (
     <section>
-      <div className="relative flex min-h-[480px] flex-col justify-end rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-surface-bg)] md:min-h-[560px] lg:min-h-[620px]">
+      <div className="relative flex min-h-[480px] flex-col justify-end rounded-xl border border-[var(--theme-border-subtle)] bg-surface md:min-h-[560px] lg:min-h-[620px]">
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
           <AnimatePresence>
             <motion.div key={site} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
@@ -17,22 +17,22 @@ export default function Homepage() {
             </motion.div>
           </AnimatePresence>
           <div className="hero-shade absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg)]/90 via-[var(--theme-bg)]/45 to-transparent md:from-[var(--theme-bg)]/80 md:via-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/45 to-transparent md:from-bg/80 md:via-transparent" />
         </div>
 
         <div className="absolute left-5 right-5 top-4 z-10 text-right text-[11px] text-[var(--theme-overlay-text)] drop-shadow md:left-auto md:right-10 md:top-8 md:text-sm lg:right-14 lg:top-10 lg:text-base">
-          Now showing: <span className="font-medium text-[var(--theme-ink)]">{data?.title ?? "…"}</span>{" "}
+          Now showing: <span className="font-medium text-ink">{data?.title ?? "â€¦"}</span>{" "}
           {data && (
-            <a href={data.content_urls.desktop.page} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline decoration-[var(--theme-overlay-underline)] hover:text-[var(--theme-gold-soft)]">
+            <a href={data.content_urls.desktop.page} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline decoration-[var(--theme-overlay-underline)] hover:text-gold-soft">
               (Wikipedia)
             </a>
           )}
         </div>
 
         <div className="relative p-5 pt-14 md:p-10 md:pt-16 lg:p-14">
-          <h1 className="font-serif text-[40px] font-medium leading-[1.02] tracking-tight text-[var(--theme-ink)] md:text-[66px] lg:text-[92px]">
+          <h1 className="font-serif text-[40px] font-medium leading-[1.02] tracking-tight text-ink md:text-[66px] lg:text-[92px]">
             Choose a place.<br />Choose a time.<br />
-            <span className="italic text-[var(--theme-gold-soft)]">Discover its past.</span>
+            <span className="italic text-gold-soft">Discover its past.</span>
           </h1>
           <p className="mt-3 max-w-[600px] text-xs leading-6 text-[var(--theme-ink-soft)] md:mt-3.5 md:text-sm lg:mt-5 lg:text-base lg:leading-7">
             Articles, archival photographs and museum objects from four collections, gathered around one place and one period.
@@ -41,7 +41,7 @@ export default function Homepage() {
           <div className="mt-5 flex justify-center md:mt-6 md:justify-end">
             <div className="flex gap-1.5 md:gap-2">
               {HERO_SITES.map((h, n) => (
-                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-[1px] w-3.5 transition md:w-5 lg:w-6 ${n === i ? "bg-[var(--theme-gold)]" : "bg-[var(--theme-dot-muted)] hover:bg-[var(--theme-dot-hover)]"}`} />
+                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-[1px] w-3.5 transition md:w-5 lg:w-6 ${n === i ? "bg-gold" : "bg-[var(--theme-dot-muted)] hover:bg-[var(--theme-dot-hover)]"}`} />
               ))}
             </div>
           </div>

@@ -18,7 +18,7 @@ export default function ArticleRelated() {
       ) : isRelatedLoading ? (
         <Spinner />
       ) : (
-        <p className="text-sm text-[var(--theme-muted)]">No related archive items found.</p>
+        <p className="text-sm text-muted">No related archive items found.</p>
       )}
     </div>
   );

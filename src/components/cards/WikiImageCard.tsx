@@ -17,7 +17,7 @@ export default function WikiImageCard({ title, label, to, height = "h-[330px]", 
       <div className="absolute bottom-0 p-5">
         <h3 className="font-serif text-2xl font-medium leading-tight text-white md:text-3xl">{label ?? title}</h3>
         <p className="mt-2 text-xs leading-5 text-[var(--theme-overlay-text)]">{truncate(blurb ?? data?.description ?? data?.extract, 110)}</p>
-        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[var(--theme-gold-soft)]">Explore <LiaLongArrowAltRightSolid size={18} className="transition group-hover:translate-x-1" /></div>
+        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-gold-soft">Explore <LiaLongArrowAltRightSolid size={18} className="transition group-hover:translate-x-1" /></div>
       </div>
     </Link>
   );

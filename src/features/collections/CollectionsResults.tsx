@@ -13,7 +13,7 @@ export default function CollectionsResults() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 rounded-xl border border-[var(--theme-gold)]/45 bg-[var(--theme-card-bg)]/95 px-4 py-2.5 text-xs font-medium text-[var(--theme-gold-soft)] shadow-2xl backdrop-blur-md"
+          className="fixed bottom-6 right-6 z-50 rounded-xl border border-gold/45 bg-card/95 px-4 py-2.5 text-xs font-medium text-gold-soft shadow-2xl backdrop-blur-md"
         >
           {c.toast}
         </div>

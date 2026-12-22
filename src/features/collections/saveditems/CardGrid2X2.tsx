@@ -17,10 +17,10 @@ export default function CardGrid2X2({
       onClick={onClick}
       className="group flex flex-col text-left outline-none"
     >
-      <div className="grid aspect-[4/3] w-full grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-[10px] border border-[var(--theme-border-subtle)] bg-[var(--theme-border-subtle)] transition duration-300 group-hover:scale-[1.02] group-hover:border-[var(--theme-gold)]/50">
+      <div className="grid aspect-[4/3] w-full grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-[10px] border border-[var(--theme-border-subtle)] bg-[var(--theme-border-subtle)] transition duration-300 group-hover:scale-[1.02] group-hover:border-gold/50">
         {slots.map((record, idx) =>
           record ? (    
-            <div key={record.id} className="relative h-full w-full overflow-hidden bg-[var(--theme-card-bg)]">
+            <div key={record.id} className="relative h-full w-full overflow-hidden bg-card">
               <SafeImage
                 src={record.item.imageUrl}
                 alt={record.item.title}
@@ -30,7 +30,7 @@ export default function CardGrid2X2({
           ) : (
             <div
               key={`empty-${idx}`}
-              className="flex h-full w-full items-center justify-center bg-[var(--theme-card-bg)] text-[var(--theme-border-strong)]"
+              className="flex h-full w-full items-center justify-center bg-card text-[var(--theme-border-strong)]"
             >
               <LuBookmark size={16} strokeWidth={1.5} />
             </div>
@@ -40,16 +40,16 @@ export default function CardGrid2X2({
 
       <div className="mt-3 flex items-center gap-2 px-0.5">
         {isAll ? (
-          <LuBookmark size={15} className="shrink-0 text-[var(--theme-gold)]" />
+          <LuBookmark size={15} className="shrink-0 text-gold" />
         ) : (
-          <LuFolder size={15} className="shrink-0 text-[var(--theme-gold)]" />
+          <LuFolder size={15} className="shrink-0 text-gold" />
         )}
-        <div className="truncate font-serif text-xl font-medium text-[var(--theme-ink)] transition group-hover:text-[var(--theme-gold-soft)]">
+        <div className="truncate font-serif text-xl font-medium text-ink transition group-hover:text-gold-soft">
           {title}
         </div>
-        <LiaLongArrowAltRightSolid size={20} className="shrink-0 text-[var(--theme-gold-soft)] transition group-hover:translate-x-1" />
+        <LiaLongArrowAltRightSolid size={20} className="shrink-0 text-gold-soft transition group-hover:translate-x-1" />
       </div>
-      <div className="mt-0.5 px-0.5 text-xs tabular-nums text-[var(--theme-muted)]">
+      <div className="mt-0.5 px-0.5 text-xs tabular-nums text-muted">
         {items.length} {items.length === 1 ? "item" : "items"}
       </div>
     </button>

@@ -12,7 +12,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
 
   return (
     <>
-      <article className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-[var(--theme-card-bg)] transition hover:border-[var(--theme-gold)]/40">
+      <article className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-card transition hover:border-gold/40">
         {/* Full-bleed image + scrim + link */}
         <Link
           to={linkFor(item, b.basePath)}
@@ -30,7 +30,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
         {/* Top Floating Controls */}
         <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-10 flex items-start justify-between gap-2">
           {b.eraLabel ? (
-            <div className="pointer-events-auto font-serif text-xl font-semibold leading-tight tabular-nums text-[var(--theme-gold-soft)] drop-shadow sm:text-2xl">
+            <div className="pointer-events-auto font-serif text-xl font-semibold leading-tight tabular-nums text-gold-soft drop-shadow sm:text-2xl">
               {b.eraLabel}
             </div>
           ) : (
@@ -50,7 +50,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
                 : `Remove ${item.title} from saved items`
             }
             title={b.activeCollection ? `Remove from ${b.activeCollection.name}` : "Remove from saved"}
-            className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-[var(--theme-gold)]/45 bg-[var(--theme-bar-bg)] text-[var(--theme-gold)] backdrop-blur-md transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-on-gold)]"
+            className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-gold/45 bg-[var(--theme-bar-bg)] text-gold backdrop-blur-md transition hover:bg-gold hover:text-[var(--theme-on-gold)]"
           >
             <LuBookmark size={14} className="fill-current" />
           </button>
@@ -63,10 +63,10 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
             state={item.sourceId === "wikipedia" ? { wikiTitle: item.id.replace(/^wiki:/, "") } : undefined}
             className="pointer-events-auto block"
           >
-            <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--theme-gold)]">
-              {b.originLabel} · {b.badgeLabel}
+            <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+              {b.originLabel} Â· {b.badgeLabel}
             </div>
-            <h3 className="mt-1 line-clamp-2 font-serif text-2xl font-medium leading-tight text-[var(--theme-ink)] transition group-hover:text-[var(--theme-gold-soft)]">
+            <h3 className="mt-1 line-clamp-2 font-serif text-2xl font-medium leading-tight text-ink transition group-hover:text-gold-soft">
               {item.title}
             </h3>
           </Link>
@@ -88,7 +88,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
                   {b.assigned.map((c) => (
                     <div
                       key={c.id}
-                      className="rounded-lg border border-[var(--theme-gold)]/35 bg-[var(--theme-gold)]/15 px-3 py-1 text-xs font-medium text-[var(--theme-gold-soft)]"
+                      className="rounded-lg border border-gold/35 bg-gold/15 px-3 py-1 text-xs font-medium text-gold-soft"
                     >
                       {c.name}
                     </div>
@@ -108,8 +108,8 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
                   aria-expanded={b.modalOpen}
                   className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1 text-xs font-medium backdrop-blur-md transition ${
                     b.modalOpen
-                      ? "border-[var(--theme-gold)] bg-[var(--theme-gold)] text-[var(--theme-on-gold)]"
-                      : "border-[var(--theme-border)] bg-[var(--theme-bar-bg)] text-[var(--theme-ink)] hover:border-[var(--theme-gold)]/50 hover:text-[var(--theme-gold-soft)]"
+                      ? "border-gold bg-gold text-[var(--theme-on-gold)]"
+                      : "border-[var(--theme-border)] bg-[var(--theme-bar-bg)] text-ink hover:border-gold/50 hover:text-gold-soft"
                   }`}
                 >
                   <LuPlus size={12} />

@@ -7,7 +7,7 @@ export default function Bottom() {
         <div className="shrink-0">
           <Logo size="text-2xl" />
         </div>
-        <p className="max-w-md text-xs leading-5 text-[var(--theme-faint)] lg:max-w-xl">
+        <p className="max-w-md text-xs leading-5 text-faint lg:max-w-xl">
           CHRONOS combines Wikipedia and Wikimedia Commons, the Library of Congress, The Metropolitan Museum of Art and Europeana. Every item shows its source and
           licence. Dates are the dates each source gives: an object's creation date is not the date of a historical event, and
           search results are not guaranteed to belong to the place or century you chose.

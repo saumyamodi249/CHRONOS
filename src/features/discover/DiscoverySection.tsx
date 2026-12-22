@@ -9,10 +9,10 @@ export default function DiscoverySection({ title, subtitle, q, limit }: Discover
   return (
     <section className="mt-10 md:mt-12 lg:mt-14">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 md:mb-5">
-        <h2 className="font-serif text-xl font-medium text-[var(--theme-ink)] md:text-2xl lg:text-3xl">{title}</h2>
-        <p className="text-xs text-[var(--theme-faint)]">
+        <h2 className="font-serif text-xl font-medium text-ink md:text-2xl lg:text-3xl">{title}</h2>
+        <p className="text-xs text-faint">
           {subtitle}
-          {q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}
+          {q.data?.total ? ` Â· ${q.data.total.toLocaleString()} matches` : ""}
         </p>
       </div>
       {q.isLoading ? (

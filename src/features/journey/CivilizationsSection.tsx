@@ -12,7 +12,7 @@ export default function CivilizationsSection() {
         eyebrow="Featured civilizations"
         title="Worlds worth knowing"
         action={
-          <Link to="/empires-and-kingdoms" className="flex items-center gap-1 text-sm font-medium text-[var(--theme-gold-soft)] underline underline-offset-4 hover:text-[var(--theme-gold)]">
+          <Link to="/empires-and-kingdoms" className="flex items-center gap-1 text-sm font-medium text-gold-soft underline underline-offset-4 hover:text-gold">
             View all <LuChevronRight size={15} />
           </Link>
         }

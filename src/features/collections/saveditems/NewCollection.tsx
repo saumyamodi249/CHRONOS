@@ -10,17 +10,17 @@ export default function NewCollection() {
         onSubmit={c.addCollection}
         className="flex h-10 w-full items-center gap-2 rounded-[10px] border border-[var(--theme-border)] bg-[var(--theme-input-fill)] p-1 pl-3.5"
       >
-        <LuPlus size={16} className="shrink-0 text-[var(--theme-muted)]" />
+        <LuPlus size={16} className="shrink-0 text-muted" />
         <input
           value={c.name}
           onChange={(e) => c.setName(e.target.value)}
           placeholder="New collection..."
           aria-label="New collection name"
-          className="h-8 min-w-0 flex-1 bg-transparent text-xs text-[var(--theme-ink)] placeholder:text-[var(--theme-muted)] outline-none"
+          className="h-8 min-w-0 flex-1 bg-transparent text-xs text-ink placeholder:text-muted outline-none"
         />
         <button
           type="submit"
-          className="inline-flex h-8 shrink-0 items-center rounded-[8px] bg-[var(--theme-gold)] px-3.5 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)]"
+          className="inline-flex h-8 shrink-0 items-center rounded-[8px] bg-gold px-3.5 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-gold-soft"
         >
           Add
         </button>
