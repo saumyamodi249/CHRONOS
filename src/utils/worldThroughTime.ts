@@ -5,9 +5,9 @@ import type { MapMode } from "../types/world-through-time";
 
 export const MAP_DEFAULT_ZOOM = 11;
 export const MAP_FLY_ZOOM = 14;
-export const MAP_SEARCH_RADIUS = 10000;
+export const MAP_SEARCH_RADIUS = 50000;
 export const HISTORIC_PATTERN =
-  /(temple|fort|palace|mosque|church|cathedral|museum|ruins|tomb|monument|castle|heritage|historic|archaeolog|mausoleum|gate|stepwell|memorial|shrine|synagogue|abbey|monastery|walls|ancient|century|battle|ashram)/i;
+  /(temple|fort|palace|mosque|church|cathedral|basilica|chapel|museum|ruins|tomb|monument|castle|heritage|historic|archaeolog|mausoleum|gate|stepwell|memorial|shrine|synagogue|abbey|monastery|convent|walls|ancient|century|battle|ashram|forum|colosseum|amphitheat|pantheon|obelisk|fountain|piazza|arch|villa|citadel|aqueduct|column|statue|roman|medieval|renaissance|catacomb|sanctuary|tower)/i;
 
 /** Builds the MapLibre raster style specification for satellite or street map mode. */
 export function makeMapStyle(mode: MapMode): maplibregl.StyleSpecification {
