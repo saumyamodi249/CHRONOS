@@ -1,7 +1,7 @@
 import { LuBookmark, LuFolder } from "react-icons/lu";
 import { LiaLongArrowAltRightSolid } from "react-icons/lia";
 import SafeImage from "../../../components/common/SafeImage";
-import type { CollectionFolderCardProps } from "../../../types/collections";
+import type { CollectionFolderCardProps } from "../../../types/collectionsSaved";
 
 export default function CardGrid2X2({
   title,

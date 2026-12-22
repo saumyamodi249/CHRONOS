@@ -1,5 +1,5 @@
 import EmptyState from "../../../components/common/EmptyState";
-import { useCollectionsSaved } from "../../../hooks/collections";
+import { useCollectionsSaved } from "../../../hooks/collectionsSaved";
 import CardGrid2X2 from "./CardGrid2X2";
 import ManageCollection from "./ManageCollection";
 import NewCollection from "./NewCollection";

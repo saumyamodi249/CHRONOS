@@ -1,6 +1,7 @@
 import SelectMenu from "../../../components/common/SelectMenu";
-import { COLLECTION_SORT_OPTIONS, useCollections } from "../../../hooks/collections";
-import type { CollectionsSort } from "../../../types/collections";
+import { useCollections } from "../../../hooks/collections";
+import { COLLECTION_SORT_OPTIONS } from "../../../hooks/collectionsSaved";
+import type { CollectionsSort } from "../../../types/collectionsSaved";
 
 export default function SortCollection() {
   const c = useCollections();

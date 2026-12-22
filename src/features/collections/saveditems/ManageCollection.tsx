@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom";
 import { LuCheck, LuFolderPlus, LuPencil, LuSlidersHorizontal, LuTrash2, LuX } from "react-icons/lu";
-import { useCollections, useManageCollectionsModal } from "../../../hooks/collections";
+import { useCollections } from "../../../hooks/collections";
+import { useManageCollectionsModal } from "../../../hooks/collectionsSaved";
 
 export default function ManageCollection() {
   const { setManageOpen } = useCollections();
@@ -96,7 +97,7 @@ export default function ManageCollection() {
                     />
                     <button
                       type="submit"
-                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--theme-gold)]/45 bg-[var(--theme-gold)]/15 px-3 text-xs font-medium text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-on-gold)]"
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--theme-gold)] px-3 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)]"
                     >
                       <LuFolderPlus size={13} />
                       <div>Add</div>

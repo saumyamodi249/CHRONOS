@@ -20,7 +20,7 @@ export default function NewCollection() {
         />
         <button
           type="submit"
-          className="inline-flex h-8 shrink-0 items-center rounded-[8px] border border-[var(--theme-gold)]/40 bg-[var(--theme-gold)]/15 px-3.5 text-xs font-medium text-[var(--theme-gold-soft)] transition hover:bg-[var(--theme-gold)] hover:text-[var(--theme-on-gold)]"
+          className="inline-flex h-8 shrink-0 items-center rounded-[8px] bg-[var(--theme-gold)] px-3.5 text-xs font-semibold text-[var(--theme-on-gold)] transition hover:bg-[var(--theme-gold-soft)]"
         >
           Add
         </button>
