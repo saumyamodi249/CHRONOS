@@ -1,8 +1,10 @@
-export type ArchiveSource = "loc" | "met" | "europeana" | "commons";
+export type ArchiveSource = "all" | "commons" | "met" | "europeana";
 
 export interface ArchivePagerProps {
   page: number;
-  onPage: (p: number) => void;
+  onPage: (page: number) => void;
   hasMore?: boolean;
   total?: number;
+  totalPages?: number;
+  pageSize?: number;
 }
