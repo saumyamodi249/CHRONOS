@@ -1,12 +1,30 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { getPeriod, getTopic } from "../data/discover";
 import { useEuropeanaSearch, useLocSearch, useMetSearch, useWikiSearch } from "../services/queries";
 import { useExplorerStore } from "../store/useExplorerStore";
 import type { DiscoverTab } from "../types/discover";
 
+const DISCOVER_SLUG_BY_TAB: Record<DiscoverTab, string> = {
+  all: "",
+  articles: "article",
+  photos: "photograph",
+  art: "art",
+  europe: "european",
+};
+
+const TAB_BY_DISCOVER_SLUG: Record<string, DiscoverTab> = {
+  article: "articles",
+  photograph: "photos",
+  art: "art",
+  european: "europe",
+};
+
 /** Manages Discover page filters, URL/store sync, active tab, and source queries. */
 function useDiscover() {
+  const { tab: tabParam } = useParams<{ tab?: string }>();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [params, setParams] = useSearchParams();
   const stored = useExplorerStore();
   const hasUrlParams = ["place", "period", "topic", "q"].some((k) => params.has(k));
@@ -90,7 +108,23 @@ function useDiscover() {
   };
 
   const tab = stored.discoverTab;
-  const setTab = (discoverTab: DiscoverTab) => stored.set({ discoverTab });
+  useEffect(() => {
+    const resolvedTab: DiscoverTab = tabParam
+      ? (TAB_BY_DISCOVER_SLUG[tabParam.toLowerCase()] ?? "all")
+      : "all";
+    if (resolvedTab !== tab) {
+      stored.set({ discoverTab: resolvedTab });
+    }
+  }, [tabParam, tab, stored]);
+
+  const setTab = (discoverTab: DiscoverTab) => {
+    stored.set({ discoverTab });
+    const slug = DISCOVER_SLUG_BY_TAB[discoverTab];
+    navigate({
+      pathname: slug ? `/discover/${slug}` : "/discover",
+      search: location.search,
+    });
+  };
   const show = (t: DiscoverTab) => tab === "all" || tab === t;
 
   return {
