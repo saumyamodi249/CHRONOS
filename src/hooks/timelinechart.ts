@@ -23,6 +23,7 @@ export function useTimelineChart() {
   const restored = useRef(false);
   const canvasRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<d3.ZoomBehavior<HTMLDivElement, unknown> | null>(null);
+  const holdRafRef = useRef<number | null>(null);
   const [width, setWidth] = useState(960);
   const [transform, setTransform] = useState<d3.ZoomTransform>(d3.zoomIdentity);
 
@@ -61,11 +62,22 @@ export function useTimelineChart() {
       .extent([[0, 0], [width, TIMELINE_HEIGHT]])
       .filter((e: Event) => (e.type === "wheel" ? (e as WheelEvent).ctrlKey || (e as WheelEvent).metaKey : !(e as MouseEvent).button))
       .on("zoom", (e) => {
-        if (e.sourceEvent) set({ timelineEra: "" });
         setTransform(e.transform);
       });
     zoomRef.current = zoom;
-    d3.select(canvasRef.current).call(zoom);
+    const sel = d3.select(canvasRef.current);
+    sel.call(zoom);
+
+    const el = canvasRef.current;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return;
+      const dx = Math.abs(e.deltaX) > 0 ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (dx === 0) return;
+      e.preventDefault();
+      sel.call(zoom.translateBy, -dx * 0.45, 0);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
   }, [width, set]);
 
   const viewTo = (from: number, to: number) => {
@@ -108,7 +120,6 @@ export function useTimelineChart() {
   }, [timelineRange]);
 
   const zoomBy = (factor: number) => {
-    set({ timelineEra: "" });
     if (canvasRef.current && zoomRef.current) {
       d3.select(canvasRef.current).transition().duration(350).call(zoomRef.current.scaleBy, factor);
     }
@@ -116,10 +127,29 @@ export function useTimelineChart() {
 
   const [d0, d1] = x.domain();
   const shift = (dir: number) => {
-    set({ timelineEra: "" });
     const { from, to } = calcShiftRange(d0, d1, dir);
     viewTo(from, to);
   };
+
+  const stopHoldShift = () => {
+    if (holdRafRef.current !== null) {
+      cancelAnimationFrame(holdRafRef.current);
+      holdRafRef.current = null;
+    }
+  };
+
+  const startHoldShift = (dir: -1 | 1) => {
+    stopHoldShift();
+    const step = () => {
+      if (canvasRef.current && zoomRef.current) {
+        d3.select(canvasRef.current).call(zoomRef.current.translateBy, -dir * 2.5, 0);
+      }
+      holdRafRef.current = requestAnimationFrame(step);
+    };
+    holdRafRef.current = requestAnimationFrame(step);
+  };
+
+  useEffect(() => stopHoldShift, []);
 
   const placed = useMemo(() => placeTimelineEvents(events, x, width), [events, x, width]);
   const labelledCount = placed.filter((p) => p.lane !== null).length;
@@ -151,6 +181,8 @@ export function useTimelineChart() {
     pins,
     selectEvent: (id: string) => set({ timelineSelectedId: id }),
     shift,
+    startHoldShift,
+    stopHoldShift,
     zoomBy,
   };
 }

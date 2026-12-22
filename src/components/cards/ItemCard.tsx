@@ -22,7 +22,7 @@ export const linkFor = (item: HistoricalItem, basePath = "") =>
 
 function dateBadge(item: HistoricalItem) {
   if (item.dateKind === "created" && item.date) return `Made ${item.date}`;
-  if (item.dateKind === "event" && item.date) return `Event ${item.date}`;
+  if (item.dateKind === "event" && item.date) return item.date;
   if (item.dateKind === "topic") return "Article";
   return item.type === "article" ? "Article" : "Undated record";
 }
