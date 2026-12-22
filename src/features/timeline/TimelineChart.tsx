@@ -5,12 +5,15 @@ import { useTimelineChart } from "../../hooks/timelinechart";
 const iconBtn = "rounded-[10px] p-2 hover:bg-[var(--theme-hover-fill)] hover:text-[var(--theme-gold)]";
 
 export default function TimelineChart() {
-  const { canvasRef, totalCount, labelledCount, spanLabel, ticks, pins, selectEvent, shift, zoomBy } =
+  const { canvasRef, totalCount, labelledCount, spanLabel, ticks, pins, selectEvent, shift, startHoldShift, stopHoldShift, zoomBy } =
     useTimelineChart();
 
-  const controls = [
-    { label: "Earlier", Icon: LuChevronLeft, onClick: () => shift(-1) },
-    { label: "Later", Icon: LuChevronRight, onClick: () => shift(1) },
+  const shiftControls: { label: string; Icon: typeof LuChevronLeft; dir: -1 | 1 }[] = [
+    { label: "Earlier", Icon: LuChevronLeft, dir: -1 },
+    { label: "Later", Icon: LuChevronRight, dir: 1 },
+  ];
+
+  const zoomControls = [
     { label: "Zoom out", Icon: LuZoomOut, onClick: () => zoomBy(0.5) },
     { label: "Zoom in", Icon: LuZoomIn, onClick: () => zoomBy(2) },
   ];
@@ -21,8 +24,28 @@ export default function TimelineChart() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--theme-border-subtle)] px-4 py-3 text-xs text-[var(--theme-muted)]">
           <div>{spanLabel} · {labelledCount} of {totalCount} events labelled</div>
           <div className="flex items-center gap-1">
-            {controls.map(({ label, Icon, onClick }) => (
-              <button key={label} aria-label={label} onClick={onClick} className={iconBtn}>
+            {shiftControls.map(({ label, Icon, dir }) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                onPointerDown={() => startHoldShift(dir)}
+                onPointerUp={stopHoldShift}
+                onPointerLeave={stopHoldShift}
+                onPointerCancel={stopHoldShift}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    shift(dir);
+                  }
+                }}
+                className={iconBtn}
+              >
+                <Icon size={16} />
+              </button>
+            ))}
+            {zoomControls.map(({ label, Icon, onClick }) => (
+              <button key={label} type="button" aria-label={label} onClick={onClick} className={iconBtn}>
                 <Icon size={16} />
               </button>
             ))}

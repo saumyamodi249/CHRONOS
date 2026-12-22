@@ -1,13 +1,13 @@
 import { useCollections } from "../../hooks/collections";
 import SavedItemsPage from "./saveditems/SavedItemsPage";
-import CollectionsTimeline from "./timeline/CollectionsTimeline";
+import TimeLinePage from "./timeline/TimeLinePage";
 
 export default function CollectionsResults() {
   const c = useCollections();
 
   return (
     <div className="pt-8">
-      {c.tab === "saved" ? <SavedItemsPage /> : <CollectionsTimeline />}
+      {c.tab === "saved" ? <SavedItemsPage /> : <TimeLinePage />}
 
       {c.toast && (
         <div

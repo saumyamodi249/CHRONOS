@@ -49,7 +49,7 @@ export default function TimelineDetail() {
             Find archive items
           </Link>
           {detail.wikiPageUrl && (
-            <a href={detail.wikiPageUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1 py-2.5 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)] md:ml-auto">
+            <a href={detail.wikiPageUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="flex items-center gap-1 py-2.5 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)] md:ml-auto">
               Source: Wikipedia <LuExternalLink size={12} />
             </a>
           )}
