@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuBookmark, LuTelescope, LuCrown, LuX } from "react-icons/lu";
+import { LuCompass, LuClock3, LuGlobe, LuLibrary, LuBookOpen, LuBookmark, LuTelescope, LuCrown, LuCalendar, LuX } from "react-icons/lu";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../lib/db";
 import { useUIStore } from "../../store/useUIStore";
@@ -14,6 +14,7 @@ const nav = [
   { to: "/archive", label: "Archive", icon: LuLibrary },
   { to: "/empires-and-kingdoms", label: "Empires & Kingdoms", icon: LuCrown },
   { to: "/stories", label: "Stories", icon: LuBookOpen },
+  { to: "/today", label: "Today", icon: LuCalendar },
 ];
 
 export function Logo({ size = "text-3xl" }: { size?: string }) {
@@ -81,7 +82,7 @@ export default function Sidebar() {
           ))}
         </nav>
 
-        <div className="gold-line my-6 opacity-40" />
+        <div className="gold-line my-6 shrink-0" />
 
         <NavLink to="/collections" onClick={() => setMenuOpen(false)} className={linkClass("/collections")}>
           <LuBookmark size={17} strokeWidth={1.6} />
@@ -90,7 +91,8 @@ export default function Sidebar() {
         </NavLink>
 
         <div className="mt-auto min-w-0 pt-6 text-center lg:-mx-3">
-          <p className="break-words font-serif text-xl leading-snug text-[var(--theme-ink)] sm:text-2xl md:text-3xl">Travel beyond the present.</p>
+          <div className="mx-auto mb-3 h-px w-20 bg-[var(--theme-gold)]/70" />
+          <p className="break-words font-serif text-xl leading-snug text-[var(--theme-gold-soft)] sm:text-2xl md:text-3xl lg:text-lg">Travel beyond the present.</p>
         </div>
       </aside>
     </>

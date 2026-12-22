@@ -13,6 +13,7 @@ export default function Layout() {
       <div
         ref={scrollRef}
         onScroll={onScroll}
+        data-scroll-container
         className="flex min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain"
       >
         <Header />
