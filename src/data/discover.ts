@@ -37,7 +37,7 @@ export const TOPICS: Topic[] = [
 export const getTopic = (id?: string | null) => TOPICS.find((t) => t.id === id);
 
 export const DISCOVER_TABS: [DiscoverTab, string][] = [
-  ["all", "All sources"],
+  ["all", "All source"],
   ["articles", "Articles"],
   ["photos", "Photographs"],
   ["art", "Art and artifacts"],
