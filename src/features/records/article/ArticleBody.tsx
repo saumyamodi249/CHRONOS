@@ -15,7 +15,8 @@ export default function ArticleBody() {
         <a
           href={summary.content_urls.desktop.page}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
+          referrerPolicy="no-referrer"
           className="flex items-center gap-2 rounded-[10px] border border-[var(--theme-border-strong)] px-5 py-3 text-xs font-medium hover:border-[var(--theme-gold)]"
         >
           Read on Wikipedia <LuExternalLink size={13} />

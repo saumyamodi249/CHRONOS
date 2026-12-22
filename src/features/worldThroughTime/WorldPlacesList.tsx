@@ -57,6 +57,7 @@ export default function WorldPlacesList() {
               <div className="min-w-0 flex-1 pr-8">
                 <Link
                   to={linkFor(item, "/world-through-time")}
+                  state={item.sourceId === "wikipedia" ? { wikiTitle: item.id.replace(/^wiki:/, "") } : undefined}
                   className="font-serif text-lg font-medium leading-tight text-[var(--theme-ink)] hover:text-[var(--theme-gold-soft)]"
                 >
                   {item.title}

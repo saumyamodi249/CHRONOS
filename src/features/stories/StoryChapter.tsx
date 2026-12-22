@@ -20,7 +20,7 @@ export default function StoryChapter({ ch, index }: { ch: StoryChapterType; inde
         <SafeImage
           src={imageUrl}
           alt={ch.heading}
-          className="aspect-[4/3] w-full rounded-lg object-cover xl:aspect-auto xl:absolute xl:inset-0 xl:h-full"
+          className="aspect-[4/3] w-full rounded-lg object-cover object-[center_15%] xl:aspect-auto xl:absolute xl:inset-0 xl:h-full"
         />
       </div>
       <div className="min-w-0 flex-1">
@@ -47,7 +47,8 @@ export default function StoryChapter({ ch, index }: { ch: StoryChapterType; inde
               <a
                 href={data.content_urls.desktop.page}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                referrerPolicy="no-referrer"
                 className="flex items-center gap-1 text-[var(--theme-muted)] hover:text-[var(--theme-gold-soft)]"
               >
                 Wikipedia <LuExternalLink size={12} />

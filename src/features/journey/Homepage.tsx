@@ -21,9 +21,9 @@ export default function Homepage() {
         </div>
 
         <div className="absolute left-5 right-5 top-4 z-10 text-right text-[11px] text-[var(--theme-overlay-text)] drop-shadow md:left-auto md:right-10 md:top-8 md:text-sm lg:right-14 lg:top-10 lg:text-base">
-          Now showing: <div className="inline font-medium text-[var(--theme-ink)]">{data?.title ?? "…"}</div>{" "}
+          Now showing: <span className="font-medium text-[var(--theme-ink)]">{data?.title ?? "…"}</span>{" "}
           {data && (
-            <a href={data.content_urls.desktop.page} target="_blank" rel="noreferrer" className="underline decoration-[var(--theme-overlay-underline)] hover:text-[var(--theme-gold-soft)]">
+            <a href={data.content_urls.desktop.page} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="underline decoration-[var(--theme-overlay-underline)] hover:text-[var(--theme-gold-soft)]">
               (Wikipedia)
             </a>
           )}
@@ -32,7 +32,7 @@ export default function Homepage() {
         <div className="relative p-5 pt-14 md:p-10 md:pt-16 lg:p-14">
           <h1 className="font-serif text-[40px] font-medium leading-[1.02] tracking-tight text-[var(--theme-ink)] md:text-[66px] lg:text-[92px]">
             Choose a place.<br />Choose a time.<br />
-            <div className="inline italic text-[var(--theme-gold-soft)]">Discover its past.</div>
+            <span className="italic text-[var(--theme-gold-soft)]">Discover its past.</span>
           </h1>
           <p className="mt-3 max-w-[600px] text-xs leading-6 text-[var(--theme-ink-soft)] md:mt-3.5 md:text-sm lg:mt-5 lg:text-base lg:leading-7">
             Articles, archival photographs and museum objects from four collections, gathered around one place and one period.
@@ -41,7 +41,7 @@ export default function Homepage() {
           <div className="mt-5 flex justify-center md:mt-6 md:justify-end">
             <div className="flex gap-1.5 md:gap-2">
               {HERO_SITES.map((h, n) => (
-                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-[1px] w-3.5 transition md:w-5 lg:w-6 ${n === i ? "bg-[var(--theme-gold)]" : "bg-[var(--theme-dot-muted)] hover:bg-[var(--theme-hover-fill)]0"}`} />
+                <button key={h} onClick={() => setI(n)} aria-label={`Show ${h}`} className={`h-[1px] w-3.5 transition md:w-5 lg:w-6 ${n === i ? "bg-[var(--theme-gold)]" : "bg-[var(--theme-dot-muted)] hover:bg-[var(--theme-dot-hover)]"}`} />
               ))}
             </div>
           </div>
