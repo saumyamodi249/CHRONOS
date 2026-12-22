@@ -1,50 +1,58 @@
-import { lazy, Suspense } from "react";
-import { Route, Routes, Link, Navigate } from "react-router-dom";
-import AppLayout from "../components/layout/AppLayout";
+import { Route, Routes, Navigate } from "react-router-dom";
+import Layout from "../components/layout/Layout";
+import NotFound from "../components/common/NotFound";
+import JourneyPage from "../features/journey/JourneyPage";
+import DiscoverPage from "../features/discover/DiscoverPage";
+import TimelinePage from "../features/timeline/TimelinePage";
+import WorldPage from "../features/worldThroughTime/WorldPage";
+import ArchivePage from "../features/archive/ArchivePage";
+import EmpiresPage from "../features/empires&kingdoms/EmpiresPage";
+import StoriesPage from "../features/stories/StoriesPage";
+import StoryPage from "../features/stories/StoryPage";
+import CollectionsPage from "../features/collections/CollectionsPage";
+import CardDetailsPage from "../features/collections/saveditems/cardsdetails/CardDetailsPage";
+import TodayPage from "../features/today/TodayPage";
+import Records from "../features/records/Records";
 
-const HomeSection = lazy(() => import("../features/journey/HomeSection"));
-const DiscoverPage = lazy(() => import("../features/discover/DiscoverPage"));
-const TimelinePage = lazy(() => import("../features/timeline/TimelinePage"));
-const WorldPage = lazy(() => import("../features/world/WorldPage"));
-const ArchivePage = lazy(() => import("../features/archive/ArchivePage"));
-const EmpiresPage = lazy(() => import("../features/empires/EmpiresPage"));
-const StoriesPage = lazy(() => import("../features/stories/StoriesPage"));
-const StoryPage = lazy(() => import("../features/stories/StoryPage"));
-const CollectionsPage = lazy(() => import("../features/collections/CollectionsPage"));
-const ArticlePage = lazy(() => import("../features/article/ArticlePage"));
-const ArtifactPage = lazy(() => import("../features/article/ArtifactPage"));
-
-function NotFound() {
-  return (
-    <div className="px-5 pt-28 text-center">
-      <p className="font-serif text-4xl font-medium md:text-6xl">Lost in time</p>
-      <p className="mt-3 text-sm text-[var(--theme-muted)]">That page doesn't exist.</p>
-      <Link to="/journey" className="mt-6 inline-block text-[var(--theme-gold-soft)] underline">Return to the beginning</Link>
-    </div>
-  );
-}
+const RECORD_PREFIXES = [
+  "",
+  "discover/",
+  "timeline/",
+  "world-through-time/",
+  "archive/",
+  "empires-and-kingdoms/",
+  "collections/",
+  "collections/:folder/",
+];
 
 export default function Router() {
   return (
-    <Suspense fallback={null}>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route index element={<Navigate to="/journey" replace />} />
-          <Route path="journey" element={<HomeSection />} />
-          <Route path="discover" element={<DiscoverPage />} />
-          <Route path="timeline" element={<TimelinePage />} />
-          <Route path="world-through-time" element={<WorldPage />} />
-          <Route path="archive" element={<ArchivePage />} />
-          <Route path="empires-and-kingdoms" element={<EmpiresPage />} />
-          <Route path="stories" element={<StoriesPage />} />
-          <Route path="stories/:slug" element={<StoryPage />} />
-          <Route path="stories/:slug/:title" element={<ArticlePage />} />
-          <Route path="collections" element={<CollectionsPage />} />
-          <Route path="article/:title" element={<ArticlePage />} />
-          <Route path="artifact/:id" element={<ArtifactPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </Suspense>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Navigate to="/journey" replace />} />
+        <Route path="journey" element={<JourneyPage />} />
+        <Route path="journey/today/:title" element={<Records type="article" />} />
+        <Route path="journey/empires-and-kingdoms/:title" element={<Records type="article" />} />
+        <Route path="journey/stories/:slug" element={<StoryPage />} />
+        <Route path="journey/stories/:slug/:title" element={<Records type="article" />} />
+        <Route path="discover/:tab?" element={<DiscoverPage />} />
+        <Route path="timeline/:era?" element={<TimelinePage />} />
+        <Route path="world-through-time" element={<WorldPage />} />
+        <Route path="archive/:source?" element={<ArchivePage />} />
+        <Route path="empires-and-kingdoms/:era?" element={<EmpiresPage />} />
+        <Route path="stories" element={<StoriesPage />} />
+        <Route path="stories/:slug" element={<StoryPage />} />
+        <Route path="stories/:slug/:title" element={<Records type="article" />} />
+        <Route path="collections" element={<CollectionsPage />} />
+        <Route path="collections/personal-timeline" element={<CollectionsPage />} />
+        <Route path="collections/:folder" element={<CardDetailsPage />} />
+        <Route path="today" element={<TodayPage />} />
+        {RECORD_PREFIXES.flatMap((prefix) => [
+          <Route key={`${prefix}article`} path={`${prefix}article/:title`} element={<Records type="article" />} />,
+          <Route key={`${prefix}artifact`} path={`${prefix}artifact/:id`} element={<Records type="artifact" />} />,
+        ])}
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
