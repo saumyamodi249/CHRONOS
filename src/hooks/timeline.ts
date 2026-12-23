@@ -18,7 +18,7 @@ const ERA_ID_BY_SLUG: Record<string, string> = {
   "whole-timeline": "whole",
   "ancient-world": "ancient",
   "medieval-era": "medieval",
-  renaissance: "renaissance",
+  "renaissance": "renaissance",
   "modern-age": "modern",
 };
 
