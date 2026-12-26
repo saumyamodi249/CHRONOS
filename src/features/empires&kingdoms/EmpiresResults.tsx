@@ -15,7 +15,7 @@ export default function EmpiresResults() {
             height="h-[320px]"
           />
           <p className="label mt-3 text-gold">
-            {e.region} Â· {e.span}
+            {e.region} · {e.span}
           </p>
         </div>
       ))}

@@ -63,7 +63,7 @@ export default function WorldPlacesList() {
                   {item.title}
                 </Link>
                 <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
-                  {item.description || `Historic site near ${center.name} Â· Wikipedia`}
+                  {item.description || `Historic site near ${center.name} · Wikipedia`}
                 </p>
               </div>
               <div className="absolute right-2 top-2">

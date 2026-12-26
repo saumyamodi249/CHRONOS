@@ -12,7 +12,7 @@ export default function DiscoverySection({ title, subtitle, q, limit }: Discover
         <h2 className="font-serif text-xl font-medium text-ink md:text-2xl lg:text-3xl">{title}</h2>
         <p className="text-xs text-faint">
           {subtitle}
-          {q.data?.total ? ` Â· ${q.data.total.toLocaleString()} matches` : ""}
+          {q.data?.total ? ` · ${q.data.total.toLocaleString()} matches` : ""}
         </p>
       </div>
       {q.isLoading ? (

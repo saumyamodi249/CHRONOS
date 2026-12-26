@@ -21,7 +21,7 @@ export default function DiscoverResults() {
       <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-gold/20 bg-gold/[0.04] p-3 text-xs leading-5 text-muted md:mt-8 md:gap-3 md:p-4">
         <LuInfo size={16} className="mt-0.5 shrink-0 text-gold" />
         <p>
-          Showing results for <span className="text-ink">â€œ{base}â€</span> Â· {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
+          Showing results for <span className="text-ink">â€œ{base}â€</span> · {period ? `${period.label} (${formatYear(period.from)} to ${formatYear(period.to)})` : "All Time"}.
           {" "}Explore historical records, museum collections, and related articles. Period filters apply to dated museum and archive objects, while articles are matched by topic relevance.
         </p>
       </div>

@@ -21,9 +21,9 @@ export default function TimelineDetail() {
         <div>
           <div className="flex flex-wrap items-center gap-3 [&>*]:leading-none">
             <div className="label text-gold">{detail.subject}</div>
-            <div className="text-xs text-[var(--theme-divider)]">Â·</div>
+            <div className="text-xs text-[var(--theme-divider)]">·</div>
             <div className="label text-gold">{detail.region}</div>
-            <div className="text-xs text-[var(--theme-divider)]">Â·</div>
+            <div className="text-xs text-[var(--theme-divider)]">·</div>
             <div className="font-serif text-lg font-medium -translate-y-[3px] text-gold-soft">{detail.yearText}</div>
             {detail.approx && <div className="text-xs text-faint">(estimated)</div>}
           </div>

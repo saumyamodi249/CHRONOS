@@ -22,7 +22,7 @@ export default function TimelineChart() {
     <>
       <div className="relative overflow-hidden rounded-xl border border-[var(--theme-border-subtle)] bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--theme-border-subtle)] px-4 py-3 text-xs text-muted">
-          <div>{spanLabel} Â· {labelledCount} of {totalCount} events labelled</div>
+          <div>{spanLabel} · {labelledCount} of {totalCount} events labelled</div>
           <div className="flex items-center gap-1">
             {shiftControls.map(({ label, Icon, dir }) => (
               <button

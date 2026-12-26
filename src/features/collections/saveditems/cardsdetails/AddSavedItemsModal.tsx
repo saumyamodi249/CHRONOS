@@ -71,7 +71,7 @@ export default function AddSavedItemsModal({ collectionId, collectionName }: Add
                     <div className="truncate font-serif text-base font-medium text-ink">{r.item.title}</div>
                     <div className="mt-0.5 text-[11px] uppercase tracking-wider text-muted">
                       {r.item.type}
-                      {r.item.date ? ` Â· ${r.item.date}` : ""}
+                      {r.item.date ? ` · ${r.item.date}` : ""}
                     </div>
                   </div>
                   <div

@@ -21,7 +21,7 @@ export default function ArchivePagination({
       <div>
         Page {page}
         {totalPages ? ` / ${totalPages.toLocaleString()}` : ""}
-        {total ? ` Â· ${total.toLocaleString()} results` : ""}
+        {total ? ` · ${total.toLocaleString()} results` : ""}
       </div>
       <button
         aria-label="Next page"

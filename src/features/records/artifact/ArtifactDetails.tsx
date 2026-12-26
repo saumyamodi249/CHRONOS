@@ -7,7 +7,7 @@ export default function ArtifactDetails() {
 
   return (
     <div>
-      <p className="label text-gold">{typeLabel} Â· {item.source}</p>
+      <p className="label text-gold">{typeLabel} · {item.source}</p>
       <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink md:text-4xl lg:text-5xl">{item.title}</h1>
       {item.description && <p className="mt-5 text-sm leading-7 text-[var(--theme-ink-soft)]">{item.description}</p>}
 

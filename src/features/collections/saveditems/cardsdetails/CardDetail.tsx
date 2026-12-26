@@ -64,7 +64,7 @@ export default function CardDetail({ record }: CollectionsBentoCardProps) {
             className="pointer-events-auto block"
           >
             <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
-              {b.originLabel} Â· {b.badgeLabel}
+              {b.originLabel} · {b.badgeLabel}
             </div>
             <h3 className="mt-1 line-clamp-2 font-serif text-2xl font-medium leading-tight text-ink transition group-hover:text-gold-soft">
               {item.title}

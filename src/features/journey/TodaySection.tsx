@@ -14,7 +14,7 @@ export default function TodaySection() {
   return (
     <section className="pt-10 md:pt-14 lg:pt-16">
       <SectionHeading
-        eyebrow={`Today in history Â· ${today}`}
+        eyebrow={`Today in history · ${today}`}
         title="What happened on this day"
         description="Dated events from Wikipedia's â€œOn this dayâ€ feed."
         action={
