@@ -1,0 +1,9 @@
+# CHRONOS
+
+> CHRONOS is an interactive historical discovery platform to explore places, eras, timelines, empires, and archival artifacts across time.
+
+## Pages
+- [Journey](https://chronos-249.vercel.app/journey): Explore historical highlights and featured stories.
+- [Discover](https://chronos-249.vercel.app/discover): Browse curated history collections.
+- [Timeline](https://chronos-249.vercel.app/timeline): Interactive timeline of eras and events.
+- [World Through Time](https://chronos-249.vercel.app/world-through-time): Interactive map of historical sites.

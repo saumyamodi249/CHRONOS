@@ -21,7 +21,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt$).*)",
+      "source": "/((?!robots\\.txt$|llms\\.txt$|\\.well-known/).*)",
       "destination": "/index.html"
     }
   ]
