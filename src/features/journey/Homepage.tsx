@@ -11,9 +11,9 @@ export default function Homepage() {
     <section>
       <div className="relative flex min-h-[480px] flex-col justify-end rounded-xl border border-[var(--theme-border-subtle)] bg-surface md:min-h-[560px] lg:min-h-[620px]">
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             <motion.div key={site} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
-              <SafeImage src={img} fallbackSrc={data?.thumbnail?.source} alt={data?.title ?? "Historic site"} className={`h-full w-full object-cover ${site === "Christ the Redeemer (statue)" ? "object-[center_12%]" : "object-[center_20%]"}`} />
+              <SafeImage eager src={img} fallbackSrc={data?.thumbnail?.source} alt={data?.title ?? "Historic site"} className={`h-full w-full object-cover ${site === "Christ the Redeemer (statue)" ? "object-[center_12%]" : "object-[center_20%]"}`} />
             </motion.div>
           </AnimatePresence>
           <div className="hero-shade absolute inset-0" />

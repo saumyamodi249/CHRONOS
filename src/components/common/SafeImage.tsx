@@ -2,7 +2,13 @@ import { useState } from "react";
 import { LuLandmark } from "react-icons/lu";
 import type { SafeImageProps } from "../../types/common";
 
-export default function SafeImage({ src, fallbackSrc, alt, className = "", eager = false }: SafeImageProps) {
+export default function SafeImage({
+  src,
+  fallbackSrc,
+  alt,
+  className = "",
+  eager = false,
+}: SafeImageProps) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
 
   let activeSrc: string | undefined;
@@ -29,6 +35,8 @@ export default function SafeImage({ src, fallbackSrc, alt, className = "", eager
       src={activeSrc}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={eager ? "high" : "auto"}
       referrerPolicy="no-referrer"
       onError={() => setFailed((prev) => ({ ...prev, [activeSrc]: true }))}
       className={className}
