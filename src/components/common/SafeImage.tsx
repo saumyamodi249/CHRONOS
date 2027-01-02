@@ -2,6 +2,11 @@ import { useState } from "react";
 import { LuLandmark } from "react-icons/lu";
 import type { SafeImageProps } from "../../types/common";
 
+function upscaleWikiThumb(url?: string, width = 500): string | undefined {
+  if (!url) return undefined;
+  return url.includes("/thumb/") ? url.replace(/\/\d+px-/, `/${width}px-`) : url;
+}
+
 export default function SafeImage({
   src,
   fallbackSrc,
@@ -11,12 +16,12 @@ export default function SafeImage({
 }: SafeImageProps) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
 
-  let activeSrc: string | undefined;
-  if (src && !failed[src]) {
-    activeSrc = src;
-  } else if (fallbackSrc && !failed[fallbackSrc]) {
-    activeSrc = fallbackSrc;
-  }
+  const resolvedSrc = upscaleWikiThumb(src);
+  const resolvedFallback = upscaleWikiThumb(fallbackSrc);
+  const candidates = [resolvedSrc, src, resolvedFallback, fallbackSrc].filter(
+    (u, i, arr): u is string => Boolean(u) && arr.indexOf(u) === i,
+  );
+  const activeSrc = candidates.find((u) => !failed[u]);
 
   if (!activeSrc) {
     return (

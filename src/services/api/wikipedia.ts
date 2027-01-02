@@ -57,7 +57,7 @@ export async function searchWikipedia(q: string, limit = 12): Promise<WikiPage[]
     params: {
       action: "query", format: "json", origin: "*",
       generator: "search", gsrsearch: q, gsrlimit: Math.min(limit, 20), gsrnamespace: 0,
-      prop: "pageimages|extracts|description|info", piprop: "thumbnail", pithumbsize: 1200, pilimit: "max", pilicense: "any",
+      prop: "pageimages|extracts|description|info", piprop: "thumbnail", pithumbsize: 500, pilimit: "max", pilicense: "any",
       exintro: 1, explaintext: 1, exsentences: 3, exlimit: "max", inprop: "url",
     },
   });
@@ -101,7 +101,7 @@ export async function geoSearchWikipedia(lat: number, lon: number, radius = 1000
       action: "query", format: "json", origin: "*",
       generator: "geosearch", ggscoord: `${lat}|${lon}`, ggsradius: Math.min(radius, 10000), ggslimit: limit,
       prop: "coordinates|pageimages|extracts|description|info", colimit: "max",
-      piprop: "thumbnail", pithumbsize: 1200, pilimit: "max", pilicense: "any", exintro: 1, explaintext: 1, exsentences: 2, exlimit: "max",
+      piprop: "thumbnail", pithumbsize: 500, pilimit: "max", pilicense: "any", exintro: 1, explaintext: 1, exsentences: 2, exlimit: "max",
       inprop: "url",
     },
   });
@@ -117,7 +117,7 @@ export async function searchCommons(
     params: {
       action: "query", format: "json", origin: "*",
       generator: "search", gsrsearch: q, gsrnamespace: 6, gsrlimit: limit, gsroffset: offset, gsrinfo: "totalhits",
-      prop: "imageinfo", iiprop: "url|mime|extmetadata", iiurlwidth: 1200,
+      prop: "imageinfo", iiprop: "url|mime|extmetadata", iiurlwidth: 800,
     },
   });
   const raw = pagesOf<CommonsFile>(data);
@@ -134,7 +134,7 @@ export async function getCommonsFile(title: string): Promise<CommonsFile | undef
   const { data } = await http.get(COMMONS, {
     params: {
       action: "query", format: "json", origin: "*", titles: title,
-      prop: "imageinfo", iiprop: "url|mime|extmetadata", iiurlwidth: 1200,
+      prop: "imageinfo", iiprop: "url|mime|extmetadata", iiurlwidth: 800,
     },
   });
   return pagesOf<CommonsFile>(data)[0];

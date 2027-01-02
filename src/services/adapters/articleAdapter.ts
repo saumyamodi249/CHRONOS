@@ -5,7 +5,7 @@ const WIKI_LICENSE = "Text: CC BY-SA 4.0 (Wikipedia). Images: see the file page 
 export const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
 /** Upscale Wikimedia `/thumb/.../320px-...` URLs so cards & detail views stay sharp. */
-function upscaleWikiThumb(url?: string, width = 1200): string | undefined {
+function upscaleWikiThumb(url?: string, width = 500): string | undefined {
   if (!url) return undefined;
   return url.includes("/thumb/") ? url.replace(/\/\d+px-/, `/${width}px-`) : url;
 }
