@@ -4,13 +4,19 @@ import type { OnThisDayEvent, WikiPage, WikiSummary } from "../api/wikipedia";
 const WIKI_LICENSE = "Text: CC BY-SA 4.0 (Wikipedia). Images: see the file page on Wikimedia Commons.";
 export const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
+/** Upscale Wikimedia `/thumb/.../320px-...` URLs so cards & detail views stay sharp. */
+function upscaleWikiThumb(url?: string, width = 1200): string | undefined {
+  if (!url) return undefined;
+  return url.includes("/thumb/") ? url.replace(/\/\d+px-/, `/${width}px-`) : url;
+}
+
 export function wikiPageToItem(p: WikiPage): HistoricalItem {
   return {
     id: `wiki:${p.title}`,
     title: p.title,
     description: p.extract || p.description,
     type: "article",
-    imageUrl: p.thumbnail?.source,
+    imageUrl: upscaleWikiThumb(p.thumbnail?.source),
     source: "Wikipedia",
     sourceId: "wikipedia",
     sourceUrl: p.fullurl ?? wikiUrl(p.title),
@@ -26,7 +32,7 @@ export function wikiSummaryToItem(s: WikiSummary): HistoricalItem {
     title: s.title,
     description: s.extract,
     type: "article",
-    imageUrl: s.thumbnail?.source,
+    imageUrl: upscaleWikiThumb(s.thumbnail?.source) ?? s.originalimage?.source,
     fullImageUrl: s.originalimage?.source,
     source: "Wikipedia",
     sourceId: "wikipedia",
@@ -56,7 +62,7 @@ export function onThisDayToItem(e: OnThisDayEvent, month?: number, day?: number)
     title: e.text,
     description: page?.extract,
     type: "article",
-    imageUrl: imgPage?.thumbnail?.source,
+    imageUrl: upscaleWikiThumb(imgPage?.thumbnail?.source) ?? imgPage?.originalimage?.source,
     source: "Wikipedia · On this day",
     sourceId: "wikipedia",
     sourceUrl: page?.content_urls?.desktop.page ?? wikiUrl(title),
